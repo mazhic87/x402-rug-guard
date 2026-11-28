@@ -118,6 +118,7 @@ npm test
 - **Backend & Full 22-Tool Server Repo**: [`mazhic87/sage-x402-mcp-tools`](https://github.com/mazhic87/sage-x402-mcp-tools)
 - **Live Edge Service**: [`https://sage-x402-tools.sage-ibis.workers.dev`](https://sage-x402-tools.sage-ibis.workers.dev)
 - **Glama Verified Listing**: [`glama.ai/mcp/connectors/.../sage-x402-tools`](https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools)
+- **Creator Studio / 爱发电主页（LUMEN创意工坊）**: [https://ifdian.net/a/lumenstudio](https://ifdian.net/a/lumenstudio) ([afdian.com/a/lumenstudio](https://afdian.com/a/lumenstudio))
 
 ## License
 
