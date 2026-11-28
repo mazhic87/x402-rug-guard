@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sage AI — 面向普通人的按次 AI 对话与工具广场（免注册 · 几分钱一次）</title>
-  <meta name="description" content="免注册、零月费、按次仅需几分钱。像聊天一样防貔貅查币、找套利、实时联网搜索、550B AI 问答、AI 画图与语音转文字；同时支持开发者 API 与 Remote MCP 一键接入。" />
+  <title>Sage AI — 免登录 AI 游乐场、防骗检测与 22 项工具广场</title>
+  <meta name="description" content="免注册、零月费、按次仅需几分钱。像聊天一样在游乐场防貔貅查币、AI 画图、实时联网搜索、550B 深度推理；内置实时线路测速、22 项工具广场与一键 MCP/API 接入。" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sage AI — 按次 AI 对话与 22 项工具广场" />
-  <meta property="og:description" content="普通人聊天模式 + 工具广场 + 开发者 API/MCP。免注册免办卡，约 ¥0.01–¥0.36/次。" />
+  <meta property="og:title" content="Sage AI — 普通人聊天游乐场与 22 项按次工具广场" />
+  <meta property="og:description" content="普通人聊天模式 + 防骗检测台 + 图片工作台 + 工具广场 + 0 Gas Base USDC 按次结算。" />
   <meta property="og:image" content="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sage AI — Plain Chat &amp; Tool Plaza" />
+  <meta name="twitter:title" content="Sage AI — Plain Chat Playground &amp; Tool Plaza" />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,33 +19,35 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Sage AI Chat & Tool Plaza (x402 Rug Guard)",
+    "name": "Sage AI Playground & Tool Plaza",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Web, HTTP x402, Remote MCP",
     "softwareVersion": "5.0.0",
     "url": "https://mazhic87.github.io/x402-rug-guard/",
     "image": "https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg",
-    "description": "No-signup AI chat and 22-tool plaza for everyday users and developers. Token rug guard, live web search, 550B AI, image generation, OCR, and voice transcription settled in Base USDC.",
+    "description": "No-login AI Chat Playground, Rug Guard Lab, Image Studio, Live Route Ping Overview, and 22-Tool Plaza settled gaslessly in Base USDC.",
     "offers": { "@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "0.002", "highPrice": "0.050", "offerCount": 22 }
   }
   </script>
   <style>
     :root {
       --bg: #171717;
-      --bg-hero-glow: rgba(26, 44, 54, 0.72);
-      --surface: #1f1f1f;
-      --surface-2: #262626;
-      --surface-3: #141414;
-      --nav-glass: rgba(28, 28, 28, 0.84);
-      --border: rgba(255, 255, 255, 0.085);
-      --border-hi: rgba(255, 255, 255, 0.22);
+      --sidebar: #141414;
+      --surface: #1e1e1e;
+      --surface-2: #252525;
+      --surface-3: #121212;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.2);
       --text: #f5f5f5;
       --text-2: #a1a1aa;
       --text-3: #71717a;
-      --cream: #fefae0;
-      --cream-border: #827f70;
+      --active-pill: rgba(56, 139, 253, 0.16);
+      --active-text: #79c0ff;
+      --blue: #1a73e8;
       --sky: #0ea5e9;
       --sky-soft: rgba(14, 165, 233, 0.14);
+      --teal: #14b8a6;
+      --purple: #a855f7;
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.14);
       --emerald: #22c55e;
@@ -54,384 +56,292 @@
       --red-soft: rgba(239, 68, 68, 0.14);
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --radius: 16px;
+      --r: 14px;
+      --sidebar-w: 244px;
     }
     html.light {
-      --bg: #f8fafc;
-      --bg-hero-glow: rgba(186, 230, 253, 0.45);
+      --bg: #f6f7f9;
+      --sidebar: #ffffff;
       --surface: #ffffff;
       --surface-2: #f1f5f9;
-      --surface-3: #e2e8f0;
-      --nav-glass: rgba(255, 255, 255, 0.86);
-      --border: rgba(15, 23, 42, 0.09);
-      --border-hi: rgba(14, 165, 233, 0.45);
+      --surface-3: #e9eef5;
+      --border: rgba(15, 23, 42, 0.085);
+      --border-hi: rgba(26, 115, 232, 0.35);
       --text: #0f172a;
       --text-2: #475569;
       --text-3: #64748b;
-      --cream: #0f172a;
-      --cream-border: #94a3b8;
+      --active-pill: rgba(26, 115, 232, 0.1);
+      --active-text: #1a73e8;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-      transition: background 0.25s ease, color 0.25s ease;
+      margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
     }
     a { color: var(--sky); text-decoration: none; }
     a:hover { text-decoration: underline; }
     button, input, select, textarea { font-family: inherit; }
     .tabular { font-variant-numeric: tabular-nums; }
     .hidden { display: none !important; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
 
-    /* Morphing Floating Frosted-Glass Pill Navbar (HHAPI signature) */
-    .nav-shell {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-      display: flex; justify-content: center;
-      padding: 0;
-      transition: padding 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-      pointer-events: none;
+    /* App Shell Layout (HHAPI Signed-In Console) */
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Collapsible Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-w); flex-shrink: 0;
+      background: var(--sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 65;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.25s ease;
     }
-    .nav-shell.scrolled { padding: 12px 16px 0; }
-    .navbar {
-      pointer-events: auto;
-      width: 100%; height: 64px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 0 24px;
-      background: var(--nav-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+    .app-shell.collapsed .sidebar { transform: translateX(-100%); }
+    .sb-brand {
+      height: 58px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
       border-bottom: 1px solid var(--border);
-      transition: max-width 0.65s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.65s cubic-bezier(0.16, 1, 0.3, 1), height 0.45s ease, padding 0.45s ease, border-color 0.45s ease;
     }
-    .nav-shell.scrolled .navbar {
-      max-width: 980px; height: 54px; padding: 0 18px;
-      border-radius: 9999px;
-      border: 1px solid var(--border-hi);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+    .sb-logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--text); cursor: pointer; }
+    .sb-logo img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--border); }
+    .sb-nav { flex: 1; overflow-y: auto; padding: 14px 10px; }
+    .sb-group-label {
+      font-size: 11.5px; font-weight: 600; color: var(--text-3);
+      padding: 10px 10px 6px; letter-spacing: 0.04em; text-transform: uppercase;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 700; color: var(--text); cursor: pointer; }
-    .brand img { width: 28px; height: 28px; border-radius: 7px; object-fit: cover; border: 1px solid var(--border); }
-    .nav-center { display: flex; align-items: center; gap: 4px; }
-    .nav-link {
-      border: none; background: transparent; color: var(--text-2);
-      font-size: 13.5px; font-weight: 500; padding: 7px 14px; border-radius: 9999px;
-      cursor: pointer; transition: color 0.18s, background 0.18s;
+    .sb-item {
+      width: 100%; border: none; background: transparent; color: var(--text-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 10px; font-size: 13.5px; font-weight: 500;
+      cursor: pointer; margin-bottom: 2px; text-align: left;
+      transition: background 0.15s, color 0.15s;
     }
-    .nav-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
-    .nav-link.active { color: var(--text); background: var(--surface-2); font-weight: 600; }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-pill {
+    .sb-item:hover { background: var(--surface-2); color: var(--text); }
+    .sb-item.active { background: var(--active-pill); color: var(--active-text); font-weight: 600; }
+    .sb-item .lhs { display: inline-flex; align-items: center; gap: 9px; min-width: 0; }
+    .sb-badge {
+      font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 9999px;
+      background: var(--surface-2); color: var(--text-3);
+    }
+    .sb-item.active .sb-badge { background: rgba(121, 192, 255, 0.18); color: var(--active-text); }
+    .sb-foot {
+      padding: 12px 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-3);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Main Column */
+    .main-col {
+      flex: 1; min-width: 0; margin-left: var(--sidebar-w);
+      display: flex; flex-direction: column; min-height: 100vh;
+      transition: margin-left 0.25s ease;
+    }
+    .app-shell.collapsed .main-col { margin-left: 0; }
+    @media (max-width: 960px) {
+      .main-col { margin-left: 0; }
+      .sidebar { transform: translateX(-100%); }
+      .app-shell.mobile-open .sidebar { transform: translateX(0); }
+    }
+
+    /* Top Header Bar (HHAPI Console Header) */
+    .topbar {
+      position: sticky; top: 0; z-index: 50; height: 58px;
+      background: rgba(23, 23, 23, 0.86); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    html.light .topbar { background: rgba(255, 255, 255, 0.88); }
+    .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .tb-right { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
-      height: 34px; padding: 0 11px; border-radius: 9999px; font-size: 12.5px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
-      transition: border-color 0.18s, color 0.18s;
+      height: 34px; min-width: 34px; padding: 0 10px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .icon-pill:hover { border-color: var(--border-hi); color: var(--text); }
-    .cta-pill {
-      border: none; background: var(--sky); color: #fff;
-      height: 34px; padding: 0 15px; border-radius: 9999px; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      transition: opacity 0.18s, transform 0.15s;
+    .icon-btn:hover { border-color: var(--border-hi); color: var(--text); }
+    .global-search {
+      display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--text-3); font-size: 13px; cursor: pointer; min-width: 190px;
     }
-    .cta-pill:hover { opacity: 0.92; transform: translateY(-1px); }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
-    @media (max-width: 820px) {
-      .nav-center { display: none; }
-      .navbar { padding: 0 14px; }
-    }
-    .mobile-tabs {
-      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 55;
-      background: var(--nav-glass); backdrop-filter: blur(18px);
-      border-top: 1px solid var(--border); padding: 8px 12px; gap: 6px;
-    }
-    @media (max-width: 820px) {
-      .mobile-tabs { display: flex; }
-      body { padding-bottom: 66px; }
-    }
-    .mobile-tabs button {
-      flex: 1; border: none; background: transparent; color: var(--text-2);
-      padding: 8px 6px; border-radius: 12px; font-size: 12.5px; font-weight: 600; cursor: pointer;
-    }
-    .mobile-tabs button.active { background: var(--surface-2); color: var(--text); }
-
-    /* Page wrapper below fixed header */
-    main { padding-top: 64px; min-height: 100vh; }
-
-    /* VIEW 1: HOME (HHAPI Minimalist Atmospheric Hero + Everyday Scenarios) */
-    .home-hero {
-      position: relative; overflow: hidden;
-      padding: 78px 20px 56px; text-align: center;
-      background: radial-gradient(760px 380px at 50% 0%, var(--bg-hero-glow), transparent 72%);
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 14px; border-radius: 9999px;
-      border: 1px solid var(--border); background: var(--surface);
-      font-size: 12.5px; font-weight: 500; color: var(--text-2); margin-bottom: 22px;
-    }
-    .home-hero h1 {
-      font-size: clamp(32px, 5vw, 54px); font-weight: 700; letter-spacing: -0.03em;
-      line-height: 1.14; margin: 0 auto 16px; max-width: 20ch; color: var(--text);
-    }
-    .home-hero .subtitle {
-      font-size: clamp(15px, 1.8vw, 17.5px); color: var(--text-2);
-      max-width: 60ch; margin: 0 auto 30px;
-    }
-    .hero-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 28px; }
-    .btn-cream {
-      position: relative; overflow: hidden;
-      padding: 12px 26px; border-radius: 9999px;
-      border: 1px solid var(--cream-border); background: transparent; color: var(--cream);
-      font-size: 14.5px; font-weight: 600; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px;
-      transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
-    }
-    .btn-cream:hover { background: var(--cream); color: #111; border-color: var(--cream); }
-    html.light .btn-cream { background: #0f172a; color: #fff; border-color: #0f172a; }
-    html.light .btn-cream:hover { background: #1e293b; color: #fff; }
-    .btn-ghost-arrow {
-      border: none; background: transparent; color: var(--text);
-      font-size: 14.5px; font-weight: 600; padding: 12px 18px; cursor: pointer;
+    .global-search:hover { border-color: var(--border-hi); color: var(--text-2); }
+    @media (max-width: 680px) { .global-search { display: none; } }
+    .kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); margin-left: auto; }
+    .primary-btn {
+      border: none; background: var(--blue); color: #fff; height: 34px; padding: 0 14px;
+      border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
-      border-bottom: 1px solid transparent; transition: border-color 0.2s, gap 0.2s;
     }
-    .btn-ghost-arrow:hover { border-bottom-color: var(--text); gap: 10px; }
-    .wish-line {
-      font-family: var(--mono); font-size: 13px; color: var(--text-3);
-      letter-spacing: 0.03em; min-height: 22px; margin-bottom: 34px;
-    }
-    /* Quick Chat Launcher on Home */
-    .quick-ask-box {
-      max-width: 720px; margin: 0 auto 44px;
-      background: var(--surface); border: 1px solid var(--border-hi);
-      border-radius: 20px; padding: 10px 10px 10px 18px;
-      display: flex; align-items: center; gap: 10px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
-    }
-    .quick-ask-box input {
-      flex: 1; border: none; background: transparent; color: var(--text);
-      font-size: 15px; outline: none; min-width: 0;
-    }
-    .quick-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; max-width: 820px; margin: -24px auto 48px; }
-    .chip {
-      border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
-      padding: 7px 14px; border-radius: 9999px; font-size: 13px; cursor: pointer;
-      transition: border-color 0.18s, color 0.18s, transform 0.15s;
-    }
-    .chip:hover { border-color: var(--border-hi); color: var(--text); transform: translateY(-1px); }
+    .primary-btn:hover { filter: brightness(1.08); }
+    .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); display: inline-block; }
 
-    /* Scenario Grid on Home */
-    .section-title { text-align: center; font-size: 24px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
-    .section-sub { text-align: center; font-size: 14.5px; color: var(--text-2); margin: 0 0 28px; }
-    .scene-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 52px; }
-    @media (max-width: 900px) { .scene-grid { grid-template-columns: 1fr; } }
-    .scene-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      cursor: pointer; transition: border-color 0.2s, transform 0.18s;
+    /* Shared Cards & Controls */
+    .page-pad { padding: 24px 26px 40px; max-width: 1260px; width: 100%; margin: 0 auto; }
+    @media (max-width: 680px) { .page-pad { padding: 16px 14px 36px; } }
+    .page-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .page-head h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-sub { font-size: 13.5px; color: var(--text-2); margin-top: 3px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer;
     }
-    .scene-card:hover { border-color: var(--border-hi); transform: translateY(-2px); }
-    .scene-icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 20px;
-      background: var(--surface-2); border: 1px solid var(--border);
-    }
-    .scene-card h3 { margin: 0; font-size: 16.5px; font-weight: 600; }
-    .scene-card p { margin: 0; font-size: 13.8px; color: var(--text-2); }
-    .scene-foot { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; color: var(--text-3); padding-top: 10px; border-top: 1px solid var(--border); }
+    .btn:hover { border-color: var(--border-hi); }
+    .btn.blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.emerald { background: var(--emerald-soft); border-color: rgba(34, 197, 94, 0.4); color: var(--emerald); }
+    .btn.sm { padding: 5px 10px; font-size: 12px; }
+    .seg { display: inline-flex; background: var(--surface-3); border: 1px solid var(--border); border-radius: 9999px; padding: 3px; gap: 2px; }
+    .seg button { border: none; background: transparent; color: var(--text-2); font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 9999px; cursor: pointer; }
+    .seg button.active { background: var(--sky); color: #fff; }
+    .tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 9999px; }
+    .tag.safe { background: var(--emerald-soft); color: var(--emerald); }
+    .tag.warn { background: var(--amber-soft); color: var(--amber); }
+    .tag.bad { background: var(--red-soft); color: var(--red); }
+    .tag.sky { background: var(--sky-soft); color: var(--sky); }
 
-    /* VIEW 2: FULL CHAT WORKSPACE (For Ordinary Users) */
-    .chat-layout {
-      max-width: 1200px; margin: 22px auto 40px; padding: 0 20px;
-      display: grid; grid-template-columns: 270px 1fr; gap: 18px; align-items: start;
+    /* VIEW: PLAYGROUND (HHAPI /playground — Centered 2x2 Starter Cards + Rounded Composer!) */
+    .pg-wrap {
+      flex: 1; display: flex; flex-direction: column;
+      max-width: 920px; width: 100%; margin: 0 auto; padding: 18px 20px 18px;
+      min-height: calc(100vh - 58px);
     }
-    @media (max-width: 900px) { .chat-layout { grid-template-columns: 1fr; } .chat-sidebar { display: none; } }
-    .chat-sidebar {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px; position: sticky; top: 82px;
+    .pg-empty {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px 0 24px;
     }
-    .side-heading { font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.05em; margin: 0 0 10px; }
-    .side-btn {
-      width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
-      color: var(--text-2); padding: 9px 11px; border-radius: 11px; font-size: 13.5px;
-      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 4px; transition: background 0.15s, color 0.15s;
+    .pg-empty-ico {
+      width: 52px; height: 52px; border-radius: 14px; overflow: hidden; margin-bottom: 16px;
+      border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
-    .side-btn:hover { background: var(--surface-2); color: var(--text); }
-    .side-price { font-size: 11.5px; color: var(--text-3); font-family: var(--mono); }
-    .chat-main {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      display: flex; flex-direction: column; min-height: 640px; max-height: calc(100vh - 110px); overflow: hidden;
+    .pg-empty-ico img { width: 100%; height: 100%; object-fit: cover; }
+    .pg-empty h1 { font-size: 26px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .pg-empty p { margin: 0 0 26px; color: var(--text-2); font-size: 14.5px; max-width: 52ch; }
+    .starter-2x2 {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 680px;
     }
-    .chat-header {
-      padding: 15px 20px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    @media (max-width: 620px) { .starter-2x2 { grid-template-columns: 1fr; } }
+    .starter-card {
+      text-align: left; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 16px; cursor: pointer;
+      display: flex; align-items: flex-start; gap: 12px;
+      transition: border-color 0.18s, transform 0.15s, background 0.15s;
     }
-    .chat-messages {
-      flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px;
-    }
-    .bubble { max-width: 88%; padding: 13px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.6; }
-    .bubble.user { align-self: flex-end; background: var(--sky); color: #fff; border-bottom-right-radius: 4px; }
-    .bubble.bot { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; width: 100%; }
-    .vcard {
-      margin-top: 12px; background: var(--surface-3); border: 1px solid var(--border);
-      border-radius: 14px; padding: 15px;
-    }
-    html.light .vcard { background: #ffffff; }
+    .starter-card:hover { border-color: var(--border-hi); background: var(--surface-2); transform: translateY(-1px); }
+    .starter-ico { font-size: 20px; line-height: 1; padding-top: 2px; }
+    .starter-card b { display: block; font-size: 14px; color: var(--text); margin-bottom: 3px; }
+    .starter-card span { display: block; font-size: 12.5px; color: var(--text-2); }
+
+    .pg-stream { flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 8px 0 18px; }
+    .msg { max-width: 92%; padding: 13px 16px; border-radius: 16px; font-size: 14.5px; line-height: 1.62; }
+    .msg.user { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 4px; }
+    .msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; width: 100%; }
+    .vcard { margin-top: 11px; background: var(--surface-3); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    html.light .vcard { background: #f8fafc; }
     .vcard-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .tag-safe { background: var(--emerald-soft); color: var(--emerald); padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 700; }
-    .tag-warn { background: var(--amber-soft); color: var(--amber); padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 700; }
-    .tag-bad { background: var(--red-soft); color: var(--red); padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 700; }
-    .tag-sky { background: var(--sky-soft); color: var(--sky); padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; }
     .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
     .kv { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; }
     .kv small { display: block; font-size: 11.5px; color: var(--text-3); }
     .kv b { font-size: 14px; color: var(--text); }
-    .bubble-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 9999px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color 0.18s, background 0.18s;
-    }
-    .btn:hover { border-color: var(--border-hi); }
-    .btn.primary { background: var(--sky); border-color: var(--sky); color: #fff; }
-    .btn.emerald { background: var(--emerald-soft); border-color: rgba(34, 197, 94, 0.4); color: var(--emerald); }
-    .btn.sm { padding: 6px 12px; font-size: 12.5px; }
     details.raw { margin-top: 10px; }
     details.raw summary { cursor: pointer; font-size: 12px; color: var(--text-3); }
     details.raw pre { margin: 8px 0 0; padding: 10px; background: #0c0c0c; color: #d4d4d8; border-radius: 10px; font-size: 12px; overflow: auto; max-height: 220px; }
-    .chat-composer {
-      padding: 12px 16px 16px; border-top: 1px solid var(--border); background: var(--surface);
-    }
-    .chat-inline-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .chat-form { display: flex; gap: 8px; }
-    .chat-form input {
-      flex: 1; background: var(--surface-3); border: 1px solid var(--border); border-radius: 9999px;
-      padding: 11px 16px; color: var(--text); font-size: 14.5px; outline: none;
-    }
-    html.light .chat-form input { background: #f8fafc; }
-    .chat-form input:focus { border-color: var(--sky); }
 
-    /* VIEW 3: TOOL PLAZA (1:1 Inspired by hhapi.xyz/pricing!) */
-    .plaza-hero {
-      padding: 46px 20px 26px; text-align: center;
-      background: radial-gradient(680px 280px at 50% 0%, var(--bg-hero-glow), transparent 72%);
+    /* Bottom HHAPI Rounded Composer */
+    .composer-card {
+      position: sticky; bottom: 14px;
+      background: var(--surface); border: 1px solid var(--border-hi);
+      border-radius: 18px; padding: 12px 14px 10px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.3);
     }
-    .plaza-hero h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin: 0 0 8px; letter-spacing: -0.025em; }
-    .plaza-hero .count-line { font-size: 15px; font-weight: 500; color: var(--text); margin: 0 0 6px; }
-    .plaza-hero .help-line { font-size: 14px; color: var(--text-2); margin: 0 auto 24px; max-width: 58ch; }
+    .composer-card textarea {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      font-size: 14.5px; resize: none; outline: none; min-height: 44px; max-height: 150px;
+    }
+    .composer-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      padding-top: 8px; border-top: 1px solid var(--border); margin-top: 4px;
+    }
+    .composer-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tool-select {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600; max-width: 270px; outline: none;
+    }
+
+    /* VIEW: OVERVIEW (HHAPI /dashboard/overview — KPI Accent Bars, Route Ping, Changelog, FAQ, Uptime!) */
+    .ov-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; }
+    @media (max-width: 960px) { .ov-grid { grid-template-columns: 1fr; } }
+    .kpi-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .kpi-3 { grid-template-columns: 1fr; } }
+    .kpi-box {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; position: relative; overflow: hidden;
+    }
+    .kpi-box::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+    .kpi-box.c-blue::after { background: var(--sky); }
+    .kpi-box.c-teal::after { background: var(--teal); }
+    .kpi-box.c-purple::after { background: var(--purple); }
+    .kpi-box small { display: block; font-size: 12px; color: var(--text-2); margin-bottom: 6px; }
+    .kpi-box b { font-size: 22px; font-weight: 700; color: var(--text); }
+    .route-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 10px;
+    }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      width: 100%; border: none; background: transparent; color: var(--text); text-align: left;
+      padding: 13px 0; font-size: 14px; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-a { padding: 0 0 13px; font-size: 13.5px; color: var(--text-2); line-height: 1.65; }
+    .uptime-row {
+      display: flex; align-items: center; justify-content: space-between; padding: 9px 12px;
+      background: var(--surface-2); border-radius: 10px; margin-bottom: 8px; font-size: 13px;
+    }
+
+    /* VIEW: TOOL PLAZA (HHAPI /pricing) */
     .search-pill {
-      max-width: 1240px; margin: 0 auto 14px; position: relative;
-      display: flex; align-items: center;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 9999px;
-      padding: 0 18px; height: 48px; transition: border-color 0.2s;
+      display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9999px; padding: 0 16px; height: 46px; margin-bottom: 12px;
     }
     .search-pill:focus-within { border-color: var(--sky); }
-    .search-pill input {
-      flex: 1; border: none; background: transparent; color: var(--text); font-size: 14.5px; outline: none; padding: 0 10px;
-    }
-    .kbd {
-      font-family: var(--mono); font-size: 11.5px; color: var(--text-3);
-      background: var(--surface-2); border: 1px solid var(--border); padding: 3px 8px; border-radius: 7px;
-    }
+    .search-pill input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 14px; outline: none; padding: 0 10px; }
     .toolbar-pill {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
       background: var(--surface); border: 1px solid var(--border); border-radius: 9999px;
-      padding: 7px 14px; margin-bottom: 20px;
+      padding: 7px 14px; margin-bottom: 18px;
     }
-    @media (max-width: 760px) { .toolbar-pill { border-radius: 18px; } }
-    .tb-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .seg {
-      display: inline-flex; background: var(--surface-3); border: 1px solid var(--border);
-      border-radius: 9999px; padding: 3px; gap: 2px;
-    }
-    .seg button {
-      border: none; background: transparent; color: var(--text-2); font-size: 12.5px; font-weight: 600;
-      padding: 5px 12px; border-radius: 9999px; cursor: pointer;
-    }
-    .seg button.active { background: var(--sky); color: #fff; }
-    /* 2-Column HHAPI Model/Tool Cards */
-    .plaza-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 36px; }
+    @media (max-width: 720px) { .toolbar-pill { border-radius: 16px; } }
+    .plaza-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
     @media (max-width: 860px) { .plaza-grid { grid-template-columns: 1fr; } }
     .mcard {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
-      transition: border-color 0.2s, transform 0.16s;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 17px 19px; display: flex; flex-direction: column; gap: 13px; transition: border-color 0.18s;
     }
-    .mcard:hover { border-color: var(--border-hi); transform: translateY(-1px); }
-    .mcard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .mcard-id { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .mcard-ico {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
-      display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
-    }
-    .mcard-name { font-size: 15.5px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .mcard-subpath { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
-    .mcard-desc { font-size: 13.5px; color: var(--text-2); margin: 0; }
-    .price-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      background: var(--surface-3); border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px;
-    }
+    .mcard:hover { border-color: var(--border-hi); }
+    .mcard-ico { width: 34px; height: 34px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+    .price-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--surface-3); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; }
     html.light .price-row { background: #f8fafc; }
-    .price-cell small { display: block; font-size: 11.5px; color: var(--text-3); margin-bottom: 2px; }
-    .price-cell b { font-size: 14px; color: var(--text); }
-    .mcard-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; }
-    .pill-mini { padding: 3px 9px; border-radius: 9999px; font-weight: 600; font-size: 11.5px; }
-    /* 20-bar Emerald Health Sparkline (signature HHAPI trust bar!) */
-    .telemetry {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-2);
-    }
-    .spark-wrap { display: inline-flex; align-items: center; gap: 8px; }
-    .spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
-    .spark i { display: block; width: 3px; height: 12px; border-radius: 2px; background: var(--emerald); opacity: 0.9; }
-    .detail-link { border: none; background: transparent; color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-    .detail-link:hover { color: var(--sky); }
-
-    /* Table View */
-    .table-wrap {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      overflow-x: auto; margin-bottom: 36px;
-    }
+    .price-row small { display: block; font-size: 11px; color: var(--text-3); }
+    .price-row b { font-size: 13.5px; }
+    .spark { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; }
+    .spark i { display: block; width: 3px; height: 11px; border-radius: 2px; background: var(--emerald); opacity: 0.9; }
+    .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); }
-    th { font-size: 12px; color: var(--text-3); font-weight: 600; background: var(--surface-2); white-space: nowrap; }
-    tr:last-child td { border-bottom: none; }
-    tbody tr { cursor: pointer; transition: background 0.14s; }
+    th, td { text-align: left; padding: 12px 15px; border-bottom: 1px solid var(--border); }
+    th { font-size: 12px; color: var(--text-3); background: var(--surface-2); white-space: nowrap; }
+    tbody tr { cursor: pointer; }
     tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
 
-    /* Slide-Over Drawers (Left Filter + Right Detail) */
-    .backdrop {
-      position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    /* VIEW: WALLET & CONNECT */
+    .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+    @media (max-width: 680px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
+    .preset-tile {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; text-align: center;
     }
-    .backdrop.open { opacity: 1; pointer-events: auto; }
-    .drawer {
-      position: fixed; top: 0; bottom: 0; z-index: 90; width: min(500px, 94vw);
-      background: var(--surface); border-color: var(--border);
-      display: flex; flex-direction: column;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .drawer.left { left: 0; width: min(360px, 90vw); border-right: 1px solid var(--border); transform: translateX(-105%); }
-    .drawer.right { right: 0; border-left: 1px solid var(--border); transform: translateX(105%); }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      padding: 18px 20px; border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 20px; }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .fchip {
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2);
-      padding: 7px 13px; border-radius: 9999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
-    }
-    .fchip.active { background: var(--sky); border-color: var(--sky); color: #fff; }
+    .preset-tile b { display: block; font-size: 18px; color: var(--text); }
+    .preset-tile span { font-size: 12px; color: var(--text-2); }
     .code-box {
       position: relative; background: #101010; color: #e4e4e7; border: 1px solid var(--border);
       border-radius: 12px; padding: 14px; font-family: var(--mono); font-size: 12px;
@@ -441,155 +351,236 @@
       position: absolute; top: 10px; right: 10px; font-size: 11.5px; padding: 4px 9px;
       border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.18); background: #262626; color: #fff; cursor: pointer;
     }
-    footer {
-      border-top: 1px solid var(--border); padding: 26px 20px 38px;
-      color: var(--text-3); font-size: 12.5px; text-align: center;
-    }
-    .foot-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+
+    /* Slide-Over Drawers */
+    .backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.56); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.22s; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; bottom: 0; z-index: 90; width: min(500px, 94vw); background: var(--surface); display: flex; flex-direction: column; transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    .drawer.left { left: 0; width: min(340px, 90vw); border-right: 1px solid var(--border); transform: translateX(-105%); }
+    .drawer.right { right: 0; border-left: 1px solid var(--border); transform: translateX(105%); }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px; }
+    .fchip { border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); padding: 6px 12px; border-radius: 9999px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .fchip.active { background: var(--sky); border-color: var(--sky); color: #fff; }
   </style>
 </head>
 <body>
-  <!-- Floating Morphing Navbar -->
-  <div class="nav-shell" id="nav-shell">
-    <header class="navbar">
-      <div class="brand" id="brand-home">
-        <img src="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" alt="Sage AI" />
-        <span data-i18n="brandName">Sage AI</span>
+  <div class="app-shell" id="app-shell">
+    <!-- HHAPI-Style 3-Section Collapsible Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo" data-nav="playground">
+          <img src="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" alt="Sage AI" />
+          <span>Sage AI</span>
+        </div>
+        <span class="tag safe" style="font-size:10.5px;">v5.0</span>
       </div>
-      <nav class="nav-center" aria-label="Primary">
-        <button class="nav-link active" data-view="home" data-i18n="navHome">主页</button>
-        <button class="nav-link" data-view="chat" data-i18n="navChat">在线对话</button>
-        <button class="nav-link" data-view="plaza" data-i18n="navPlaza">工具广场</button>
+
+      <nav class="sb-nav" aria-label="Workspace">
+        <div class="sb-group-label" data-i18n="sbChat">聊天</div>
+        <button class="sb-item active" data-nav="playground">
+          <span class="lhs"><span>💬</span><span data-i18n="navPlayground">游乐场</span></span>
+          <span class="sb-badge" data-i18n="freeTry">免登录</span>
+        </button>
+        <button class="sb-item" data-preset="/v1/security/pre-trade-audit">
+          <span class="lhs"><span>🛡️</span><span data-i18n="navRugLab">防骗检测台</span></span>
+          <span class="sb-badge">¥0.11</span>
+        </button>
+        <button class="sb-item" data-preset="/v1/gpu/flux-image">
+          <span class="lhs"><span>🎨</span><span data-i18n="navImageLab">图片工作台</span></span>
+          <span class="sb-badge">¥0.22</span>
+        </button>
+
+        <div class="sb-group-label" data-i18n="sbGeneral">常规</div>
+        <button class="sb-item" data-nav="overview">
+          <span class="lhs"><span>📊</span><span data-i18n="navOverview">概览</span></span>
+        </button>
+        <button class="sb-item" data-nav="plaza">
+          <span class="lhs"><span>🧩</span><span data-i18n="navPlaza">工具广场</span></span>
+          <span class="sb-badge" id="sb-tool-count">22</span>
+        </button>
+        <button class="sb-item" data-nav="connect">
+          <span class="lhs"><span>🔑</span><span data-i18n="navConnect">快速接入</span></span>
+          <span class="sb-badge" data-i18n="noKey">免Key</span>
+        </button>
+
+        <div class="sb-group-label" data-i18n="sbPersonal">个人</div>
+        <button class="sb-item" data-nav="wallet">
+          <span class="lhs"><span>👛</span><span data-i18n="navWallet">钱包与计费</span></span>
+          <span class="sb-badge">0 Gas</span>
+        </button>
       </nav>
-      <div class="nav-actions">
-        <button class="icon-pill" id="btn-lang" title="Switch Language">中文 / EN</button>
-        <button class="icon-pill" id="btn-theme" title="Toggle Theme">☀️</button>
-        <button class="cta-pill" id="btn-wallet"><span class="live-dot"></span><span id="wallet-txt">连接钱包</span></button>
+
+      <div class="sb-foot">
+        <span><span class="dot-green"></span> <span data-i18n="edgeOnline">边缘节点在线</span></span>
+        <a href="https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools" target="_blank" rel="noopener">Glama A</a>
       </div>
-    </header>
-  </div>
+    </aside>
 
-  <!-- Mobile Bottom Navigation -->
-  <div class="mobile-tabs">
-    <button class="active" data-view="home" data-i18n="navHome">主页</button>
-    <button data-view="chat" data-i18n="navChat">在线对话</button>
-    <button data-view="plaza" data-i18n="navPlaza">工具广场</button>
-  </div>
-
-  <main>
-    <!-- VIEW 1: HOME -->
-    <section id="view-home">
-      <div class="home-hero">
-        <div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">免注册 · 零月费 · 22 项 AI 与安全工具实时在线</span></div>
-        <h1 data-i18n="homeH1">像聊天一样用顶级 AI 与链上防骗工具</h1>
-        <p class="subtitle" data-i18n="homeSub">面向普通人与开发者的开放工具平台。不用注册账号、不用办海外信用卡、不收包月费——先免费看效果，需要实时数据时按次仅需约 ¥0.01–¥0.36（Base USDC 0 Gas 签名，失败绝不扣费）。</p>
-        <div class="hero-ctas">
-          <button class="btn-cream" id="hero-go-chat" data-i18n="heroCtaChat">开始免费对话体验 ↗</button>
-          <button class="btn-ghost-arrow" id="hero-go-plaza" data-i18n="heroCtaPlaza">浏览 22 个工具广场 →</button>
+    <!-- Main Right Column -->
+    <div class="main-col">
+      <header class="topbar">
+        <div class="tb-left">
+          <button class="icon-btn" id="btn-toggle-sb" title="Toggle Sidebar">☰</button>
+          <span style="font-weight:600;font-size:14.5px;" id="topbar-title">游乐场</span>
         </div>
-        <div class="wish-line" id="wish-line"></div>
+        <div class="tb-right">
+          <button class="global-search" id="btn-global-search">
+            <span>🔍</span>
+            <span data-i18n="searchHint">搜索工具...</span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <button class="icon-btn" id="btn-lang">EN</button>
+          <button class="icon-btn" id="btn-theme" title="Theme">☀️</button>
+          <button class="primary-btn" id="btn-wallet"><span class="dot-green"></span><span id="wallet-label">连接钱包</span></button>
+        </div>
+      </header>
 
-        <form class="quick-ask-box" id="home-ask-form">
-          <input id="home-ask-input" type="text" placeholder="直接问一句试试：查这个币是不是貔貅 / 搜最新新闻 / 用 AI 画图..." autocomplete="off" />
-          <button class="cta-pill" type="submit" style="height:38px;padding:0 18px;" data-i18n="askNow">马上问 →</button>
-        </form>
-        <div class="quick-chips" id="home-chips"></div>
-      </div>
+      <!-- VIEW 1: PLAYGROUND (Default View — HHAPI /playground style + Zero Login!) -->
+      <section id="view-playground" class="pg-wrap">
+        <div id="pg-empty" class="pg-empty">
+          <div class="pg-empty-ico"><img src="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" alt="Sage AI" /></div>
+          <h1 data-i18n="pgHeroTitle">开始一场游乐场对话</h1>
+          <p data-i18n="pgHeroSub">普通人聊天模式 — 免注册、零月费。点下方快捷卡片马上免费试看效果，需要此刻全网最新真数据时，连上钱包 0 Gas 签名（仅需几分钱）即可拿到结果。</p>
+          <div class="starter-2x2" id="starter-grid"></div>
+        </div>
 
-      <div class="container">
-        <h2 class="section-title" data-i18n="sceneHeading">普通人最常用的 3 类刚需场景</h2>
-        <p class="section-sub" data-i18n="sceneSub">点击任意卡片直接进入对话模式体验，无需懂任何代码</p>
-        <div class="scene-grid">
-          <div class="scene-card" data-prompt-key="rug">
-            <div>
-              <div class="scene-icon">🛡️</div>
-              <h3 style="margin-top:14px;" data-i18n="sc1Title">买币前一键查貔貅、防高税跑路</h3>
-              <p style="margin-top:8px;" data-i18n="sc1Desc">粘贴任意 Base / Solana / 以太坊代币合约地址，4 大安全引擎 0.8 秒给出绿灯/黄灯/红灯体检结论与真实买卖税率。</p>
+        <div id="pg-stream" class="pg-stream hidden"></div>
+
+        <div class="composer-card">
+          <textarea id="pg-input" rows="2" placeholder="随便问：贴一个代币合约地址查是不是貔貅盘，或问行情 / 搜新闻 / 550B 推理 / AI 画图..."></textarea>
+          <div class="composer-bar">
+            <div class="composer-tools">
+              <select id="pg-tool-select" class="tool-select" title="Auto or Pin Tool"></select>
+              <button class="btn sm" id="pg-clear-btn" title="Clear">🗑️ <span data-i18n="clearBtn">清空</span></button>
+              <button class="btn sm" id="pg-jump-plaza">🧩 <span data-i18n="navPlaza">工具广场</span></button>
             </div>
-            <div class="scene-foot"><span data-i18n="sc1Price">实时查询约 ¥0.11 / 次</span><span style="color:var(--sky);font-weight:600;" data-i18n="tryArrow">去试试 →</span></div>
-          </div>
-          <div class="scene-card" data-prompt-key="ai">
-            <div>
-              <div class="scene-icon">✨</div>
-              <h3 style="margin-top:14px;" data-i18n="sc2Title">免办海外卡，按次用顶级 AI 与画图</h3>
-              <p style="margin-top:8px;" data-i18n="sc2Desc">用一次付一次：550B 深度推理、Tavily/Exa 实时联网搜索、OCR 截图识字、FLUX.1 极速画图、Whisper 语音转文字。</p>
-            </div>
-            <div class="scene-foot"><span data-i18n="sc2Price">按次约 ¥0.11–¥0.36 / 次</span><span style="color:var(--sky);font-weight:600;" data-i18n="tryArrow">去试试 →</span></div>
-          </div>
-          <div class="scene-card" data-prompt-key="dev">
-            <div>
-              <div class="scene-icon">⚡</div>
-              <h3 style="margin-top:14px;" data-i18n="sc3Title">也给 Claude / Cursor / 机器人一键接入</h3>
-              <p style="margin-top:8px;" data-i18n="sc3Desc">已获 Glama A 级 (4.2/5.0) 认证与官方 MCP Registry 收录。复制一行链接即可接入桌面 AI 客户端或交易脚本。</p>
-            </div>
-            <div class="scene-foot"><span data-i18n="sc3Price">免 API Key · 0 Gas 结算</span><span style="color:var(--sky);font-weight:600;" data-i18n="viewPlazaArrow">看工具广场 →</span></div>
+            <button class="primary-btn" id="pg-send-btn" style="border-radius:9999px;padding:0 18px;" data-i18n="sendBtn">发送 ↵</button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- VIEW 2: ORDINARY PERSON CHAT WORKSPACE -->
-    <section id="view-chat" class="hidden">
-      <div class="chat-layout">
-        <aside class="chat-sidebar">
-          <div class="side-heading" data-i18n="sideQuick">常用能力快捷入口</div>
-          <div id="chat-side-list"></div>
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--text-3);" data-i18n="sideNote">
-            免费预览不扣费；需要全网此刻最新数据时，连上 Phantom / MetaMask 0 Gas 签名即可实时获取（失败不扣钱）。
+      <!-- VIEW 2: OVERVIEW (HHAPI /dashboard/overview — KPIs, Route Ping, Changelog, FAQ, Uptime!) -->
+      <section id="view-overview" class="page-pad hidden">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="ovTitle">概览</h1>
+            <div class="page-sub" data-i18n="ovSub">全局运行状态、实时线路测速与新手 3 分钟上手指引</div>
           </div>
-        </aside>
+          <button class="primary-btn" data-nav="playground" data-i18n="goPlaygroundBtn">进入游乐场对话 →</button>
+        </div>
 
-        <div class="chat-main">
-          <div class="chat-header">
-            <div>
-              <div style="font-weight:700;font-size:15.5px;" data-i18n="chatHeaderTitle">💬 普通人聊天模式</div>
-              <div style="font-size:12.5px;color:var(--text-2);" data-i18n="chatHeaderSub">像微信/ChatGPT一样直接提问，结果用红绿灯与大白话卡片展示</div>
+        <div class="ov-grid">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <!-- Usage & Status KPI Card -->
+            <div class="card" style="padding:18px;">
+              <div style="font-weight:700;font-size:15px;margin-bottom:14px;" data-i18n="ovKpiHead">平台与个人状态概览</div>
+              <div class="kpi-3 tabular">
+                <div class="kpi-box c-blue">
+                  <small data-i18n="kpiTools">已启用在线工具</small>
+                  <b id="ov-tool-cnt">22</b>
+                </div>
+                <div class="kpi-box c-teal">
+                  <small data-i18n="kpiSession">本次体验次数</small>
+                  <b id="ov-session-cnt">0</b>
+                </div>
+                <div class="kpi-box c-purple">
+                  <small data-i18n="kpiMinPrice">最低单次价格</small>
+                  <b>¥0.01</b>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 16px;background:var(--surface-2);border-radius:12px;">
+                <div>
+                  <div style="font-size:12px;color:var(--text-2);" data-i18n="ovWalletBalLabel">当前连接钱包 Base USDC 余额</div>
+                  <div style="font-size:24px;font-weight:700;" class="tabular" id="ov-usdc-bal">-- USDC</div>
+                </div>
+                <button class="primary-btn" data-nav="wallet" data-i18n="ovGoWallet">钱包与计费 →</button>
+              </div>
             </div>
-            <div style="display:flex;gap:8px;">
-              <button class="btn sm" id="chat-to-plaza" data-i18n="openPlazaBtn">查看工具广场</button>
-              <button class="btn sm" id="btn-clear-chat" data-i18n="clearChat">清空对话</button>
+
+            <!-- Routes & Built-in Live Latency Ping Test (HHAPI signature!) -->
+            <div class="card" style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <strong style="font-size:15px;" data-i18n="ovRoutesHead">线路信息与实时测速</strong>
+                <button class="btn sm" id="btn-ping-all">⚡ <span data-i18n="pingAll">一键测速</span></button>
+              </div>
+              <div class="route-row">
+                <div>
+                  <div style="font-weight:600;font-size:14px;">Cloudflare 全球边缘主线路 <span class="tag safe" id="ping-edge">待测速</span></div>
+                  <div style="font-family:var(--mono);font-size:12px;color:var(--text-2);">https://sage-x402-tools.sage-ibis.workers.dev</div>
+                  <div style="font-size:12px;color:var(--text-3);" data-i18n="route1Note">全球 300+ 节点就近加速 · 支持全部 22 个 HTTP x402 接口</div>
+                </div>
+                <button class="btn sm copy-url-btn" data-url="https://sage-x402-tools.sage-ibis.workers.dev">复制地址</button>
+              </div>
+              <div class="route-row" style="margin-bottom:0;">
+                <div>
+                  <div style="font-weight:600;font-size:14px;">Remote MCP 桌面端直连 <span class="tag sky" id="ping-mcp">Streamable HTTP</span></div>
+                  <div style="font-family:var(--mono);font-size:12px;color:var(--text-2);">https://sage-x402-tools.sage-ibis.workers.dev/mcp</div>
+                  <div style="font-size:12px;color:var(--text-3);" data-i18n="route2Note">Claude Desktop / Cursor / Windsurf / OpenClaw 一行配置免 Key 接入</div>
+                </div>
+                <button class="btn sm copy-url-btn" data-url="https://sage-x402-tools.sage-ibis.workers.dev/mcp">复制地址</button>
+              </div>
+            </div>
+
+            <!-- Beginner FAQ Accordion (HHAPI signature!) -->
+            <div class="card" style="padding:18px;">
+              <strong style="font-size:15px;display:block;margin-bottom:8px;" data-i18n="faqHead">新手常见问答</strong>
+              <div id="faq-list"></div>
             </div>
           </div>
-          <div class="chat-messages" id="chat-messages"></div>
-          <div class="chat-composer">
-            <div class="chat-inline-chips" id="chat-chips"></div>
-            <form class="chat-form" id="chat-form">
-              <input id="chat-input" type="text" autocomplete="off" placeholder="粘贴代币地址查防骗，或输入任何问题：查套利 / 搜新闻 / 550B 推理 / 画图..." />
-              <button class="cta-pill" type="submit" style="height:44px;padding:0 20px;" data-i18n="sendBtn">发送</button>
-            </form>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <!-- Live Uptime Monitor (HHAPI Uptime Kuma style!) -->
+            <div class="card" style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <strong style="font-size:15px;" data-i18n="uptimeHead">实时运行时间监控</strong>
+                <span class="tag safe" id="ov-health-badge">Live Checking...</span>
+              </div>
+              <div class="uptime-row"><span><span class="dot-green"></span> <span data-i18n="up1">防貔貅 4 引擎安全节点</span></span><strong class="tabular" style="color:var(--emerald);">100.00%</strong></div>
+              <div class="uptime-row"><span><span class="dot-green"></span> <span data-i18n="up2">跨所套利与链上数据引擎</span></span><strong class="tabular" style="color:var(--emerald);">100.00%</strong></div>
+              <div class="uptime-row"><span><span class="dot-green"></span> <span data-i18n="up3">Tavily / Exa 实时搜索节点</span></span><strong class="tabular" style="color:var(--emerald);" id="up-search">100.00%</strong></div>
+              <div class="uptime-row" style="margin-bottom:0;"><span><span class="dot-green"></span> <span data-i18n="up4">GPU 绘图与 550B 推理节点</span></span><strong class="tabular" style="color:var(--emerald);" id="up-ai">100.00%</strong></div>
+            </div>
+
+            <!-- Announcements / Changelog -->
+            <div class="card" style="padding:18px;">
+              <strong style="font-size:15px;display:block;margin-bottom:12px;" data-i18n="annHead">最新公告与更新</strong>
+              <div style="display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:var(--text-2);" id="ann-list"></div>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- VIEW 3: TOOL PLAZA (HHAPI /pricing Inspired!) -->
-    <section id="view-plaza" class="hidden">
-      <div class="plaza-hero">
-        <h1 data-i18n="plazaH1">工具广场</h1>
-        <p class="count-line" id="plaza-count-line">本站当前已启用工具，总计 22 个</p>
-        <p class="help-line" data-i18n="plazaSub">探索精选 AI 与链上安全工具，清晰比较单次价格与实时健康状态，点击任意卡片即可直接对话试用或复制 API / MCP 代码。</p>
+      <!-- VIEW 3: TOOL PLAZA (HHAPI /pricing) -->
+      <section id="view-plaza" class="page-pad hidden">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="plazaTitle">工具广场</h1>
+            <div class="page-sub" id="plaza-sub-count">本站当前已启用工具，总计 22 个 · 清晰比较单次价格与可用率</div>
+          </div>
+        </div>
+
         <div class="search-pill">
           <span style="color:var(--text-3);">🔍</span>
-          <input id="plaza-search" type="search" placeholder="搜索工具名称、用途、接口路径或标签..." />
+          <input id="plaza-search" type="search" placeholder="搜索工具名称、用途、接口路径或分类..." />
           <span class="kbd">⌘K</span>
         </div>
-      </div>
 
-      <div class="container">
         <div class="toolbar-pill">
-          <div class="tb-group">
+          <div style="display:flex;align-items:center;gap:8px;">
             <button class="btn sm" id="btn-open-filter">☰ <span data-i18n="filterBtn">筛选</span></button>
             <span style="font-size:13px;color:var(--text-2);" id="filtered-count">22 个工具</span>
           </div>
-          <div class="tb-group">
-            <div class="seg" role="group" aria-label="Currency">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="seg">
               <button class="active" id="cur-cny">¥ 约价</button>
               <button id="cur-usd">$ USDC</button>
             </div>
             <button class="btn sm" id="btn-sort">⇅ <span id="sort-label">推荐排序</span></button>
-            <div class="seg" role="group" aria-label="Layout">
-              <button class="active" id="lay-card" title="Card Grid">▦</button>
-              <button id="lay-table" title="Table View">☰</button>
+            <div class="seg">
+              <button class="active" id="lay-card" title="Cards">▦</button>
+              <button id="lay-table" title="Table">☰</button>
             </div>
           </div>
         </div>
@@ -610,42 +601,108 @@
             <tbody id="plaza-table-body"></tbody>
           </table>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer>
-    <div><strong>Sage AI &amp; x402 Tool Plaza</strong> · Base USDC 0-Gas Settlement · Glama Grade A (4.2/5.0)</div>
-    <div class="foot-links">
-      <a href="https://sage-x402-tools.sage-ibis.workers.dev/mcp" target="_blank" rel="noopener">Remote MCP</a>
-      <a href="https://sage-x402-tools.sage-ibis.workers.dev/?format=json" target="_blank" rel="noopener">JSON Manifest</a>
-      <a href="https://sage-x402-tools.sage-ibis.workers.dev/openapi.json" target="_blank" rel="noopener">OpenAPI</a>
-      <a href="https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools" target="_blank" rel="noopener">Glama Verified</a>
-      <a href="https://github.com/mazhic87/x402-rug-guard" target="_blank" rel="noopener">GitHub CLI &amp; Skill</a>
-      <a href="https://github.com/mazhic87/sage-x402-mcp-tools" target="_blank" rel="noopener">Server Repo</a>
+      <!-- VIEW 4: QUICK CONNECT (Replaces /keys — Zero API Keys Advantage!) -->
+      <section id="view-connect" class="page-pad hidden">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="connTitle">快速接入（免 API 密钥）</h1>
+            <div class="page-sub" data-i18n="connSub">不需要注册、不需要生成和管理 `sk-` 密钥，直接复制下方配置即可接入你的 AI 客户端或脚本</div>
+          </div>
+        </div>
+
+        <div class="ov-grid">
+          <div class="card" style="padding:18px;">
+            <strong style="font-size:15px;display:block;margin-bottom:8px;">1. Claude Desktop / Cursor / Windsurf / OpenClaw (Remote MCP)</strong>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--text-2);" data-i18n="connMcpNote">把这段 JSON 粘进客户端 MCP 配置，重启即可直接调用全部 22 个工具（免费工具 catalog_list_tools 零费用）。</p>
+            <div class="code-box"><button class="copy-mini" data-copy-id="c-mcp">Copy</button><span id="c-mcp"></span></div>
+
+            <strong style="font-size:15px;display:block;margin:18px 0 8px;">2. 零安装命令行 &amp; AI Agent SKILL.md (Node 20+)</strong>
+            <div class="code-box"><button class="copy-mini" data-copy-id="c-cli">Copy</button><span id="c-cli"></span></div>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <strong style="font-size:15px;display:block;margin-bottom:8px;">3. 交易机器人防蜜罐 SDK (Node.js + x402-fetch)</strong>
+            <div class="code-box"><button class="copy-mini" data-copy-id="c-sdk">Copy</button><span id="c-sdk"></span></div>
+
+            <strong style="font-size:15px;display:block;margin:18px 0 8px;">4. 官方认证与机器发现入口</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <a class="btn sm" href="https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools" target="_blank" rel="noopener">Glama Verified (A) ↗</a>
+              <a class="btn sm" href="https://registry.modelcontextprotocol.io/v0.1/servers?search=sage-x402-mcp-tools" target="_blank" rel="noopener">Official MCP Registry ↗</a>
+              <a class="btn sm" href="https://github.com/mazhic87/x402-rug-guard" target="_blank" rel="noopener">x402-rug-guard CLI ↗</a>
+              <a class="btn sm" href="https://sage-x402-tools.sage-ibis.workers.dev/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1 ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: WALLET & BILLING (HHAPI /wallet Inspired!) -->
+      <section id="view-wallet" class="page-pad hidden">
+        <div class="page-head">
+          <div>
+            <h1 data-i18n="walTitle">钱包与透明计费</h1>
+            <div class="page-sub" data-i18n="walSub">资金永远留在你自己的钱包里，无需提前充值托管；每次按需签名结算，失败不扣费</div>
+          </div>
+          <button class="primary-btn" id="wal-connect-btn" data-i18n="walConnectBig">连接 Phantom / MetaMask 钱包</button>
+        </div>
+
+        <div class="kpi-3 tabular">
+          <div class="kpi-box c-blue">
+            <small data-i18n="walKpi1">我的 Base USDC 余额</small>
+            <b id="wal-bal-val">未连接</b>
+          </div>
+          <div class="kpi-box c-teal">
+            <small data-i18n="walKpi2">矿工费 (Gas)</small>
+            <b style="color:var(--emerald);">$0 (EIP-3009)</b>
+          </div>
+          <div class="kpi-box c-purple">
+            <small data-i18n="walKpi3">结算保障</small>
+            <b data-i18n="walKpi3v">成功才扣费</b>
+          </div>
+        </div>
+
+        <div class="card" style="padding:20px;margin-bottom:16px;">
+          <strong style="font-size:15.5px;display:block;margin-bottom:4px;" data-i18n="walMathTitle">1 美元 (约 ¥7.25) 在这里能用多少次？</strong>
+          <div style="font-size:13px;color:var(--text-2);" data-i18n="walMathSub">无需预存余额，只要你的 Base 钱包里有哪怕 $1 USDC，就能随用随付：</div>
+          <div class="preset-grid tabular">
+            <div class="preset-tile"><b>66 次</b><span data-i18n="m1">防貔貅/跑路体检 ($0.015)</span></div>
+            <div class="preset-tile"><b>100 次</b><span data-i18n="m2">跨所套利差价扫描 ($0.010)</span></div>
+            <div class="preset-tile"><b>33 张</b><span data-i18n="m3">FLUX.1 AI 画图 ($0.030)</span></div>
+            <div class="preset-tile"><b>500 次</b><span data-i18n="m4">零幻觉开发工具 ($0.002)</span></div>
+          </div>
+          <div style="font-size:13px;color:var(--text-2);background:var(--surface-2);padding:12px 14px;border-radius:10px;" data-i18n="walGuide">
+            💡 新手提示：浏览器安装 Phantom / MetaMask / OKX 钱包并在 Base 链准备少量 USDC 即可使用；不需要任何 Base ETH 做手续费（PayAI 免费代付 Gas）。如果暂时没有钱包，所有工具的免费示例随时畅玩！
+          </div>
+        </div>
+
+        <div class="card" style="padding:18px;font-size:13px;color:var(--text-2);">
+          <strong style="color:var(--text);display:block;margin-bottom:6px;" data-i18n="walTransTitle">链上结算透明度</strong>
+          Network: <code>eip155:8453</code> (Base Mainnet USDC · <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>)<br/>
+          Recipient: <code>0x9552e7d327499a5cfcf3b250bab908da447a2666</code> · Facilitator: <code>https://facilitator.payai.network</code>
+        </div>
+      </section>
     </div>
-  </footer>
+  </div>
 
-  <!-- Backdrop -->
+  <!-- Backdrop & Drawers -->
   <div class="backdrop" id="backdrop"></div>
 
-  <!-- Left Slide-Over Filter Drawer (HHAPI style) -->
-  <aside class="drawer left" id="filter-drawer" aria-label="Filter">
+  <aside class="drawer left" id="filter-drawer">
     <div class="drawer-head">
-      <strong style="font-size:16px;" data-i18n="filterTitle">筛选工具</strong>
+      <strong style="font-size:15.5px;" data-i18n="filterTitle">筛选工具</strong>
       <button class="btn sm" id="close-filter">✕</button>
     </div>
     <div class="drawer-body">
-      <div class="side-heading" data-i18n="fCatHead">场景分类</div>
-      <div class="filter-chips" id="f-cat-chips"></div>
-      <div class="side-heading" data-i18n="fPriceHead">单次价格区间</div>
-      <div class="filter-chips" id="f-price-chips"></div>
-      <button class="btn" id="btn-reset-filters" style="width:100%;justify-content:center;" data-i18n="resetFilter">重置全部筛选</button>
+      <div class="sb-group-label" style="padding-left:0;" data-i18n="fCatHead">场景分类</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;" id="f-cat-chips"></div>
+      <div class="sb-group-label" style="padding-left:0;" data-i18n="fPriceHead">价格区间</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;" id="f-price-chips"></div>
+      <button class="btn" id="btn-reset-filters" style="width:100%;justify-content:center;" data-i18n="resetFilter">重置筛选</button>
     </div>
   </aside>
 
-  <!-- Right Slide-Over Detail Drawer (HHAPI 3-tab progressive disclosure!) -->
-  <aside class="drawer right" id="detail-drawer" aria-label="Tool Details">
+  <aside class="drawer right" id="detail-drawer">
     <div class="drawer-head">
       <div style="display:flex;align-items:center;gap:10px;min-width:0;">
         <span class="mcard-ico" id="d-icon">🛡️</span>
@@ -656,10 +713,10 @@
       </div>
       <button class="btn sm" id="close-detail">✕</button>
     </div>
-    <div style="padding:12px 20px;border-bottom:1px solid var(--border);display:flex;gap:6px;">
+    <div style="padding:10px 18px;border-bottom:1px solid var(--border);">
       <div class="seg" style="width:100%;">
-        <button class="active" style="flex:1;" data-dtab="try" data-i18n="dTabTry">💬 试用体验</button>
-        <button style="flex:1;" data-dtab="overview" data-i18n="dTabOverview">📊 概览与价格</button>
+        <button class="active" style="flex:1;" data-dtab="try" data-i18n="dTabTry">💬 试用</button>
+        <button style="flex:1;" data-dtab="overview" data-i18n="dTabOverview">📊 概览</button>
         <button style="flex:1;" data-dtab="api" data-i18n="dTabApi">⚡ API / MCP</button>
       </div>
     </div>
@@ -668,17 +725,19 @@
 
   <script>
     const API_BASE = "https://sage-x402-tools.sage-ibis.workers.dev";
+    const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
     const CNY_RATE = 7.25;
     let ROUTES = [];
-    let currentView = "home";
-    let currencyMode = "cny"; // cny | usd
-    let layoutMode = "card";  // card | table
-    let sortMode = "default"; // default | price_asc | price_desc
+    let currentView = "playground";
+    let currencyMode = "cny";
+    let layoutMode = "card";
+    let sortMode = "default";
     let filterGroup = "all";
     let filterPrice = "all";
     let activeDetailRoute = null;
     let activeDetailTab = "try";
     let connectedAccount = null;
+    let sessionCount = 0;
 
     const EXAMPLES = {
       "/v1/security/pre-trade-audit": { address: "0x940181a94a35a4569e4529a3cdfb74e38fd98631", chain: "base" },
@@ -732,100 +791,100 @@
 
     const I18N = {
       zh: {
-        brandName: "Sage AI",
-        navHome: "主页", navChat: "在线对话", navPlaza: "工具广场",
-        eyebrow: "免注册 · 零月费 · 22 项 AI 与安全工具实时在线",
-        homeH1: "像聊天一样用顶级 AI 与链上防骗工具",
-        homeSub: "面向普通人与开发者的开放工具平台。不用注册账号、不用办海外信用卡、不收包月费——先免费看效果，需要实时数据时按次仅需约 ¥0.01–¥0.36（Base USDC 0 Gas 签名，失败绝不扣费）。",
-        heroCtaChat: "开始免费对话体验 ↗",
-        heroCtaPlaza: "浏览 22 个工具广场 →",
-        askNow: "马上问 →",
-        homePlaceholder: "直接问一句试试：查这个币是不是貔貅 / 搜最新新闻 / 用 AI 画图...",
-        sceneHeading: "普通人最常用的 3 类刚需场景",
-        sceneSub: "点击任意卡片直接进入对话模式体验，无需懂任何代码",
-        sc1Title: "买币前一键查貔貅、防高税跑路",
-        sc1Desc: "粘贴任意 Base / Solana / 以太坊代币合约地址，4 大安全引擎 0.8 秒给出绿灯/黄灯/红灯体检结论与真实买卖税率。",
-        sc1Price: "实时查询约 ¥0.11 / 次",
-        sc2Title: "免办海外卡，按次用顶级 AI 与画图",
-        sc2Desc: "用一次付一次：550B 深度推理、Tavily/Exa 实时联网搜索、OCR 截图识字、FLUX.1 极速画图、Whisper 语音转文字。",
-        sc2Price: "按次约 ¥0.11–¥0.36 / 次",
-        sc3Title: "也给 Claude / Cursor / 机器人一键接入",
-        sc3Desc: "已获 Glama A 级 (4.2/5.0) 认证与官方 MCP Registry 收录。复制一行链接即可接入桌面 AI 客户端或交易脚本。",
-        sc3Price: "免 API Key · 0 Gas 结算",
-        tryArrow: "去试试 →", viewPlazaArrow: "看工具广场 →",
-        sideQuick: "常用能力快捷入口",
-        sideNote: "免费示例不扣费；需要全网此刻最新数据时，连上 Phantom / MetaMask 0 Gas 签名即可实时获取（失败不扣钱）。",
-        chatHeaderTitle: "💬 普通人聊天模式",
-        chatHeaderSub: "像微信 / ChatGPT 一样直接提问，结果用红绿灯与大白话卡片展示",
-        openPlazaBtn: "工具广场", clearChat: "清空对话", sendBtn: "发送",
-        chatPlaceholder: "粘贴代币地址查防骗，或输入任何问题：查套利 / 搜新闻 / 550B 推理 / 画图...",
-        plazaH1: "工具广场",
-        plazaSub: "探索精选 AI 与链上安全工具，清晰比较单次价格与实时可用率，点任意卡片即可免费试用或复制 API / MCP 代码。",
-        plazaSearchPlaceholder: "搜索工具名称、用途、接口路径或标签...",
-        filterBtn: "筛选", filterTitle: "筛选工具", fCatHead: "场景分类", fPriceHead: "单次价格区间", resetFilter: "重置全部筛选",
-        thTool: "工具名称", thCat: "分类", thPrice: "单次价格", thStatus: "实时可用率", thEndpoint: "接口路径", thAction: "操作",
-        dTabTry: "💬 试用体验", dTabOverview: "📊 概览与价格", dTabApi: "⚡ API / MCP",
-        walletConnect: "连接钱包",
-        wishes: ["免注册 · 零月费 · 用一次只花几分钱", "先免费试看效果 · 有效返回才结算 · 失败 0 扣费", "Glama A 级认证 · 22 项全球边缘节点 24 小时在线"],
-        chips: [
-          "🛡️ 查这个币是不是貔貅盘：0x940181a94a35a4569e4529a3cdfb74e38fd98631",
-          "📈 看看 Base 链跨所套利差价",
-          "📊 查今日恐慌贪婪指数与大盘 TVL",
-          "🌐 实时搜一下 Base x402 最新进展",
-          "🎨 用 AI 画一张赛博朋克城市海报",
-          "📋 你都有哪些功能？怎么收费？"
+        sbChat: "聊天", sbGeneral: "常规", sbPersonal: "个人",
+        navPlayground: "游乐场", navRugLab: "防骗检测台", navImageLab: "图片工作台",
+        navOverview: "概览", navPlaza: "工具广场", navConnect: "快速接入", navWallet: "钱包与计费",
+        freeTry: "免登录", noKey: "免Key", edgeOnline: "边缘节点在线", searchHint: "搜索工具...",
+        pgHeroTitle: "开始一场游乐场对话",
+        pgHeroSub: "普通人聊天模式 — 免注册、零月费。点下方快捷卡片马上免费试看效果，需要此刻全网最新真数据时，连上钱包 0 Gas 签名（仅需几分钱）即可拿到结果。",
+        pgPlaceholder: "随便问：贴一个代币合约地址查是不是貔貅盘，或问行情 / 搜新闻 / 550B 推理 / AI 画图...",
+        clearBtn: "清空", sendBtn: "发送 ↵", walletConnect: "连接钱包",
+        ovTitle: "概览", ovSub: "全局运行状态、实时线路测速与新手 3 分钟上手指引", goPlaygroundBtn: "进入游乐场对话 →",
+        ovKpiHead: "平台与个人状态概览", kpiTools: "已启用在线工具", kpiSession: "本次体验次数", kpiMinPrice: "最低单次价格",
+        ovWalletBalLabel: "当前连接钱包 Base USDC 余额", ovGoWallet: "钱包与计费 →",
+        ovRoutesHead: "线路信息与实时测速", pingAll: "一键测速",
+        route1Note: "全球 300+ 节点就近加速 · 支持全部 22 个 HTTP x402 接口",
+        route2Note: "Claude Desktop / Cursor / Windsurf / OpenClaw 一行配置免 Key 接入",
+        faqHead: "新手常见问答", uptimeHead: "实时运行时间监控",
+        up1: "防貔貅 4 引擎安全节点", up2: "跨所套利与链上数据引擎", up3: "Tavily / Exa 实时搜索节点", up4: "GPU 绘图与 550B 推理节点",
+        annHead: "最新公告与更新",
+        plazaTitle: "工具广场", filterBtn: "筛选", filterTitle: "筛选工具", fCatHead: "场景分类", fPriceHead: "价格区间", resetFilter: "重置筛选",
+        thTool: "工具名称", thCat: "分类", thPrice: "单次价格", thStatus: "可用率", thEndpoint: "接口路径", thAction: "操作",
+        connTitle: "快速接入（免 API 密钥）", connSub: "不需要注册、不需要管理 sk- 密钥，直接复制配置即可接入 Claude / Cursor / 交易机器人",
+        connMcpNote: "把这段 JSON 粘进客户端 MCP 配置，重启即可直接调用全部 22 个工具（catalog_list_tools 永久免费）。",
+        walTitle: "钱包与透明计费", walSub: "资金永远留在你自己的钱包里，无需充值托管；每次按需签名结算，失败不扣费",
+        walConnectBig: "连接 Phantom / MetaMask 钱包", walKpi1: "我的 Base USDC 余额", walKpi2: "矿工费 (Gas)", walKpi3: "结算保障", walKpi3v: "成功才扣费",
+        walMathTitle: "1 美元 (约 ¥7.25) 在这里能用多少次？", walMathSub: "无需预存余额，只要 Base 钱包里有少量 USDC 即可随用随付：",
+        m1: "防貔貅/跑路体检 ($0.015)", m2: "跨所套利差价扫描 ($0.010)", m3: "FLUX.1 AI 画图 ($0.030)", m4: "零幻觉开发工具 ($0.002)",
+        walGuide: "💡 新手提示：浏览器安装 Phantom / MetaMask / OKX 钱包并在 Base 链准备少量 USDC 即可 0 Gas 使用（无需任何 ETH 做矿工费）。如果暂时没有钱包，所有工具的免费示例随时畅玩！",
+        walTransTitle: "链上结算透明度",
+        dTabTry: "💬 试用", dTabOverview: "📊 概览", dTabApi: "⚡ API / MCP",
+        starters: [
+          { ico: "🛡️", title: "查币防貔貅", desc: "检测蜜罐、隐藏高额买卖税与跑路风险", prompt: "🛡️ 查这个币是不是貔貅盘：0x940181a94a35a4569e4529a3cdfb74e38fd98631" },
+          { ico: "📈", title: "找跨所套利差价", desc: "对比 Base / Solana 各大 DEX 实时价差", prompt: "📈 看看 Base 链现在有没有跨所套利差价" },
+          { ico: "🌐", title: "AI 实时联网搜新闻", desc: "免注册搜索最新全网资讯并提炼结论", prompt: "🌐 实时搜一下 Base x402 最新进展" },
+          { ico: "🎨", title: "AI 极速画图 / 推理", desc: "按次体验 FLUX.1 绘图与 550B 深度推理", prompt: "🎨 用 AI 画一张赛博朋克霓虹城市海报" }
         ],
-        welcome: "你好！我是 Sage AI 助手 👋 完全不用懂代码——点下方快捷问题，或者直接把代币合约地址、网页链接、想问的事发给我。我会先用直观的大白话卡片免费展示效果；如果你要此刻全网最新真数据，连上钱包 0 Gas 签个名（只要几分钱）就能立刻拿到！",
-        noWallet: "当前浏览器未检测到 Phantom / MetaMask / OKX 等 Web3 钱包插件。你可以继续免费体验全部示例，或装一个 Phantom 钱包并放少量 Base USDC 实现 0 Gas 一键实测；也可以把「工具广场 → 详情 → API/MCP」里的链接粘到 Claude / Cursor 里用。",
+        faqs: [
+          ["完全免费怎么试？什么时候才花钱？", "你在游乐场点任意问题或卡片，都会先零费用展示可视化示例。只有当你点击绿色的「⚡ 付 ¥0.11 查此刻实时结果」并在自己钱包里点确认签名后，才会按次结算 Base USDC。"],
+          ["为什么不用注册账号，也不需要 API Key？", "本站采用开放协议 HTTP x402，直接用链下 0 Gas 签名完成按次结算——没有账号泄露风险、没有月费套路、也不需要预充大额余额到平台。"],
+          ["我不会写代码，怎么接入 Claude 或直接聊天？", "普通人直接在当前「游乐场」打字聊天就行；如果你用 Claude Desktop / Cursor / OpenClaw，点左侧「快速接入」复制一段 JSON 粘进去，你的 AI 助手就会自动学会全部 22 项技能。"]
+        ],
+        anns: [
+          ["v5.0 游乐场上线", "面向普通人全面开放免登录聊天游乐场、防骗检测台、图片工作台与实时线路测速，支持暗/亮双主题和中英切换。"],
+          ["Glama A 级认证 (4.2/5.0)", "远程 MCP 服务已通过 Glama 官方所有权认证并评定为 A 级，同步上线官方 MCP Registry 与 PayAPI Market。"],
+          ["Pay-After-Success 零风险保障", "所有接口均在成功返回 2xx 有效结果后才执行 Base USDC 结算；参数错误返回 400 绝对不扣钱。"]
+        ],
+        noWallet: "当前浏览器未检测到 Phantom / MetaMask / OKX 等 Web3 钱包插件。你可以继续免费体验全部示例，或装一个 Phantom 钱包并放少量 Base USDC 实现 0 Gas 实时查询。",
         groups: { all: "全部场景", defi: "币圈安全与套利", search: "实时联网搜索", ai: "AI 大模型与绘图", dev: "网站体检与工具" },
         prices: { all: "全部价格", cheap: "超低价 (≤$0.01)", mid: "常用 ($0.015–$0.025)", pro: "重算力/AI (≥$0.03)" }
       },
       en: {
-        brandName: "Sage AI",
-        navHome: "Home", navChat: "Chat", navPlaza: "Tool Plaza",
-        eyebrow: "No Signup · Zero Monthly Fees · 22 Live AI & Safety Tools",
-        homeH1: "Chat Like a Human — Guard Trades & Run Frontier AI",
-        homeSub: "Built for everyday users and developers alike. No accounts, no credit cards, no subscriptions — preview any tool free, or run live real-time queries for $0.002–$0.05 Base USDC (0-gas signature, pay only on success).",
-        heroCtaChat: "Start Free Chat ↗",
-        heroCtaPlaza: "Explore 22 Tools →",
-        askNow: "Ask Now →",
-        homePlaceholder: "Try asking: check a token for rugs / live news / draw cyberpunk art...",
-        sceneHeading: "3 Everyday Ways People Use Sage AI",
-        sceneSub: "Click any card to jump straight into Plain Chat Mode — zero coding required",
-        sc1Title: "Check Honeypots & Rug Pulls Before Swapping",
-        sc1Desc: "Paste any Base, Solana, or Ethereum token contract. 4 security engines deliver a clear green/yellow/red verdict and buy/sell taxes in <800ms.",
-        sc1Price: "$0.015 / live check",
-        sc2Title: "Top AI, Live Search & Image Gen Without Subscriptions",
-        sc2Desc: "Pay pennies per call for Nemotron 550B, Tavily/Exa web search, Vision OCR, FLUX.1 image generation, and Whisper transcription.",
-        sc2Price: "$0.015–$0.05 / call",
-        sc3Title: "1-Click Plug-In for Claude, Cursor & Trading Bots",
-        sc3Desc: "Glama Grade A (4.2/5.0) verified & listed in Official MCP Registry. Copy one URL to power your AI desktop client or automated scripts.",
-        sc3Price: "No API Key · 0-Gas Settlement",
-        tryArrow: "Try Now →", viewPlazaArrow: "Open Plaza →",
-        sideQuick: "Quick Actions",
-        sideNote: "Free previews cost $0. For live real-time data, connect Phantom / MetaMask for a 0-gas Base USDC signature (uncharged on error).",
-        chatHeaderTitle: "💬 Plain Chat Mode",
-        chatHeaderSub: "Ask naturally — visual traffic-light cards instead of raw developer code",
-        openPlazaBtn: "Tool Plaza", clearChat: "Clear", sendBtn: "Send",
-        chatPlaceholder: "Paste a token contract to check safety, or ask: DEX arb / live news / 550B AI / draw...",
-        plazaH1: "Tool Plaza",
-        plazaSub: "Explore 22 curated AI & on-chain safety tools with transparent per-call pricing, live uptime bars, instant chat preview & ready-to-paste API/MCP snippets.",
-        plazaSearchPlaceholder: "Search tool name, capability, endpoint, or tag...",
-        filterBtn: "Filter", filterTitle: "Filter Tools", fCatHead: "Categories", fPriceHead: "Price Tier", resetFilter: "Reset All Filters",
+        sbChat: "Chat", sbGeneral: "General", sbPersonal: "Personal",
+        navPlayground: "Playground", navRugLab: "Rug Guard Lab", navImageLab: "Image Studio",
+        navOverview: "Overview", navPlaza: "Tool Plaza", navConnect: "Quick Connect", navWallet: "Wallet & Billing",
+        freeTry: "No Login", noKey: "No Key", edgeOnline: "Edge Online", searchHint: "Search tools...",
+        pgHeroTitle: "Start a Playground Conversation",
+        pgHeroSub: "Plain Chat Mode — zero signup, zero monthly bills. Click a starter card for an instant free visual preview, or connect your wallet for 0-gas live Base USDC answers (pennies per call).",
+        pgPlaceholder: "Ask anything: paste a token address for a rug check, or ask for DEX arb / live news / 550B AI / image gen...",
+        clearBtn: "Clear", sendBtn: "Send ↵", walletConnect: "Connect Wallet",
+        ovTitle: "Overview", ovSub: "Live edge status, built-in latency ping test, and quick-start FAQ", goPlaygroundBtn: "Open Playground →",
+        ovKpiHead: "Platform & Session Overview", kpiTools: "Live Tools Enabled", kpiSession: "Session Runs", kpiMinPrice: "Starting From",
+        ovWalletBalLabel: "Connected Wallet Base USDC Balance", ovGoWallet: "Wallet & Billing →",
+        ovRoutesHead: "Edge Routes & Live Latency Test", pingAll: "Ping Routes",
+        route1Note: "300+ global Cloudflare Edge PoPs · All 22 HTTP x402 APIs",
+        route2Note: "1-line Remote MCP config for Claude Desktop, Cursor, Windsurf & OpenClaw",
+        faqHead: "Beginner FAQ", uptimeHead: "Live Uptime Monitor",
+        up1: "4-Source Rug Guard Nodes", up2: "Cross-DEX & On-Chain Engine", up3: "Tavily / Exa Live Search", up4: "Edge GPU & 550B Reasoning",
+        annHead: "Announcements & Changelog",
+        plazaTitle: "Tool Plaza", filterBtn: "Filter", filterTitle: "Filter Tools", fCatHead: "Categories", fPriceHead: "Price Tier", resetFilter: "Reset Filters",
         thTool: "Tool", thCat: "Category", thPrice: "Per Call", thStatus: "Uptime", thEndpoint: "Endpoint", thAction: "Action",
+        connTitle: "Quick Connect (Zero API Keys)", connSub: "No accounts or sk- keys to manage — copy one snippet to plug into Claude, Cursor, or bots",
+        connMcpNote: "Paste into your MCP client config to unlock all 22 tools (catalog_list_tools is always free).",
+        walTitle: "Wallet & Transparent Billing", walSub: "Keep funds in your own wallet — zero prepaid lock-in, 0 gas, pay only on 2xx success",
+        walConnectBig: "Connect Phantom / MetaMask", walKpi1: "My Base USDC Balance", walKpi2: "Network Gas Fee", walKpi3: "Billing Rule", walKpi3v: "Pay-After-2xx",
+        walMathTitle: "What Does $1 USDC Buy Here?", walMathSub: "Zero prepaid top-up required — keep even $1 USDC in Base and pay per call:",
+        m1: "Rug & Honeypot Audits ($0.015)", m2: "Cross-DEX Arb Scans ($0.010)", m3: "FLUX.1 AI Images ($0.030)", m4: "Deterministic Dev Calls ($0.002)",
+        walGuide: "💡 Tip: Install Phantom / MetaMask / Coinbase Wallet with a little Base USDC for 0-gas live calls (zero ETH needed). Without a wallet, you can still run unlimited free previews!",
+        walTransTitle: "On-Chain Settlement Transparency",
         dTabTry: "💬 Try Live", dTabOverview: "📊 Overview", dTabApi: "⚡ API / MCP",
-        walletConnect: "Connect Wallet",
-        wishes: ["No signup · Zero subscriptions · Pennies per call", "Preview free first · Pay only after 2xx success · 0 gas fees", "Glama Grade A Verified · 22 Global Edge Tools Live 24/7"],
-        chips: [
-          "🛡️ Check if this token is a rug: 0x940181a94a35a4569e4529a3cdfb74e38fd98631",
-          "📈 Scan Base cross-DEX arbitrage spreads",
-          "📊 Show today's Crypto Fear & Greed + DeFi TVL",
-          "🌐 Live web search: Base x402 USDC ecosystem",
-          "🎨 Generate a cyberpunk neon skyline poster",
-          "📋 What can you do? Show all 22 tools & prices"
+        starters: [
+          { ico: "🛡️", title: "Check Token Rug Risk", desc: "Detect honeypots, hidden buy/sell taxes & low liquidity", prompt: "🛡️ Check if this token is a rug: 0x940181a94a35a4569e4529a3cdfb74e38fd98631" },
+          { ico: "📈", title: "Scan Cross-DEX Arb", desc: "Compare live Base & Solana pool spreads", prompt: "📈 Scan Base cross-DEX arbitrage spreads" },
+          { ico: "🌐", title: "Live Web & News Search", desc: "Real-time search with synthesized summary", prompt: "🌐 Live web search: Base x402 USDC ecosystem" },
+          { ico: "🎨", title: "AI Image & 550B Reasoning", desc: "Try FLUX.1 image gen or Nemotron 550B", prompt: "🎨 Generate a cyberpunk neon city poster" }
         ],
-        welcome: "Hi! I'm Sage AI 👋 Zero coding needed — click a starter prompt below or type any token address, URL, or question. I'll show a free visual card immediately, and whenever you want real-time live data you can run it for a few cents of Base USDC with 0 gas!",
-        noWallet: "No Web3 wallet extension (Phantom / MetaMask / Coinbase Wallet) detected. You can explore all free previews, install Phantom with a few cents of Base USDC for 0-gas live calls, or paste our Remote MCP URL into Claude / Cursor.",
+        faqs: [
+          ["How do free previews work vs. paid live calls?", "Every prompt first renders a $0 visual preview card. You only pay pennies of Base USDC when you click the green live-call button and sign a 0-gas authorization in your own wallet."],
+          ["Why no signup or API keys?", "Powered by HTTP x402 on Base Mainnet USDC — no accounts, no credit cards, no monthly subscriptions, and no prepaid platform custody."],
+          ["Can I use this in Claude Desktop or Cursor?", "Yes! Open Quick Connect in the sidebar and paste the 1-line Remote MCP config into Claude, Cursor, Windsurf, or OpenClaw."]
+        ],
+        anns: [
+          ["v5.0 No-Login Playground Launched", "Full workspace with Plain Chat Playground, Rug Guard Lab, Image Studio, Live Route Ping, and bilingual dark/light themes."],
+          ["Glama Verified Grade A (4.2/5.0)", "Verified Remote MCP listing on Glama plus Official MCP Registry and full 22/22 coverage on PayAPI Market."],
+          ["Pay-After-Success Guarantee", "Settlement completes only after a valid 2xx response; invalid requests return HTTP 400 completely uncharged."]
+        ],
+        noWallet: "No Web3 wallet extension (Phantom / MetaMask / Coinbase Wallet) detected. You can keep testing free previews, or install Phantom with a few cents of Base USDC for 0-gas live results.",
         groups: { all: "All Categories", defi: "Crypto Safety & DeFi", search: "Live Web Search", ai: "AI Models & GPU", dev: "Web & Dev Tools" },
         prices: { all: "Any Price", cheap: "Micro (≤$0.01)", mid: "Standard ($0.015–$0.025)", pro: "Heavy AI (≥$0.03)" }
       }
@@ -846,57 +905,56 @@
     function rMeta(r) { return META_MAP[r.path] || { ico: "⚡", lat: "0.9s", zh: [r.name, r.description], en: [r.name, r.description] }; }
     function rTitle(r) { return (lang === "zh" ? rMeta(r).zh[0] : rMeta(r).en[0]) || r.name; }
     function rDesc(r) { return (lang === "zh" ? rMeta(r).zh[1] : rMeta(r).en[1]) || r.description; }
-    function fmtPrice(usdStr) {
-      const n = Number(usdStr || 0);
-      if (currencyMode === "cny") {
-        const y = (n * CNY_RATE).toFixed(2);
-        return (lang === "zh" ? "约 ¥" : "~¥") + y;
-      }
-      return "$" + usdStr + " USDC";
-    }
-    function fmtPriceAlt(usdStr) {
-      const n = Number(usdStr || 0);
-      return currencyMode === "cny" ? ("$" + usdStr + " USDC") : ("~¥" + (n * CNY_RATE).toFixed(2));
-    }
+    function fmtPrice(u) { return currencyMode === "cny" ? ((lang === "zh" ? "约 ¥" : "~¥") + (Number(u) * CNY_RATE).toFixed(2)) : ("$" + u + " USDC"); }
+    function fmtPriceAlt(u) { return currencyMode === "cny" ? ("$" + u + " USDC") : ("~¥" + (Number(u) * CNY_RATE).toFixed(2)); }
 
-    // Floating navbar scroll effect (HHAPI signature)
-    window.addEventListener("scroll", () => {
-      document.getElementById("nav-shell").classList.toggle("scrolled", window.scrollY > 24);
-    }, { passive: true });
+    // Sidebar Toggle & View Navigation
+    const shell = document.getElementById("app-shell");
+    document.getElementById("btn-toggle-sb").addEventListener("click", () => {
+      if (window.innerWidth <= 960) shell.classList.toggle("mobile-open");
+      else shell.classList.toggle("collapsed");
+    });
 
-    // Subtle wish/status rotator on Home
-    let wishIdx = 0;
-    function tickWish() {
-      const list = I18N[lang].wishes || [];
-      document.getElementById("wish-line").textContent = "— " + (list[wishIdx % list.length] || "");
-      wishIdx++;
-    }
-    setInterval(tickWish, 4500);
+    const VIEW_TITLES = {
+      playground: "navPlayground",
+      overview: "navOverview",
+      plaza: "navPlaza",
+      connect: "navConnect",
+      wallet: "navWallet"
+    };
 
-    // View Router (Home / Chat / Plaza)
     function setView(v) {
       currentView = v;
-      ["home", "chat", "plaza"].forEach(id => {
+      ["playground", "overview", "plaza", "connect", "wallet"].forEach(id => {
         document.getElementById("view-" + id).classList.toggle("hidden", id !== v);
       });
-      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+      document.querySelectorAll(".sb-item").forEach(b => b.classList.toggle("active", b.dataset.nav === v));
+      document.getElementById("topbar-title").textContent = t(VIEW_TITLES[v] || "navPlayground");
+      shell.classList.remove("mobile-open");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
-    document.getElementById("brand-home").addEventListener("click", () => setView("home"));
-    document.getElementById("hero-go-chat").addEventListener("click", () => setView("chat"));
-    document.getElementById("hero-go-plaza").addEventListener("click", () => setView("plaza"));
-    document.getElementById("chat-to-plaza").addEventListener("click", () => setView("plaza"));
+    document.querySelectorAll("[data-nav]").forEach(b => b.addEventListener("click", () => setView(b.dataset.nav)));
+    document.getElementById("pg-jump-plaza").addEventListener("click", () => setView("plaza"));
 
-    // Keyboard shortcut Cmd/Ctrl+K -> Plaza Search
+    // Sidebar Preset Workbenches (Rug Guard Lab & Image Studio!)
+    document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", () => {
+      const path = b.dataset.preset;
+      setView("playground");
+      const sel = document.getElementById("pg-tool-select");
+      sel.value = path;
+      const r = ROUTES.find(x => x.path === path);
+      if (r) sendChat((lang === "zh" ? "打开 " : "Open ") + rTitle(r) + " (" + r.path + ")");
+    }));
+
+    // Global Cmd+K Search -> Plaza
+    function openGlobalSearch() {
+      setView("plaza");
+      setTimeout(() => document.getElementById("plaza-search").focus(), 60);
+    }
+    document.getElementById("btn-global-search").addEventListener("click", openGlobalSearch);
     window.addEventListener("keydown", (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setView("plaza");
-        setTimeout(() => document.getElementById("plaza-search").focus(), 60);
-      } else if (e.key === "Escape") {
-        closeAllDrawers();
-      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openGlobalSearch(); }
+      else if (e.key === "Escape") closeAllDrawers();
     });
 
     // Theme & Language
@@ -910,10 +968,25 @@
     document.getElementById("btn-theme").addEventListener("click", () => applyTheme(theme === "light" ? "dark" : "light"));
     document.getElementById("btn-lang").addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
 
-    // Wallet & 0-Gas EIP-3009 Base USDC Payment
+    // Wallet + Real On-Chain Base USDC Balance Reader + 0-Gas EIP-3009 Pay
+    async function refreshBaseUsdcBalance(addr) {
+      if (!addr) return;
+      try {
+        const padded = addr.toLowerCase().replace(/^0x/, "").padStart(64, "0");
+        const r = await fetch("https://mainnet.base.org", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: BASE_USDC, data: "0x70a08231" + padded }, "latest"] })
+        });
+        const j = await r.json();
+        const bal = (Number(BigInt(j.result || "0x0")) / 1e6).toFixed(4);
+        document.getElementById("ov-usdc-bal").textContent = "$" + bal + " USDC";
+        document.getElementById("wal-bal-val").textContent = "$" + bal + " USDC";
+      } catch {}
+    }
+
     function updateWalletUI() {
-      const el = document.getElementById("wallet-txt");
-      el.textContent = connectedAccount ? (connectedAccount.slice(0, 6) + "..." + connectedAccount.slice(-4)) : t("walletConnect");
+      document.getElementById("wallet-label").textContent = connectedAccount ? (connectedAccount.slice(0, 6) + "..." + connectedAccount.slice(-4)) : t("walletConnect");
     }
     async function connectWallet() {
       const eth = window.ethereum;
@@ -923,11 +996,13 @@
       try {
         const cid = await eth.request({ method: "eth_chainId" });
         if (cid !== "0x2105") await eth.request({ method: "wallet_switchEthereumChain", params: [{ chainId: "0x2105" }] });
-      } catch (e) {}
+      } catch {}
       updateWalletUI();
+      if (connectedAccount) refreshBaseUsdcBalance(connectedAccount);
       return connectedAccount;
     }
-    document.getElementById("btn-wallet").addEventListener("click", () => { connectWallet().catch(e => alert(e.message || String(e))); });
+    document.getElementById("btn-wallet").addEventListener("click", () => connectWallet().catch(e => alert(e.message || String(e))));
+    document.getElementById("wal-connect-btn").addEventListener("click", () => connectWallet().catch(e => alert(e.message || String(e))));
 
     function randNonce32() {
       const a = new Uint8Array(32);
@@ -970,22 +1045,23 @@
         headers: { "Content-Type": "application/json", "PAYMENT-SIGNATURE": b64Json({ x402Version: 2, resource: v2.resource, accepted: accept, payload: { signature: sig, authorization: auth }, extensions: v2.extensions }) },
         body: JSON.stringify(payload || {})
       });
+      if (paidRes.ok) refreshBaseUsdcBalance(from);
       return { status: paidRes.status, data: await paidRes.json().catch(() => null), live: paidRes.ok };
     }
 
-    // Visual Card Builder (shared by Chat & Detail Drawer)
+    // Visual Card Builder
     function buildVisualCard(route, rawJson, isLive) {
       const d = rawJson?.data || rawJson || {};
       const box = document.createElement("div");
       box.className = "vcard";
-      const badge = '<span class="' + (isLive ? "tag-safe" : "tag-warn") + '">' + (isLive ? (lang === "zh" ? "✅ 链上实时结果" : "✅ Live Settled") : (lang === "zh" ? "免费示例 ($0)" : "Free Sample ($0)")) + '</span>';
+      const badge = '<span class="tag ' + (isLive ? "safe" : "warn") + '">' + (isLive ? (lang === "zh" ? "✅ 链上实时结果" : "✅ Live Settled") : (lang === "zh" ? "免费示例 ($0)" : "Free Preview ($0)")) + '</span>';
       let html = "";
       if (route.path === "/v1/security/pre-trade-audit") {
         const dec = String(d.decision || "SAFE_TO_TRADE");
-        const cls = dec === "SAFE_TO_TRADE" ? "tag-safe" : (dec === "CAUTION" ? "tag-warn" : "tag-bad");
+        const cls = dec === "SAFE_TO_TRADE" ? "safe" : (dec === "CAUTION" ? "warn" : "bad");
         const txt = lang === "zh" ? (dec === "SAFE_TO_TRADE" ? "🟢 安全可交易" : dec === "CAUTION" ? "🟡 谨慎观察" : "🔴 危险拦截（高危/貔貅）") : dec;
         html =
-          '<div class="vcard-top"><strong>' + esc(d.symbol || d.address || "Token") + ' (' + esc(d.chain || "base") + ')</strong><span class="' + cls + '">' + txt + '</span></div>' +
+          '<div class="vcard-top"><strong>' + esc(d.symbol || d.address || "Token") + ' (' + esc(d.chain || "base") + ')</strong><span class="tag ' + cls + '">' + txt + '</span></div>' +
           '<div class="kv-grid">' +
             '<div class="kv"><small>' + (lang === "zh" ? "综合风险分" : "Risk Score") + '</small><b class="tabular">' + esc(d.risk_score_0_100 ?? "-") + ' / 100</b></div>' +
             '<div class="kv"><small>' + (lang === "zh" ? "买入 / 卖出税" : "Buy / Sell Tax") + '</small><b class="tabular">' + esc(d.taxes?.buy_tax_pct ?? 0) + '% / ' + esc(d.taxes?.sell_tax_pct ?? 0) + '%</b></div>' +
@@ -1025,16 +1101,27 @@
       return box;
     }
 
-    // Intent Router for Plain Chat
+    // Intent Matcher (supports pinned tool from Composer dropdown OR smart auto-route!)
     function detectIntent(text) {
       const q = (text || "").trim();
-      const lower = q.toLowerCase();
-      const exact = ROUTES.find(r => q.includes(r.path));
-      if (exact) return { type: "route", path: exact.path, payload: exact.example || {} };
-      if (/什么功能|都能干嘛|怎么收费|多少钱|价目|目录|catalog|list|price|what can you do|help/i.test(q)) return { type: "catalog" };
+      const pinned = document.getElementById("pg-tool-select").value;
       const evm = q.match(/0x[a-fA-F0-9]{40}/);
       const sol = q.match(/\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/);
       const url = q.match(/https?:\/\/[^\s]+/);
+
+      const exact = ROUTES.find(r => q.includes(r.path));
+      if (exact) return { type: "route", path: exact.path, payload: exact.example || {} };
+
+      if (pinned && pinned !== "auto") {
+        const base = EXAMPLES[pinned] ? { ...EXAMPLES[pinned] } : {};
+        if (pinned === "/v1/security/pre-trade-audit" && (evm || sol)) base.address = evm ? evm[0] : sol[0];
+        else if (pinned.startsWith("/v1/search/") && q.length > 2) base.query = q;
+        else if (pinned === "/v1/gpu/flux-image" || pinned === "/v1/ai/nemotron-550b" || pinned === "/v1/ai/reasoning-120b") base.prompt = q;
+        return { type: "route", path: pinned, payload: base };
+      }
+
+      const lower = q.toLowerCase();
+      if (/什么功能|都能干嘛|怎么收费|多少钱|价目|目录|catalog|list|price|what can you do|help/i.test(q)) return { type: "catalog" };
       if (/套利|差价|arb|spread|dex/i.test(lower)) return { type: "route", path: "/v1/defi/base-dex-arb", payload: { chain: /sol/i.test(lower) ? "solana" : "base", ...(evm ? { token: evm[0] } : {}) } };
       if (/费率|funding|hyperliquid|永续/i.test(lower)) {
         const c = (q.match(/\b(BTC|ETH|SOL|HYPE|ARB|OP|DOGE|PEPE)\b/i) || [])[1];
@@ -1061,62 +1148,70 @@
       return { type: "route", path: "/v1/search/web-live", payload: { query: q } };
     }
 
-    // Chat Engine
-    const chatBox = document.getElementById("chat-messages");
-    function addUserBubble(txt) {
-      const d = document.createElement("div");
-      d.className = "bubble user";
-      d.textContent = txt;
-      chatBox.appendChild(d);
-      chatBox.scrollTop = chatBox.scrollHeight;
+    // Playground Chat Engine
+    const pgEmpty = document.getElementById("pg-empty");
+    const pgStream = document.getElementById("pg-stream");
+    const pgInput = document.getElementById("pg-input");
+
+    function showStream() {
+      pgEmpty.classList.add("hidden");
+      pgStream.classList.remove("hidden");
     }
-    function addBotBubble(txt, nodes = []) {
+    function resetPlayground() {
+      pgStream.innerHTML = "";
+      pgStream.classList.add("hidden");
+      pgEmpty.classList.remove("hidden");
+    }
+    document.getElementById("pg-clear-btn").addEventListener("click", resetPlayground);
+
+    function addBubble(role, text, nodes = []) {
+      showStream();
       const d = document.createElement("div");
-      d.className = "bubble bot";
+      d.className = "msg " + role;
       const p = document.createElement("div");
-      p.textContent = txt;
+      p.textContent = text;
       d.appendChild(p);
       nodes.forEach(n => d.appendChild(n));
-      chatBox.appendChild(d);
-      chatBox.scrollTop = chatBox.scrollHeight;
+      pgStream.appendChild(d);
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
       return d;
-    }
-    function resetChat() {
-      chatBox.innerHTML = "";
-      addBotBubble(t("welcome"));
     }
 
     async function sendChat(text) {
       const clean = (text || "").trim();
       if (!clean || !ROUTES.length) return;
-      if (currentView !== "chat") setView("chat");
-      addUserBubble(clean);
+      if (currentView !== "playground") setView("playground");
+      sessionCount++;
+      document.getElementById("ov-session-cnt").textContent = String(sessionCount);
+      addBubble("user", clean);
+
       const intent = detectIntent(clean);
       if (intent.type === "catalog") {
         const box = document.createElement("div");
         box.className = "vcard";
         box.innerHTML = ROUTES.map(r => '<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;"><span>' + rMeta(r).ico + ' <strong>' + esc(rTitle(r)) + '</strong> <span style="color:var(--text-2);">— ' + esc(rDesc(r)) + '</span></span><span class="tabular" style="font-weight:700;color:var(--sky);white-space:nowrap;">' + fmtPrice(r.priceUsd) + '</span></div>').join("");
-        addBotBubble(lang === "zh" ? "目前共支持 " + ROUTES.length + " 项即开即用能力，点工具广场还能按分类筛选：" : "All " + ROUTES.length + " live pay-per-call tools:", [box]);
+        addBubble("bot", lang === "zh" ? "全部 " + ROUTES.length + " 项按次工具价目如下（点左侧「工具广场」可按分类与价格筛选）：" : "All " + ROUTES.length + " live pay-per-call tools:", [box]);
         return;
       }
+
       const route = ROUTES.find(r => r.path === intent.path) || ROUTES[0];
-      const wait = addBotBubble(lang === "zh" ? "正在匹配「" + rTitle(route) + "」并加载免费示例..." : "Matched " + rTitle(route) + " — loading free preview...");
+      const wait = addBubble("bot", lang === "zh" ? "正在调用「" + rTitle(route) + "」免费示例..." : "Loading free preview for " + rTitle(route) + "...");
       try {
         const res = await fetch(route.sampleUrl);
         const sample = await res.json();
         wait.innerHTML = "";
         const intro = document.createElement("div");
         intro.textContent = lang === "zh"
-          ? "已为你匹配「" + rTitle(route) + "」（单次实时查询 " + fmtPrice(route.priceUsd) + " / $" + route.priceUsd + " USDC），以下是免费可视化示例："
-          : "Matched " + rTitle(route) + " ($" + route.priceUsd + " USDC for live data). Free preview:";
+          ? "已匹配「" + rTitle(route) + "」（单次实时查询 " + fmtPrice(route.priceUsd) + " / $" + route.priceUsd + " USDC），先为你展示免费可视化效果："
+          : "Matched " + rTitle(route) + " ($" + route.priceUsd + " USDC for live data). Free visual preview:";
         wait.appendChild(intro);
         wait.appendChild(buildVisualCard(route, sample, false));
 
-        const acts = document.createElement("div");
-        acts.className = "bubble-actions";
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;";
         const payBtn = document.createElement("button");
         payBtn.className = "btn emerald sm";
-        payBtn.textContent = lang === "zh" ? "⚡ 付 " + fmtPrice(route.priceUsd) + " 查此刻实时结果 (0 Gas)" : "⚡ Pay $" + route.priceUsd + " for Live Result (0 Gas)";
+        payBtn.textContent = lang === "zh" ? "⚡ 付 " + fmtPrice(route.priceUsd) + " 查此刻实时结果 (0 Gas)" : "⚡ Pay $" + route.priceUsd + " Live (0 Gas)";
         payBtn.addEventListener("click", async () => {
           payBtn.disabled = true;
           const prev = payBtn.textContent;
@@ -1128,89 +1223,129 @@
               raw.className = "raw";
               raw.innerHTML = "<summary>JSON</summary><pre></pre>";
               raw.querySelector("pre").textContent = JSON.stringify(liveRes.data, null, 2);
-              addBotBubble(lang === "zh" ? "✅ 结算完成！这是此刻全网最新实时结果：" : "✅ Base USDC settled! Live result:", [buildVisualCard(route, liveRes.data, true), raw]);
+              addBubble("bot", lang === "zh" ? "✅ Base USDC 结算成功！这是此刻最新实时结果：" : "✅ Base USDC settled! Live result:", [buildVisualCard(route, liveRes.data, true), raw]);
             } else {
-              addBotBubble((lang === "zh" ? "⚠️ 未扣款：" : "⚠️ Uncharged: ") + JSON.stringify(liveRes.data));
+              addBubble("bot", (lang === "zh" ? "⚠️ 未扣款：" : "⚠️ Uncharged: ") + JSON.stringify(liveRes.data));
             }
           } catch (e) {
-            addBotBubble("⚠️ " + (e.message || String(e)));
+            addBubble("bot", "⚠️ " + (e.message || String(e)));
           } finally {
             payBtn.disabled = false;
             payBtn.textContent = prev;
           }
         });
-        const detBtn = document.createElement("button");
-        detBtn.className = "btn sm";
-        detBtn.textContent = lang === "zh" ? "详情 / API 代码 >" : "Details & API >";
-        detBtn.addEventListener("click", () => openDetailDrawer(route, "api"));
-        acts.appendChild(payBtn);
-        acts.appendChild(detBtn);
-        wait.appendChild(acts);
+        const apiBtn = document.createElement("button");
+        apiBtn.className = "btn sm";
+        apiBtn.textContent = lang === "zh" ? "查看 API / MCP 代码 >" : "API / MCP Code >";
+        apiBtn.addEventListener("click", () => openDetailDrawer(route, "api"));
+        row.appendChild(payBtn);
+        row.appendChild(apiBtn);
+        wait.appendChild(row);
 
         const raw = document.createElement("details");
         raw.className = "raw";
         raw.innerHTML = "<summary>" + (lang === "zh" ? "展开开发者原始 JSON" : "Show raw JSON") + "</summary><pre></pre>";
         raw.querySelector("pre").textContent = JSON.stringify(sample, null, 2);
         wait.appendChild(raw);
-        chatBox.scrollTop = chatBox.scrollHeight;
       } catch (e) {
         wait.textContent = "Error: " + (e.message || String(e));
       }
     }
 
-    document.getElementById("chat-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("chat-input");
-      const val = inp.value;
-      inp.value = "";
-      sendChat(val);
+    document.getElementById("pg-send-btn").addEventListener("click", () => {
+      const v = pgInput.value;
+      pgInput.value = "";
+      sendChat(v);
     });
-    document.getElementById("home-ask-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("home-ask-input");
-      const val = inp.value || (I18N[lang].chips[0]);
-      inp.value = "";
-      sendChat(val);
+    pgInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        const v = pgInput.value;
+        pgInput.value = "";
+        sendChat(v);
+      }
     });
-    document.getElementById("btn-clear-chat").addEventListener("click", resetChat);
-    document.querySelectorAll(".scene-card").forEach(c => c.addEventListener("click", () => {
-      const k = c.dataset.promptKey;
-      if (k === "dev") { setView("plaza"); return; }
-      const p = k === "rug" ? I18N[lang].chips[0] : I18N[lang].chips[4];
-      sendChat(p);
-    }));
 
-    function renderChipsAndSidebar() {
-      const hc = document.getElementById("home-chips");
-      const cc = document.getElementById("chat-chips");
-      hc.innerHTML = "";
-      cc.innerHTML = "";
-      (I18N[lang].chips || []).forEach(txt => {
-        [hc, cc].forEach(parent => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "chip";
-          b.textContent = txt;
-          b.addEventListener("click", () => sendChat(txt));
-          parent.appendChild(b);
-        });
-      });
-
-      const side = document.getElementById("chat-side-list");
-      side.innerHTML = "";
-      const topPaths = ["/v1/security/pre-trade-audit", "/v1/defi/base-dex-arb", "/v1/crypto/market-pulse", "/v1/search/web-live", "/v1/ai/nemotron-550b", "/v1/gpu/flux-image", "/v1/ai/vision-analyze", "/v1/gpu/audio-transcribe"];
-      topPaths.forEach(p => {
-        const r = ROUTES.find(x => x.path === p);
-        if (!r) return;
+    function renderStartersAndSelect() {
+      const sg = document.getElementById("starter-grid");
+      sg.innerHTML = "";
+      (I18N[lang].starters || []).forEach(st => {
         const b = document.createElement("button");
-        b.className = "side-btn";
-        b.innerHTML = '<span>' + rMeta(r).ico + ' ' + esc(rTitle(r)) + '</span><span class="side-price">' + fmtPrice(r.priceUsd) + '</span>';
-        b.addEventListener("click", () => sendChat((lang === "zh" ? "体验 " : "Try ") + rTitle(r) + " (" + r.path + ")"));
-        side.appendChild(b);
+        b.className = "starter-card";
+        b.innerHTML = '<span class="starter-ico">' + st.ico + '</span><div><b>' + esc(st.title) + '</b><span>' + esc(st.desc) + '</span></div>';
+        b.addEventListener("click", () => sendChat(st.prompt));
+        sg.appendChild(b);
       });
+
+      const sel = document.getElementById("pg-tool-select");
+      const prev = sel.value || "auto";
+      sel.innerHTML = '<option value="auto">' + (lang === "zh" ? "✨ 智能自动匹配工具 (22)" : "✨ Auto-Match Best Tool (22)") + '</option>';
+      ROUTES.forEach(r => {
+        const o = document.createElement("option");
+        o.value = r.path;
+        o.textContent = rMeta(r).ico + " " + rTitle(r) + " (" + fmtPrice(r.priceUsd) + ")";
+        sel.appendChild(o);
+      });
+      sel.value = prev;
     }
 
-    // Tool Plaza (HHAPI /pricing style!)
+    // Overview: Real Live Ping + Health + FAQ + Announcements
+    async function runPingAndHealth() {
+      const pingEl = document.getElementById("ping-edge");
+      const badgeEl = document.getElementById("ov-health-badge");
+      pingEl.textContent = "...";
+      const t0 = performance.now();
+      try {
+        const res = await fetch(API_BASE + "/health");
+        const ms = Math.round(performance.now() - t0);
+        const j = await res.json();
+        pingEl.textContent = ms + " ms · OK";
+        badgeEl.textContent = j.ok ? ("Healthy · " + j.endpoints + " Tools") : "Degraded";
+        document.getElementById("ov-tool-cnt").textContent = String(j.endpoints || 22);
+        document.getElementById("up-search").textContent = (j.premium_providers?.tavily && j.premium_providers?.exa) ? "100.00%" : "Partial";
+        document.getElementById("up-ai").textContent = j.ai_binding ? "100.00%" : "Partial";
+      } catch {
+        pingEl.textContent = "Retry";
+        badgeEl.textContent = "Offline?";
+      }
+    }
+    document.getElementById("btn-ping-all").addEventListener("click", runPingAndHealth);
+    document.querySelectorAll(".copy-url-btn").forEach(b => b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(b.dataset.url);
+      const prev = b.textContent;
+      b.textContent = "Copied!";
+      setTimeout(() => { b.textContent = prev; }, 1200);
+    }));
+
+    function renderOverviewStatic() {
+      const fq = document.getElementById("faq-list");
+      fq.innerHTML = "";
+      (I18N[lang].faqs || []).forEach(([q, a], idx) => {
+        const div = document.createElement("div");
+        div.className = "faq-item";
+        div.innerHTML = '<button class="faq-q"><span>' + esc(q) + '</span><span>' + (idx === 0 ? "−" : "+") + '</span></button><div class="faq-a' + (idx === 0 ? "" : " hidden") + '">' + esc(a) + '</div>';
+        const btn = div.querySelector(".faq-q");
+        const ans = div.querySelector(".faq-a");
+        btn.addEventListener("click", () => {
+          const open = !ans.classList.contains("hidden");
+          ans.classList.toggle("hidden", open);
+          btn.children[1].textContent = open ? "+" : "−";
+        });
+        fq.appendChild(div);
+      });
+
+      const al = document.getElementById("ann-list");
+      al.innerHTML = (I18N[lang].anns || []).map(([h, b]) =>
+        '<div style="padding-bottom:10px;border-bottom:1px solid var(--border);"><strong style="color:var(--text);display:block;margin-bottom:3px;">' + esc(h) + '</strong><span>' + esc(b) + '</span></div>'
+      ).join("");
+    }
+
+    // Tool Plaza (HHAPI /pricing)
+    function sparkHtml() {
+      let s = '<span class="spark">';
+      for (let i = 0; i < 20; i++) s += '<i></i>';
+      return s + '</span>';
+    }
     function getFilteredRoutes() {
       const q = (document.getElementById("plaza-search").value || "").trim().toLowerCase();
       let arr = ROUTES.filter(r => {
@@ -1219,7 +1354,7 @@
         if (filterPrice === "cheap" && p > 0.01) return false;
         if (filterPrice === "mid" && (p < 0.015 || p > 0.025)) return false;
         if (filterPrice === "pro" && p < 0.03) return false;
-        if (q && !(rTitle(r) + " " + rDesc(r) + " " + r.name + " " + r.path + " " + r.category).toLowerCase().includes(q)) return false;
+        if (q && !(rTitle(r) + " " + rDesc(r) + " " + r.name + " " + r.path).toLowerCase().includes(q)) return false;
         return true;
       });
       if (sortMode === "price_asc") arr = [...arr].sort((a, b) => Number(a.priceUsd) - Number(b.priceUsd));
@@ -1227,24 +1362,16 @@
       return arr;
     }
 
-    function sparkHtml() {
-      let s = '<span class="spark">';
-      for (let i = 0; i < 20; i++) s += '<i></i>';
-      return s + '</span>';
-    }
-
     function renderPlaza() {
       const list = getFilteredRoutes();
-      document.getElementById("plaza-count-line").textContent = lang === "zh"
-        ? "本站当前已启用工具，总计 " + ROUTES.length + " 个"
-        : ROUTES.length + " live tools enabled across Cloudflare Edge";
+      document.getElementById("plaza-sub-count").textContent = lang === "zh"
+        ? "本站当前已启用工具，总计 " + ROUTES.length + " 个 · 清晰比较单次价格与实时可用率"
+        : ROUTES.length + " live tools enabled · compare per-call pricing and uptime at a glance";
       document.getElementById("filtered-count").textContent = lang === "zh" ? (list.length + " 个工具") : (list.length + " tools");
-
       const grid = document.getElementById("plaza-grid");
       const tbody = document.getElementById("plaza-table-body");
       grid.classList.toggle("hidden", layoutMode !== "card");
       document.getElementById("plaza-table-wrap").classList.toggle("hidden", layoutMode !== "table");
-
       grid.innerHTML = "";
       tbody.innerHTML = "";
 
@@ -1252,90 +1379,69 @@
         const m = rMeta(r);
         const grpLabel = I18N[lang].groups[r.group] || r.group;
         const billTag = Number(r.priceUsd) >= 0.03
-          ? '<span class="pill-mini" style="background:var(--amber-soft);color:var(--amber);">' + (lang === "zh" ? "重算力/AI" : "Heavy AI") + '</span>'
-          : '<span class="pill-mini" style="background:var(--sky-soft);color:var(--sky);">' + (lang === "zh" ? "按次计费" : "Pay-Per-Call") + '</span>';
+          ? '<span class="tag warn">' + (lang === "zh" ? "重算力/AI" : "Heavy AI") + '</span>'
+          : '<span class="tag sky">' + (lang === "zh" ? "按次计费" : "Pay-Per-Call") + '</span>';
 
         const card = document.createElement("div");
         card.className = "mcard";
         card.innerHTML =
-          '<div class="mcard-head">' +
-            '<div class="mcard-id">' +
-              '<span class="mcard-ico">' + m.ico + '</span>' +
-              '<div><div class="mcard-name">' + esc(rTitle(r)) + '</div><div class="mcard-subpath">POST ' + esc(r.path) + '</div></div>' +
-            '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">' +
+            '<div style="display:flex;align-items:center;gap:10px;min-width:0;"><span class="mcard-ico">' + m.ico + '</span><div><div style="font-weight:600;font-size:15px;">' + esc(rTitle(r)) + '</div><div style="font-family:var(--mono);font-size:11.5px;color:var(--text-3);">POST ' + esc(r.path) + '</div></div></div>' +
             billTag +
           '</div>' +
-          '<p class="mcard-desc">' + esc(rDesc(r)) + '</p>' +
+          '<p style="margin:0;font-size:13.5px;color:var(--text-2);">' + esc(rDesc(r)) + '</p>' +
           '<div class="price-row tabular">' +
-            '<div class="price-cell"><small>' + (lang === "zh" ? "单次实时" : "Per Call") + '</small><b>' + fmtPrice(r.priceUsd) + '</b></div>' +
-            '<div class="price-cell"><small>' + (lang === "zh" ? "参考折算" : "Equivalent") + '</small><b>' + fmtPriceAlt(r.priceUsd) + '</b></div>' +
-            '<div class="price-cell"><small>' + (lang === "zh" ? "示例体验" : "Preview") + '</small><b style="color:var(--emerald);">' + (lang === "zh" ? "免费 $0" : "Free $0") + '</b></div>' +
+            '<div><small>' + (lang === "zh" ? "单次实时" : "Per Call") + '</small><b>' + fmtPrice(r.priceUsd) + '</b></div>' +
+            '<div><small>' + (lang === "zh" ? "折算参考" : "Equivalent") + '</small><b>' + fmtPriceAlt(r.priceUsd) + '</b></div>' +
+            '<div><small>' + (lang === "zh" ? "示例体验" : "Preview") + '</small><b style="color:var(--emerald);">' + (lang === "zh" ? "免费 $0" : "Free $0") + '</b></div>' +
           '</div>' +
-          '<div class="mcard-meta">' +
-            '<span class="pill-mini" style="background:var(--emerald-soft);color:var(--emerald);">' + esc(grpLabel) + '</span>' +
-            '<span style="color:var(--text-3);">' + (lang === "zh" ? "Base USDC · 0 Gas · 成功才扣" : "Base USDC · 0 Gas · Pay-after-2xx") + '</span>' +
-          '</div>' +
-          '<div class="telemetry tabular">' +
-            '<span class="spark-wrap"><span>' + (lang === "zh" ? "状态" : "Uptime") + ' <strong style="color:var(--emerald);">100.0%</strong></span>' + sparkHtml() + '<span>' + (lang === "zh" ? "延迟 " : "Lat ") + m.lat + '</span></span>' +
-            '<div style="display:flex;gap:10px;align-items:center;">' +
-              '<button class="detail-link try-chat-btn">' + (lang === "zh" ? "对话试用" : "Chat") + '</button>' +
-              '<button class="detail-link open-det-btn">' + (lang === "zh" ? "详情 >" : "Details >") + '</button>' +
-            '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--text-2);" class="tabular">' +
+            '<span style="display:inline-flex;align-items:center;gap:7px;"><span>100.0%</span>' + sparkHtml() + '<span>' + m.lat + '</span></span>' +
+            '<div style="display:flex;gap:8px;"><button class="btn sm blue t-chat">' + (lang === "zh" ? "游乐场试用" : "Chat") + '</button><button class="btn sm t-det">' + (lang === "zh" ? "详情 >" : "Details >") + '</button></div>' +
           '</div>';
-        card.querySelector(".try-chat-btn").addEventListener("click", () => sendChat((lang === "zh" ? "体验 " : "Try ") + rTitle(r) + " (" + r.path + ")"));
-        card.querySelector(".open-det-btn").addEventListener("click", () => openDetailDrawer(r, "try"));
+        card.querySelector(".t-chat").addEventListener("click", () => sendChat((lang === "zh" ? "体验 " : "Try ") + rTitle(r) + " (" + r.path + ")"));
+        card.querySelector(".t-det").addEventListener("click", () => openDetailDrawer(r, "try"));
         grid.appendChild(card);
 
         const tr = document.createElement("tr");
         tr.innerHTML =
           '<td><strong>' + m.ico + ' ' + esc(rTitle(r)) + '</strong></td>' +
-          '<td><span class="pill-mini" style="background:var(--emerald-soft);color:var(--emerald);">' + esc(grpLabel) + '</span></td>' +
+          '<td><span class="tag safe">' + esc(grpLabel) + '</span></td>' +
           '<td class="tabular"><strong>' + fmtPrice(r.priceUsd) + '</strong> <small style="color:var(--text-3);">(' + fmtPriceAlt(r.priceUsd) + ')</small></td>' +
           '<td class="tabular" style="color:var(--emerald);font-weight:600;">100.0% · ' + m.lat + '</td>' +
           '<td style="font-family:var(--mono);font-size:12px;color:var(--text-2);">' + esc(r.path) + '</td>' +
-          '<td><button class="btn sm primary">' + (lang === "zh" ? "试用 / 详情" : "Try / API") + '</button></td>';
+          '<td><button class="btn sm blue">' + (lang === "zh" ? "试用 / API" : "Try / API") + '</button></td>';
         tr.addEventListener("click", () => openDetailDrawer(r, "try"));
         tbody.appendChild(tr);
       });
     }
 
-    // Toolbar controls
     document.getElementById("plaza-search").addEventListener("input", renderPlaza);
-    document.getElementById("cur-cny").addEventListener("click", () => {
-      currencyMode = "cny";
-      document.getElementById("cur-cny").classList.add("active");
-      document.getElementById("cur-usd").classList.remove("active");
-      renderPlaza(); renderChipsAndSidebar();
-    });
-    document.getElementById("cur-usd").addEventListener("click", () => {
-      currencyMode = "usd";
-      document.getElementById("cur-usd").classList.add("active");
-      document.getElementById("cur-cny").classList.remove("active");
-      renderPlaza(); renderChipsAndSidebar();
-    });
-    document.getElementById("lay-card").addEventListener("click", () => {
-      layoutMode = "card";
-      document.getElementById("lay-card").classList.add("active");
-      document.getElementById("lay-table").classList.remove("active");
-      renderPlaza();
-    });
-    document.getElementById("lay-table").addEventListener("click", () => {
-      layoutMode = "table";
-      document.getElementById("lay-table").classList.add("active");
-      document.getElementById("lay-card").classList.remove("active");
-      renderPlaza();
-    });
+    document.getElementById("cur-cny").addEventListener("click", () => { currencyMode = "cny"; document.getElementById("cur-cny").classList.add("active"); document.getElementById("cur-usd").classList.remove("active"); renderPlaza(); renderStartersAndSelect(); });
+    document.getElementById("cur-usd").addEventListener("click", () => { currencyMode = "usd"; document.getElementById("cur-usd").classList.add("active"); document.getElementById("cur-cny").classList.remove("active"); renderPlaza(); renderStartersAndSelect(); });
+    document.getElementById("lay-card").addEventListener("click", () => { layoutMode = "card"; document.getElementById("lay-card").classList.add("active"); document.getElementById("lay-table").classList.remove("active"); renderPlaza(); });
+    document.getElementById("lay-table").addEventListener("click", () => { layoutMode = "table"; document.getElementById("lay-table").classList.add("active"); document.getElementById("lay-card").classList.remove("active"); renderPlaza(); });
     document.getElementById("btn-sort").addEventListener("click", () => {
-      const order = ["default", "price_asc", "price_desc"];
-      sortMode = order[(order.indexOf(sortMode) + 1) % order.length];
-      const labels = lang === "zh"
-        ? { default: "推荐排序", price_asc: "价格从低到高", price_desc: "价格从高到低" }
-        : { default: "Featured", price_asc: "Price Low→High", price_desc: "Price High→Low" };
-      document.getElementById("sort-label").textContent = labels[sortMode];
+      const ord = ["default", "price_asc", "price_desc"];
+      sortMode = ord[(ord.indexOf(sortMode) + 1) % ord.length];
+      const lbl = lang === "zh" ? { default: "推荐排序", price_asc: "价格低→高", price_desc: "价格高→低" } : { default: "Featured", price_asc: "Low→High", price_desc: "High→Low" };
+      document.getElementById("sort-label").textContent = lbl[sortMode];
       renderPlaza();
     });
 
-    // Drawers (Filter Left + Detail Right)
+    // Quick Connect code boxes
+    function renderConnectSnippets() {
+      document.getElementById("c-mcp").textContent = JSON.stringify({ mcpServers: { "sage-x402-tools": { url: API_BASE + "/mcp" } } }, null, 2);
+      document.getElementById("c-cli").textContent = "# List all 22 live tools (free)\nnpx -y github:mazhic87/x402-rug-guard catalog\n\n# Free pre-trade rug check preview\nnpx -y github:mazhic87/x402-rug-guard audit 0x940181a94a35a4569e4529a3cdfb74e38fd98631 --chain base --sample\n\n# Install SKILL.md into OpenClaw / Claude Code / Codex\nnpx skills add mazhic87/x402-rug-guard";
+      document.getElementById("c-sdk").textContent = 'import { wrapFetchWithPayment } from "x402-fetch";\nimport { privateKeyToAccount } from "viem/accounts";\nimport { createSageClient, assertSafeToTrade } from "x402-rug-guard";\n\nconst account = privateKeyToAccount(process.env.BOT_PRIVATE_KEY);\nconst sage = createSageClient({ fetch: wrapFetchWithPayment(fetch, account) });\nconst res = await sage.preTradeAudit({ address: "0x940181a94a35a4569e4529a3cdfb74e38fd98631", chain: "base" });\nconst verdict = assertSafeToTrade(res.data, { maxBuyTaxPct: 5, maxSellTaxPct: 5 });';
+    }
+    document.querySelectorAll("[data-copy-id]").forEach(btn => btn.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById(btn.dataset.copyId).textContent);
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+    }));
+
+    // Drawers
     const backdrop = document.getElementById("backdrop");
     const filterDrawer = document.getElementById("filter-drawer");
     const detailDrawer = document.getElementById("detail-drawer");
@@ -1349,36 +1455,27 @@
     document.getElementById("close-detail").addEventListener("click", closeAllDrawers);
 
     function renderFilterChips() {
-      const catBox = document.getElementById("f-cat-chips");
-      const prBox = document.getElementById("f-price-chips");
-      catBox.innerHTML = "";
-      prBox.innerHTML = "";
+      const cb = document.getElementById("f-cat-chips");
+      const pb = document.getElementById("f-price-chips");
+      cb.innerHTML = ""; pb.innerHTML = "";
       Object.entries(I18N[lang].groups).forEach(([k, label]) => {
         const cnt = k === "all" ? ROUTES.length : ROUTES.filter(r => r.group === k).length;
         const b = document.createElement("button");
         b.className = "fchip" + (filterGroup === k ? " active" : "");
         b.textContent = label + " (" + cnt + ")";
         b.addEventListener("click", () => { filterGroup = k; renderFilterChips(); renderPlaza(); });
-        catBox.appendChild(b);
+        cb.appendChild(b);
       });
       Object.entries(I18N[lang].prices).forEach(([k, label]) => {
         const b = document.createElement("button");
         b.className = "fchip" + (filterPrice === k ? " active" : "");
         b.textContent = label;
         b.addEventListener("click", () => { filterPrice = k; renderFilterChips(); renderPlaza(); });
-        prBox.appendChild(b);
+        pb.appendChild(b);
       });
     }
-    document.getElementById("btn-open-filter").addEventListener("click", () => {
-      renderFilterChips();
-      backdrop.classList.add("open");
-      filterDrawer.classList.add("open");
-    });
-    document.getElementById("btn-reset-filters").addEventListener("click", () => {
-      filterGroup = "all"; filterPrice = "all";
-      document.getElementById("plaza-search").value = "";
-      renderFilterChips(); renderPlaza();
-    });
+    document.getElementById("btn-open-filter").addEventListener("click", () => { renderFilterChips(); backdrop.classList.add("open"); filterDrawer.classList.add("open"); });
+    document.getElementById("btn-reset-filters").addEventListener("click", () => { filterGroup = "all"; filterPrice = "all"; document.getElementById("plaza-search").value = ""; renderFilterChips(); renderPlaza(); });
 
     function openDetailDrawer(route, tab = "try") {
       activeDetailRoute = route;
@@ -1402,70 +1499,52 @@
       if (!r) return;
       const body = document.getElementById("detail-body");
       const m = rMeta(r);
-
       if (activeDetailTab === "overview") {
         body.innerHTML =
-          '<p style="margin:0 0 16px;color:var(--text-2);font-size:14px;">' + esc(rDesc(r)) + '</p>' +
-          '<div class="kv-grid" style="margin-bottom:16px;">' +
-            '<div class="kv"><small>' + (lang === "zh" ? "单次人民币约价" : "Est. CNY") + '</small><b class="tabular">~¥' + (Number(r.priceUsd) * CNY_RATE).toFixed(2) + '</b></div>' +
+          '<p style="margin:0 0 14px;color:var(--text-2);font-size:14px;">' + esc(rDesc(r)) + '</p>' +
+          '<div class="kv-grid" style="margin-bottom:14px;">' +
+            '<div class="kv"><small>' + (lang === "zh" ? "人民币约价" : "Est. CNY") + '</small><b class="tabular">~¥' + (Number(r.priceUsd) * CNY_RATE).toFixed(2) + '</b></div>' +
             '<div class="kv"><small>Base USDC</small><b class="tabular">$' + esc(r.priceUsd) + '</b></div>' +
-            '<div class="kv"><small>' + (lang === "zh" ? "可用率 / 延迟" : "Uptime / Latency") + '</small><b style="color:var(--emerald);">100% · ' + m.lat + '</b></div>' +
+            '<div class="kv"><small>' + (lang === "zh" ? "延迟 / 可用率" : "Latency") + '</small><b style="color:var(--emerald);">100% · ' + m.lat + '</b></div>' +
           '</div>' +
-          '<div class="vcard">' +
-            '<strong style="display:block;margin-bottom:6px;">' + (lang === "zh" ? "安全计费保障（Pay-After-Success）" : "Pay-After-Success Guarantee") + '</strong>' +
-            '<div style="font-size:13.5px;color:var(--text-2);">' +
-              (lang === "zh"
-                ? "1. 每次调用前可先免费访问 /sample 预览输出格式；<br/>2. 参数错误返回 HTTP 400，绝对不扣钱；<br/>3. 仅在服务端成功返回 2xx 真数据时，才通过 PayAI 0 Gas 结算 Base USDC。"
-                : "1. Preview any endpoint free via /sample.<br/>2. Invalid inputs return HTTP 400 uncharged.<br/>3. Base USDC settles via PayAI 0-gas EIP-3009 only after a 2xx response.") +
-            '</div>' +
-          '</div>';
+          '<div class="vcard"><strong style="display:block;margin-bottom:6px;">' + (lang === "zh" ? "安全计费规则" : "Pay-After-Success Rule") + '</strong><div style="font-size:13px;color:var(--text-2);">' +
+          (lang === "zh" ? "支持先免费看 /sample；参数错返回 400 不扣钱；仅在返回 2xx 有效数据后 0 Gas 结算 Base USDC。" : "Free /sample preview; HTTP 400 uncharged; Base USDC settles gaslessly only after 2xx success.") + '</div></div>';
         return;
       }
-
       if (activeDetailTab === "api") {
         const mcpJson = JSON.stringify({ mcpServers: { "sage-x402-tools": { url: API_BASE + "/mcp" } } }, null, 2);
         const curlCmd = 'curl -i -X POST "' + API_BASE + r.path + '" \\\n  -H "Content-Type: application/json" \\\n  -d \'' + JSON.stringify(r.example || {}) + "'";
-        const npxCmd = 'npx -y github:mazhic87/x402-rug-guard call ' + r.path + ' --sample';
         body.innerHTML =
-          '<div class="side-heading">1. Remote MCP (Claude / Cursor / OpenClaw)</div>' +
-          '<div class="code-box" style="margin-bottom:16px;"><button class="copy-mini" data-copy="mcp">Copy</button>' + esc(mcpJson) + '</div>' +
-          '<div class="side-heading">2. cURL (HTTP x402 Base USDC)</div>' +
-          '<div class="code-box" style="margin-bottom:16px;"><button class="copy-mini" data-copy="curl">Copy</button>' + esc(curlCmd) + '</div>' +
-          '<div class="side-heading">3. Zero-Install CLI (Node 20+)</div>' +
-          '<div class="code-box"><button class="copy-mini" data-copy="npx">Copy</button>' + esc(npxCmd) + '</div>';
-        const copyMap = { mcp: mcpJson, curl: curlCmd, npx: npxCmd };
-        body.querySelectorAll(".copy-mini").forEach(btn => btn.addEventListener("click", async () => {
-          await navigator.clipboard.writeText(copyMap[btn.dataset.copy]);
-          btn.textContent = "Copied!";
-          setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+          '<div class="sb-group-label" style="padding-left:0;">Remote MCP (Claude / Cursor / OpenClaw)</div>' +
+          '<div class="code-box" style="margin-bottom:14px;"><button class="copy-mini" data-dc="mcp">Copy</button>' + esc(mcpJson) + '</div>' +
+          '<div class="sb-group-label" style="padding-left:0;">cURL (HTTP x402)</div>' +
+          '<div class="code-box"><button class="copy-mini" data-dc="curl">Copy</button>' + esc(curlCmd) + '</div>';
+        const cm = { mcp: mcpJson, curl: curlCmd };
+        body.querySelectorAll("[data-dc]").forEach(b => b.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(cm[b.dataset.dc]);
+          b.textContent = "Copied!";
+          setTimeout(() => { b.textContent = "Copy"; }, 1200);
         }));
         return;
       }
-
-      // Tab: Try Live
       body.innerHTML =
-        '<p style="margin:0 0 12px;font-size:13.5px;color:var(--text-2);">' + esc(rDesc(r)) + '</p>' +
-        '<label style="display:block;font-size:12px;color:var(--text-3);margin-bottom:6px;">' + (lang === "zh" ? "请求参数（可直接修改，或保持默认示例）" : "Request Parameters (JSON)") + '</label>' +
-        '<textarea id="d-payload" style="width:100%;min-height:90px;background:var(--surface-3);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px;font-family:var(--mono);font-size:12.5px;">' + esc(JSON.stringify(r.example || {}, null, 2)) + '</textarea>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px;">' +
-          '<button class="btn primary sm" id="d-run-sample">' + (lang === "zh" ? "免费看示例 ($0)" : "Free Preview ($0)") + '</button>' +
-          '<button class="btn emerald sm" id="d-run-pay">⚡ ' + (lang === "zh" ? "付 " + fmtPrice(r.priceUsd) + " 查实时 (0 Gas)" : "Pay $" + r.priceUsd + " Live (0 Gas)") + '</button>' +
-        '</div>' +
-        '<div id="d-out"></div>';
-
+        '<p style="margin:0 0 10px;font-size:13.5px;color:var(--text-2);">' + esc(rDesc(r)) + '</p>' +
+        '<textarea id="d-payload" style="width:100%;min-height:86px;background:var(--surface-3);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-family:var(--mono);font-size:12.5px;">' + esc(JSON.stringify(r.example || {}, null, 2)) + '</textarea>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;">' +
+          '<button class="btn blue sm" id="d-run-sample">' + (lang === "zh" ? "免费看示例 ($0)" : "Free Preview ($0)") + '</button>' +
+          '<button class="btn emerald sm" id="d-run-pay">⚡ ' + (lang === "zh" ? "付 " + fmtPrice(r.priceUsd) + " 查实时 (0 Gas)" : "Pay $" + r.priceUsd + " Live") + '</button>' +
+        '</div><div id="d-out"></div>';
       const out = body.querySelector("#d-out");
       body.querySelector("#d-run-sample").addEventListener("click", async () => {
-        out.innerHTML = '<div style="color:var(--text-2);font-size:13px;">Loading...</div>';
+        out.textContent = "Loading...";
         const res = await fetch(r.sampleUrl);
-        const j = await res.json();
         out.innerHTML = "";
-        out.appendChild(buildVisualCard(r, j, false));
+        out.appendChild(buildVisualCard(r, await res.json(), false));
       });
       body.querySelector("#d-run-pay").addEventListener("click", async () => {
-        out.innerHTML = '<div style="color:var(--text-2);font-size:13px;">' + (lang === "zh" ? "等待钱包 0 Gas 签名与实时查询..." : "Waiting for 0-gas wallet signature...") + '</div>';
+        out.textContent = lang === "zh" ? "等待钱包 0 Gas 签名..." : "Waiting for 0-gas signature...";
         try {
-          const payload = JSON.parse(body.querySelector("#d-payload").value || "{}");
-          const res = await executePaidWithWallet(r.path, payload);
+          const res = await executePaidWithWallet(r.path, JSON.parse(body.querySelector("#d-payload").value || "{}"));
           out.innerHTML = "";
           if (res.live) out.appendChild(buildVisualCard(r, res.data, true));
           else out.textContent = JSON.stringify(res.data, null, 2);
@@ -1482,20 +1561,20 @@
       document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
       document.getElementById("btn-lang").textContent = lang === "zh" ? "EN" : "中文";
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-      document.getElementById("home-ask-input").placeholder = t("homePlaceholder");
-      document.getElementById("chat-input").placeholder = t("chatPlaceholder");
-      document.getElementById("plaza-search").placeholder = t("plazaSearchPlaceholder");
-      tickWish();
+      document.getElementById("topbar-title").textContent = t(VIEW_TITLES[currentView] || "navPlayground");
+      document.getElementById("pg-input").placeholder = t("pgPlaceholder");
       updateWalletUI();
-      renderChipsAndSidebar();
+      renderStartersAndSelect();
+      renderOverviewStatic();
       renderPlaza();
-      if (chatBox.children.length <= 1) resetChat();
       if (activeDetailRoute && detailDrawer.classList.contains("open")) renderDetailBody();
     }
 
     async function init() {
       applyTheme(theme);
+      renderConnectSnippets();
       applyLang(lang);
+      runPingAndHealth();
       try {
         const res = await fetch(API_BASE + "/?format=json");
         const j = await res.json();
@@ -1509,10 +1588,11 @@
           group: classifyGroup(e.path),
           example: EXAMPLES[e.path] || {}
         }));
-        renderChipsAndSidebar();
+        document.getElementById("sb-tool-count").textContent = String(ROUTES.length);
+        renderStartersAndSelect();
         renderPlaza();
       } catch (e) {
-        addBotBubble("Catalog load warning: " + (e.message || String(e)));
+        addBubble("bot", "Catalog warning: " + (e.message || String(e)));
       }
     }
     init();
