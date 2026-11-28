@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sage AI — 游乐场 · 按 Token 计费模型广场 · API 密钥与 0 Gas 充值</title>
-  <meta name="description" content="免注册、零月费。支持生成 sk-sage API 密钥接入 Cherry Studio / ChatBox / Cursor 按 Token 计费，或在游乐场直接免费体验防貔貅查币、套利、联网搜索、AI 画图与 550B 推理。" />
+  <title>Sage AI — Claude 5.5 · GPT-6.2 · Gemini 4 API Gateway | Pay with Base USDC</title>
+  <meta name="description" content="No Credit Card, No KYC, Pay Per-Token in Base USDC. 33 AI models across Claude 5.5 / Opus / Fable, GPT-6.2 Astra & Sol, Official GPT Direct, Google Gemini 4 Argon & 3.8 Flash, plus 25 x402 tools." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Sage AI — 按 Token 计费 AI 游乐场与 API 密钥控制台" />
-  <meta property="og:description" content="普通人聊天模式 + 真 sk- API 密钥 + 按 Token 计费（低至 $0.12/1M）+ 22 项链上与 AI 工具。" />
+  <meta property="og:title" content="Sage AI — Global Claude 5.5 / GPT-6.2 / Gemini 4 Per-Token API Gateway" />
+  <meta property="og:description" content="No credit card or KYC. Instant sk-sage API keys for Cursor, Cline, Cherry Studio & OpenAI SDK with atomic Base USDC per-token billing + 25 x402 tools." />
   <meta property="og:image" content="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Sage AI — Per-Token AI &amp; Tool Plaza" />
+  <meta name="twitter:title" content="Sage AI — Claude 5.5 / GPT-6.2 / Gemini 4 API (Base USDC)" />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,14 +19,14 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Sage AI Playground, Per-Token API Gateway & Tool Plaza",
-    "applicationCategory": "UtilitiesApplication",
+    "name": "Sage AI — Global Claude, GPT & Gemini Per-Token API Gateway",
+    "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Web, OpenAI-Compatible API, HTTP x402, Remote MCP",
-    "softwareVersion": "5.1.0",
+    "softwareVersion": "5.2.0",
     "url": "https://mazhic87.github.io/x402-rug-guard/",
     "image": "https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg",
-    "description": "No-signup AI Chat Playground, D1-backed API Key Management, Per-Token OpenAI-compatible /v1/chat/completions, Usage Logs, and 22 Pay-Per-Call Tools settled in Base USDC.",
-    "offers": { "@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "0.002", "highPrice": "0.75", "offerCount": 27 }
+    "description": "No-KYC, no-credit-card OpenAI-compatible API gateway for Claude 5.5 / Opus / Fable, GPT-6.2 Astra & Sol, Google Gemini 4 Argon & 3.8 Flash, and 25 x402 agent tools settled in Base USDC.",
+    "offers": { "@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "0.002", "highPrice": "19.20", "offerCount": 58 }
   }
   </script>
   <style>
@@ -467,29 +467,29 @@
         </div>
       </section>
 
-      <!-- VIEW 3: MODEL & TOOL PLAZA (Per-Token AI Models + 22 Pay-Per-Call Tools!) -->
+      <!-- VIEW 3: MODEL & TOOL PLAZA (33 Per-Token AI Models across 6 Groups + 25 Pay-Per-Call Tools!) -->
       <section id="view-plaza" class="page-pad hidden">
         <div class="page-head">
           <div>
             <h1 data-i18n="plazaTitle">模型与工具广场</h1>
-            <div class="page-sub" id="plaza-sub-count">5 款按 Token 计费 AI 大模型 + 22 项按次工具 · 清晰比较价格与可用率</div>
+            <div class="page-sub" id="plaza-sub-count">33 款按 Token 计费模型（Claude 5.5 / GPT-6.2 / Gemini 4 等 6 大分组）+ 25 项按次工具</div>
           </div>
           <div class="seg">
             <button class="active" id="ptab-models" data-i18n="tabTokenModels">🤖 AI 模型 (按 Token)</button>
-            <button id="ptab-tools" data-i18n="tabFixedTools">🧰 22 项按次工具</button>
+            <button id="ptab-tools" data-i18n="tabFixedTools">🧰 25 项按次工具</button>
           </div>
         </div>
 
         <div class="search-pill">
           <span style="color:var(--text-3);">🔍</span>
-          <input id="plaza-search" type="search" placeholder="搜索模型名称、工具用途、接口路径..." />
+          <input id="plaza-search" type="search" placeholder="搜索模型名称、分组（Claude / GPT / Gemini）、接口路径..." />
           <span class="kbd">⌘K</span>
         </div>
 
         <div class="toolbar-pill">
           <div style="display:flex;align-items:center;gap:8px;">
             <button class="btn sm" id="btn-open-filter">☰ <span data-i18n="filterBtn">筛选</span></button>
-            <span style="font-size:13px;color:var(--text-2);" id="filtered-count">5 个模型</span>
+            <span style="font-size:13px;color:var(--text-2);" id="filtered-count">33 个模型</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <div class="seg" id="unit-seg">
@@ -507,6 +507,8 @@
             </div>
           </div>
         </div>
+
+        <div id="model-group-bar" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
 
         <div class="plaza-grid" id="plaza-grid"></div>
         <div class="table-wrap hidden" id="plaza-table-wrap">
@@ -710,6 +712,7 @@
     const CNY_RATE = 7.25;
 
     let TOKEN_MODELS = [];
+    let MODEL_GROUPS = [];
     let ROUTES = [];
     let savedKeys = []; // [{ api_key, id, name, key_prefix, balance_usd, balance_micros, used_usd, total_tokens, request_count, enabled }]
     let activeKeySecret = localStorage.getItem("sage_active_key") || "";
@@ -718,10 +721,11 @@
     let currentView = "playground";
     let plazaTab = "models"; // models | tools
     let tokenUnit = "1m"; // 1m | 1k
-    let currencyMode = "cny";
+    let currencyMode = "usd";
     let layoutMode = "card";
     let sortMode = "default";
     let filterGroup = "all";
+    let activeModelGroup = "all";
     let activeDetailItem = null; // { kind: 'model'|'tool', item }
     let activeDetailTab = "try";
     let connectedAccount = null;
@@ -784,26 +788,26 @@
         navOverview: "概览", navPlaza: "模型与工具广场", navKeys: "API 密钥", navLogs: "使用日志", navWallet: "钱包充值",
         freeTry: "免登录", edgeOnline: "边缘节点在线", searchHint: "搜索模型或工具...",
         pgHeroTitle: "开始一场游乐场对话",
-        pgHeroSub: "普通人聊天模式 — 支持 5 款大模型按 Token 付费对话（低至 ¥0.87 / 百万 Token）与 22 项防骗/套利/搜索/绘图工具；可免费试看示例，或用 API 密钥 / 0 Gas 钱包直接拿实时真数据。",
-        pgPlaceholder: "随便问：直接和大模型按 Token 聊天，或贴代币地址查防骗 / 搜新闻 / 画图...",
+        pgHeroSub: "普通人聊天模式 — 全球免信用卡、免 KYC 按 Token 调用 33 款模型（含 Claude 5.5 / Opus / Fable、GPT-6.2 Astra / 官Key、Google Gemini 4 等 6 大分组，低至 $0.12/1M）及 25 项按次工具。",
+        pgPlaceholder: "随便问：直接调用 Claude 5.5 / GPT-6.2 / Gemini 4，或贴代币地址查防骗 / 搜新闻 / 画图...",
         clearBtn: "清空", sendBtn: "发送 ↵", walletConnect: "连接钱包",
         ovTitle: "概览", ovSub: "实时用量统计、边缘线路一键测速、运行状态与新手问答", goPlaygroundBtn: "进入游乐场 →",
         ovKpiHead: "当前密钥用量概览", kpiBal: "当前密钥余额", kpiTokens: "累计消耗 Token", kpiReqs: "总请求次数",
         ovActiveKeyLbl: "当前激活密钥", ovGoWallet: "钱包充值 →",
         ovRoutesHead: "API 线路与实时测速", pingAll: "一键测速",
-        route1Note: "支持 /v1/models 与 /v1/chat/completions（按 Token 计费 + SSE 流式输出）",
+        route1Note: "支持 /v1/models 与 /v1/chat/completions（33 款旗舰模型按 Token 计费 + SSE + Tool Calling）",
         route2Note: "Claude Desktop / Cursor / OpenClaw 一行配置免 Key 直连",
         faqHead: "新手常见问答", uptimeHead: "实时运行时间监控",
-        up0: "OpenAI 按 Token 对话网关", up1: "防貔貅 4 引擎安全节点", up3: "Tavily / Exa 实时搜索节点", up4: "GPU 绘图与 550B 推理节点",
+        up0: "Claude / GPT / Gemini 旗舰网关", up1: "防貔貅 4 引擎安全节点", up3: "Tavily / Exa 实时搜索节点", up4: "GPU 绘图与边缘推理节点",
         annHead: "最新公告与更新",
-        plazaTitle: "模型与工具广场", tabTokenModels: "🤖 AI 模型 (按 Token)", tabFixedTools: "🧰 22 项按次工具",
+        plazaTitle: "模型与工具广场", tabTokenModels: "🤖 AI 模型 (33 款)", tabFixedTools: "🧰 25 项按次工具",
         filterBtn: "筛选", filterTitle: "筛选", fCatHead: "场景分类", resetFilter: "重置筛选",
-        keysTitle: "API 密钥", keysSub: "真实 Cloudflare D1 持久化密钥 · 填入 Cherry Studio / ChatBox / NextChat / Cursor 即可按 Token 计费使用",
+        keysTitle: "API 密钥", keysSub: "真实 Cloudflare D1 持久化密钥 · 填入 Cursor / Cline / Cherry Studio / ChatBox / OpenAI SDK 即可调用 Claude 5.5 / GPT-6.2 / Gemini 4",
         importKeyBtn: "导入已有密钥", createKeyBtn: "+ 创建 API 密钥",
         khName: "名称", khStatus: "状态", khKey: "API 密钥", khBal: "剩余额度", khUsed: "已消耗 / Token", khReqs: "请求数", khAct: "操作",
-        clientGuideTitle: "普通人如何填入 Cherry Studio / ChatBox / Cursor？",
-        cg1: "点上方蓝色「+ 创建 API 密钥」，再点「充值」给密钥充 $1–$5 Base USDC；",
-        cg2: "在聊天软件的 OpenAI 接口设置里填入以下两项：",
+        clientGuideTitle: "10 秒接入 Cursor / Cline / Cherry Studio / ChatBox",
+        cg1: "点上方蓝色「+ 创建 API 密钥」，再点「充值」给密钥充 $1–$10 Base USDC；",
+        cg2: "在任意 OpenAI 兼容客户端里填入以下两项即可调用 33 款模型：",
         logsTitle: "使用日志", logsSub: "精确记录每一次按 Token 或按次调用的输入/输出 Token 数、费用与耗时", refreshBtn: "刷新记录",
         lhTime: "时间", lhModel: "模型 / 接口", lhPrompt: "输入 Token", lhComp: "输出 Token", lhCost: "本次费用", lhLat: "耗时",
         walTitle: "钱包充值", walSub: "全自动链上核验入账，支持 0 Gas 浏览器钱包直充或任意交易所/手机钱包 Base USDC 转账填哈希秒到账",
@@ -816,20 +820,20 @@
         btnVerifyTx: "核验链上转账并立即入账", topupHistHead: "当前密钥充值记录",
         dTabTry: "💬 试用", dTabOverview: "📊 价格", dTabApi: "⚡ API 代码",
         starters: [
-          { ico: "🤖", title: "按 Token 问大模型", desc: "用 Llama 3.3 70B / 550B 聊天写作，低至 ¥0.87/百万 Token", prompt: "用大白话告诉我，普通人怎么用 3 步安全买到 Base 链上的好项目？", model: "model:sage-llama-3.3-70b" },
-          { ico: "🛡️", title: "查币防貔貅", desc: "4 引擎检测蜜罐、高额买卖税与跑路风险", prompt: "🛡️ 查这个币是不是貔貅盘：0x940181a94a35a4569e4529a3cdfb74e38fd98631", model: "tool:/v1/security/pre-trade-audit" },
-          { ico: "📈", title: "找跨所套利差价", desc: "对比 Base / Solana 各大 DEX 实时池子价差", prompt: "📈 看看 Base 链现在有没有跨所套利差价", model: "tool:/v1/defi/base-dex-arb" },
-          { ico: "🎨", title: "AI 极速画图", desc: "按次体验 FLUX.1 边缘 GPU 高清绘图", prompt: "🎨 用 AI 画一张赛博朋克霓虹城市海报", model: "tool:/v1/gpu/flux-image" }
+          { ico: "🟢", title: "问 GPT-6.2 Astra（超值不降智）", desc: "仅 $0.95 / $4.75 每百万 Token，不到官价 1/5", prompt: "用清晰结构帮我写一个带指数退避重试的 TypeScript fetch 封装函数。", model: "model:gpt-6.2-astra" },
+          { ico: "🟠", title: "问 Claude Sonnet 5.5 满血透传", desc: "0 注入 CCMAX 透传，代码与架构主力旗舰", prompt: "审查一段并发余额扣减 SQL，如何用原子更新彻底杜绝超卖？", model: "model:claude-sonnet-5-5" },
+          { ico: "💎", title: "问 Google Gemini 4 Argon", desc: "百万上下文多模态旗舰，仅 $1.35 / $6.75", prompt: "对比 Base 链与 Solana 链在高频微支付场景下的延迟与费用优劣。", model: "model:gemini-4-argon" },
+          { ico: "🛡️", title: "查币防貔貅（免费预览）", desc: "4 引擎检测蜜罐、高额买卖税与跑路风险", prompt: "🛡️ 查这个币是不是貔貅盘：0x940181a94a35a4569e4529a3cdfb74e38fd98631", model: "tool:/v1/security/pre-trade-audit" }
         ],
         faqs: [
-          ["怎么获取 API 密钥？需要实名或注册邮箱吗？", "完全不需要注册！点左侧「API 密钥 → + 创建 API 密钥」立刻生成真实 sk-sage-... 密钥（持久化保存在 Cloudflare D1 数据库），复制即可放进 Cherry Studio / ChatBox / Cursor 使用。"],
-          ["按 Token 付费有多便宜？怎么算钱？", "例如 Llama 3.3 70B 输入仅 $0.15/1M Token（约 ¥1.09/百万字）、输出 $0.45/1M；普通聊一次 1000 字大概只要 0.2 分钱！精确到百万分之一美元实时扣费，全部记在「使用日志」里。"],
-          ["怎么给密钥充值？会不会扣矿工费？", "支持两种全自动充值：① 钱包充值页直接用 Phantom/MetaMask 0 Gas 签名直充（无需 ETH 矿工费）；② 从币安/欧易提 Base 链 USDC 到收款地址后粘贴交易哈希，系统自动核验链上到账并秒加余额。"]
+          ["免信用卡怎么用 Claude 5.5 / GPT-6.2 / Gemini 4？", "点左侧「API 密钥 → + 创建 API 密钥」立刻生成真实 sk-sage-... 密钥（无需邮箱与实名），通过 Base USDC 充值任意金额（最低 $0.10）即可填入 Cursor / Cline / Cherry Studio / OpenAI SDK 使用。"],
+          ["5 大旗舰分组有什么区别？怎么选最省钱？", "日常高性价比主力推荐「GPT福利-不降智」（GPT-6.2 Sol 仅 $0.25/1M、GPT-6.2 Astra 仅 $0.95/1M）和「Gemini」（Gemini 3.8 Flash 仅 $0.50/1M）；写代码与长上下文选「0注入CCMAX-透传」（Claude Sonnet 5.5 / Opus 5.5 / Fable 5）；企业生产高稳选「GPT不降智」或「GPT官key」。"],
+          ["怎么给密钥充值？会不会扣矿工费？", "支持两种全自动充值：① 钱包充值页直接用 Phantom / MetaMask / Coinbase Wallet 0 Gas 签名直充；② 从任意交易所或手机钱包转 Base 链 USDC 到收款地址后粘贴交易哈希，系统自动链上核验秒入账。"]
         ],
         anns: [
-          ["v5.1 正式上线真 API 密钥与按 Token 计费", "新增 Cloudflare D1 密钥系统、OpenAI 兼容 /v1/chat/completions（支持 SSE 流式）、使用日志与双通道 Base USDC 全自动核验充值。"],
-          ["超低价按 Token 模型上线", "支持 Llama 3.3 70B ($0.15/$0.45)、Qwen Coder 32B ($0.12/$0.36)、GPT-OSS 120B ($0.25/$0.75)、Nemotron 550B ($0.20/$0.60)。"],
-          ["Glama A 级 + x402 双轨并行", "原有 22 个 x402 按次接口与 Remote MCP 完整保留，现在既可免 Key 按次付，也可直接用 sk-sage 密钥余额扣费！"]
+          ["v5.2 全球上线 5 大闭源旗舰分组（33 款模型）", "正式接入 0注入CCMAX-透传（Claude 5 / 5.5 / Fable）、GPT福利-不降智、GPT不降智、GPT官key、Google Gemini 4 全系模型，支持原子预扣防透支与精确退差价！"],
+          ["同步新增 3 项 x402 免 Key 旗舰按次接口", "无需注册 Key，全球 AI Agent 可通过 /v1/llm/claude-sonnet ($0.055)、/v1/llm/gpt-frontier ($0.020)、/v1/llm/gemini-frontier ($0.020) 直接用 Base USDC 按次直付调用。"],
+          ["全面兼容 Cursor / Cline / Cherry Studio / OpenAI SDK", "支持 OpenAI /v1/models、/v1/chat/completions、SSE 流式输出、Tool Calling、多模态与实时使用日志。"]
         ],
         noWallet: "当前浏览器未检测到 Phantom / MetaMask / OKX 钱包插件。你可以使用「方式 2」从交易所或手机钱包转账 Base USDC 后粘贴交易哈希自动入账，或继续免费试看所有工具示例。",
         groups: { all: "全部场景", defi: "币圈安全与套利", search: "实时联网搜索", ai: "AI 大模型与绘图", dev: "网站体检与工具" }
@@ -840,25 +844,25 @@
         navOverview: "Overview", navPlaza: "Models & Tools", navKeys: "API Keys", navLogs: "Usage Logs", navWallet: "Wallet & Top-Up",
         freeTry: "No Login", edgeOnline: "Edge Online", searchHint: "Search models or tools...",
         pgHeroTitle: "Start a Playground Conversation",
-        pgHeroSub: "Plain Chat Mode — chat with 5 per-token AI models (from $0.12 / 1M tokens) or run 22 crypto safety, arb, live search & GPU tools with your sk-sage key or 0-gas wallet.",
-        pgPlaceholder: "Ask anything: chat per-token with AI models, paste a token address for rug check, or search live news...",
+        pgHeroSub: "Plain Chat Mode — No credit card, no KYC. Call 33 per-token models across Claude 5.5 / Opus / Fable, GPT-6.2 Astra & Sol (up to 85% off retail), Official GPT Direct & Google Gemini 4, plus 25 x402 tools in Base USDC.",
+        pgPlaceholder: "Ask Claude 5.5, GPT-6.2 Astra, or Gemini 4 — or paste a token address for rug check / live search...",
         clearBtn: "Clear", sendBtn: "Send ↵", walletConnect: "Connect Wallet",
         ovTitle: "Overview", ovSub: "Live key balance, built-in latency ping test, uptime monitor & FAQ", goPlaygroundBtn: "Open Playground →",
         ovKpiHead: "Active Key Usage Overview", kpiBal: "Key Balance", kpiTokens: "Total Tokens", kpiReqs: "Total Requests",
         ovActiveKeyLbl: "Active API Key", ovGoWallet: "Top Up Wallet →",
         ovRoutesHead: "API Endpoints & Live Ping", pingAll: "Ping Routes",
-        route1Note: "OpenAI-compatible /v1/models & /v1/chat/completions (per-token + SSE streaming)",
+        route1Note: "OpenAI-compatible /v1/models & /v1/chat/completions (33 frontier + edge models, SSE & tools)",
         route2Note: "1-line Remote MCP config for Claude Desktop, Cursor, Windsurf & OpenClaw",
         faqHead: "Beginner FAQ", uptimeHead: "Live Uptime Monitor",
-        up0: "OpenAI Per-Token Gateway", up1: "4-Source Rug Guard Nodes", up3: "Tavily / Exa Live Search", up4: "Edge GPU & 550B Reasoning",
+        up0: "Claude / GPT / Gemini Gateway", up1: "4-Source Rug Guard Nodes", up3: "Tavily / Exa Live Search", up4: "Edge GPU & Frontier x402",
         annHead: "Announcements & Changelog",
-        plazaTitle: "Models & Tool Plaza", tabTokenModels: "🤖 AI Models (Per-Token)", tabFixedTools: "🧰 22 Fixed-Price Tools",
+        plazaTitle: "Models & Tool Plaza", tabTokenModels: "🤖 AI Models (33)", tabFixedTools: "🧰 25 Fixed-Price Tools",
         filterBtn: "Filter", filterTitle: "Filter", fCatHead: "Categories", resetFilter: "Reset Filters",
-        keysTitle: "API Keys", keysSub: "Real Cloudflare D1 persistent keys — paste into Cherry Studio, ChatBox, NextChat, Cursor, or OpenAI SDK for per-token billing",
+        keysTitle: "API Keys", keysSub: "No KYC, no credit card — paste sk-sage-... into Cursor, Cline, Cherry Studio, ChatBox, or OpenAI SDK for Claude 5.5, GPT-6.2 & Gemini 4",
         importKeyBtn: "Import Existing Key", createKeyBtn: "+ Create API Key",
         khName: "Name", khStatus: "Status", khKey: "API Key", khBal: "Balance", khUsed: "Spent / Tokens", khReqs: "Requests", khAct: "Actions",
-        clientGuideTitle: "Connect to Cherry Studio / ChatBox / Cursor in 10s",
-        cg1: "Click + Create API Key above, then top up $1–$5 Base USDC in Wallet;",
+        clientGuideTitle: "Connect to Cursor / Cline / Cherry Studio in 10s",
+        cg1: "Click + Create API Key above, then top up $1–$10 Base USDC in Wallet (min $0.10);",
         cg2: "Paste these two fields into any OpenAI-compatible client:",
         logsTitle: "Usage Logs", logsSub: "Exact prompt tokens, completion tokens, micro-USD cost, and latency per call", refreshBtn: "Refresh",
         lhTime: "Time", lhModel: "Model / Endpoint", lhPrompt: "Input Tokens", lhComp: "Output Tokens", lhCost: "Cost", lhLat: "Latency",
@@ -872,20 +876,20 @@
         btnVerifyTx: "Verify Base txHash & Credit Now", topupHistHead: "Top-Up History",
         dTabTry: "💬 Try", dTabOverview: "📊 Pricing", dTabApi: "⚡ API Code",
         starters: [
-          { ico: "🤖", title: "Chat Per-Token with AI", desc: "Llama 3.3 70B / Nemotron 550B from $0.12 / 1M tokens", prompt: "Explain in 3 concise steps how everyday users avoid crypto rug pulls on Base.", model: "model:sage-llama-3.3-70b" },
-          { ico: "🛡️", title: "Check Token Rug Risk", desc: "4-engine honeypot, tax & liquidity check", prompt: "🛡️ Check if this token is a rug: 0x940181a94a35a4569e4529a3cdfb74e38fd98631", model: "tool:/v1/security/pre-trade-audit" },
-          { ico: "📈", title: "Scan Cross-DEX Arb", desc: "Compare live Base & Solana pool spreads", prompt: "📈 Scan Base cross-DEX arbitrage spreads", model: "tool:/v1/defi/base-dex-arb" },
-          { ico: "🎨", title: "Generate AI Artwork", desc: "Try FLUX.1 Edge GPU image generation", prompt: "🎨 Generate a cyberpunk neon skyline poster", model: "tool:/v1/gpu/flux-image" }
+          { ico: "🟢", title: "Try GPT-6.2 Astra (Value Full-IQ)", desc: "$0.95 / $4.75 per 1M tokens — >80% off official retail", prompt: "Write a clean TypeScript fetch wrapper with exponential backoff and AbortSignal timeout.", model: "model:gpt-6.2-astra" },
+          { ico: "🟠", title: "Try Claude Sonnet 5.5 (Pure CCMAX)", desc: "Zero-injection Anthropic passthrough for coding & agents", prompt: "Explain how to prevent double-spend race conditions in SQLite/D1 balance ledgers.", model: "model:claude-sonnet-5-5" },
+          { ico: "💎", title: "Try Google Gemini 4 Argon", desc: "1M context multimodal flagship at $1.35 / $6.75 per 1M", prompt: "Compare Base L2 vs Solana for autonomous AI agent micropayments.", model: "model:gemini-4-argon" },
+          { ico: "🛡️", title: "Check Token Rug Risk (Free Preview)", desc: "4-engine honeypot, tax & liquidity check", prompt: "🛡️ Check if this token is a rug: 0x940181a94a35a4569e4529a3cdfb74e38fd98631", model: "tool:/v1/security/pre-trade-audit" }
         ],
         faqs: [
-          ["Do I need an account or email to get an API key?", "No! Click API Keys → + Create API Key to instantly mint a persistent sk-sage-... key backed by Cloudflare D1."],
-          ["How does per-token billing work?", "Models like Llama 3.3 70B ($0.15/1M input, $0.45/1M output) bill to exact micro-USD precision from your key balance and log every call in Usage Logs."],
-          ["How do I top up Base USDC?", "Use either Method 1 (0-gas EIP-3009 browser wallet signature) or Method 2 (send Base USDC from any exchange/wallet and submit the Base txHash for instant on-chain verification)."]
+          ["How do I call Claude 5.5, GPT-6.2 & Gemini 4 without a credit card?", "Click API Keys → + Create API Key (zero signup, zero KYC), top up any Base USDC amount from $0.10 in Wallet, and paste your sk-sage-... key into Cursor, Cline, Cherry Studio, or the OpenAI SDK."],
+          ["What are the 5 frontier model groups?", "Choose GPT Value Full-IQ for unbeatable pricing (GPT-6.2 Astra at $0.95/1M, GPT-6.2 Sol at $0.25/1M), GPT Pro Full-IQ or GPT Official Direct for enterprise uptime, Claude Max Pure for zero-injection Anthropic coding (Haiku / Sonnet / Opus / Fable), and Google Gemini for 1M-context Gemini 3.8 Flash & Gemini 4."],
+          ["How does atomic per-token billing work?", "Each request reserves worst-case tokens atomically, bills exact micro-USD from actual usage, and instantly refunds any unused hold or failed upstream calls."]
         ],
         anns: [
-          ["v5.1 API Keys & Per-Token Billing Live", "Cloudflare D1 key management, OpenAI-compatible /v1/chat/completions (with SSE streaming), usage logs & automated Base USDC top-ups."],
-          ["Ultra-Low Per-Token Pricing", "Llama 3.3 70B ($0.15/$0.45), Qwen Coder 32B ($0.12/$0.36), GPT-OSS 120B ($0.25/$0.75), Nemotron 550B ($0.20/$0.60)."],
-          ["Glama Grade A + Dual Payment Support", "Every tool works with either your sk-sage-... API key balance OR zero-key x402 per-call settlement."]
+          ["v5.2 Live: 5 Frontier Model Groups (33 Per-Token Models)", "Now serving Claude 5.5 / Opus / Fable (Pure CCMAX), GPT-6.2 Astra & Sol (Value / Pro / Official Direct), and Google Gemini 4 Argon & 3.8 Flash with atomic Base USDC billing."],
+          ["3 New Pay-Per-Call Frontier x402 Endpoints", "Zero-key autonomous agent access via /v1/llm/claude-sonnet ($0.055), /v1/llm/gpt-frontier ($0.020), and /v1/llm/gemini-frontier ($0.020)."],
+          ["Drop-In OpenAI Compatibility", "Works natively in Cursor, Cline, Roo Code, Cherry Studio, ChatBox, NextChat, and Python/Node OpenAI SDKs with SSE streaming & tool calling."]
         ],
         noWallet: "No Web3 wallet extension detected. You can use Method 2 (send Base USDC from any exchange/mobile wallet and paste the txHash) or continue testing free previews.",
         groups: { all: "All Categories", defi: "Crypto Safety & DeFi", search: "Live Web Search", ai: "AI Models & GPU", dev: "Web & Dev Tools" }
@@ -894,6 +898,7 @@
 
     let lang = localStorage.getItem("sage_lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
     if (lang !== "zh" && lang !== "en") lang = "en";
+    currencyMode = lang === "zh" ? "cny" : "usd";
     let theme = localStorage.getItem("sage_theme") || "dark";
 
     function t(k) { return (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; }
@@ -901,7 +906,7 @@
     function classifyGroup(p) {
       if (p.startsWith("/v1/security/") || p.startsWith("/v1/defi/") || p.startsWith("/v1/crypto/")) return "defi";
       if (p.startsWith("/v1/search/")) return "search";
-      if (p.startsWith("/v1/ai/") || p.startsWith("/v1/gpu/")) return "ai";
+      if (p.startsWith("/v1/ai/") || p.startsWith("/v1/gpu/") || p.startsWith("/v1/llm/")) return "ai";
       return "dev";
     }
     function rMeta(r) { return META_MAP[r.path] || { ico: "⚡", lat: "0.9s", zh: [r.name, r.description], en: [r.name, r.description] }; }
@@ -1533,18 +1538,24 @@
       const sel = document.getElementById("pg-tool-select");
       const prev = sel.value;
       sel.innerHTML = "";
-      const og1 = document.createElement("optgroup");
-      og1.label = lang === "zh" ? "🤖 按 Token 计费 AI 大模型" : "🤖 Per-Token AI Models";
-      TOKEN_MODELS.forEach(m => {
-        const o = document.createElement("option");
-        o.value = "model:" + m.id;
-        o.textContent = "🤖 " + (lang === "zh" ? m.zh_name : m.name) + " ($" + m.pricing.input_per_1m_tokens + "/1M)";
-        og1.appendChild(o);
+      const groupIcons = { "claude-ccmax": "🟠", "gpt-value": "🔥", "gpt-stable": "🛡️", "gpt-official": "🏢", "gemini": "💎", "edge-economy": "🌿" };
+      const groupsToRender = MODEL_GROUPS.length > 0 ? MODEL_GROUPS : [{ id: "all", zh_label: "按 Token 计费 AI 大模型", en_label: "Per-Token AI Models" }];
+      groupsToRender.forEach(g => {
+        const list = g.id === "all" ? TOKEN_MODELS : TOKEN_MODELS.filter(m => m.group === g.id);
+        if (!list.length) return;
+        const og = document.createElement("optgroup");
+        og.label = (groupIcons[g.id] || "🤖") + " " + (lang === "zh" ? g.zh_label : g.en_label) + " (" + list.length + ")";
+        list.forEach(m => {
+          const o = document.createElement("option");
+          o.value = "model:" + m.id;
+          o.textContent = (groupIcons[m.group] || "🤖") + " " + m.id + " ($" + m.pricing.input_per_1m_tokens + " / $" + m.pricing.output_per_1m_tokens + ")";
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
       });
-      sel.appendChild(og1);
 
       const og2 = document.createElement("optgroup");
-      og2.label = lang === "zh" ? "🧰 按次工具 (22 项)" : "🧰 Fixed-Price Tools (22)";
+      og2.label = lang === "zh" ? ("🧰 按次工具 (" + ROUTES.length + " 项)") : ("🧰 Fixed-Price Tools (" + ROUTES.length + ")");
       ROUTES.forEach(r => {
         const o = document.createElement("option");
         o.value = "tool:" + r.path;
@@ -1552,7 +1563,11 @@
         og2.appendChild(o);
       });
       sel.appendChild(og2);
-      if (prev) sel.value = prev;
+      if (prev && Array.from(sel.options).some(o => o.value === prev)) {
+        sel.value = prev;
+      } else if (Array.from(sel.options).some(o => o.value === "model:gpt-6.2-astra")) {
+        sel.value = "model:gpt-6.2-astra";
+      }
     }
 
     // --- Overview Ping & Static ---
@@ -1605,19 +1620,48 @@
       document.getElementById("plaza-table-wrap").classList.toggle("hidden", layoutMode !== "table");
       grid.innerHTML = ""; tbody.innerHTML = "";
 
+      const groupBar = document.getElementById("model-group-bar");
+      if (groupBar) groupBar.classList.toggle("hidden", plazaTab !== "models");
+
       if (plazaTab === "models") {
-        let list = TOKEN_MODELS.filter(m => !q || (m.id + " " + m.name + " " + m.zh_name + " " + m.zh_description + " " + m.owned_by).toLowerCase().includes(q));
+        const groupIcons = { "claude-ccmax": "🟠", "gpt-value": "🔥", "gpt-stable": "🛡️", "gpt-official": "🏢", "gemini": "💎", "edge-economy": "🌿" };
+        if (groupBar) {
+          groupBar.innerHTML = "";
+          const allBtn = document.createElement("button");
+          allBtn.className = "btn sm" + (activeModelGroup === "all" ? " blue" : "");
+          allBtn.textContent = (lang === "zh" ? "全部分组" : "All Groups") + " (" + TOKEN_MODELS.length + ")";
+          allBtn.addEventListener("click", () => { activeModelGroup = "all"; renderPlaza(); });
+          groupBar.appendChild(allBtn);
+          MODEL_GROUPS.forEach(g => {
+            const b = document.createElement("button");
+            b.className = "btn sm" + (activeModelGroup === g.id ? " blue" : "");
+            b.textContent = (groupIcons[g.id] || "🤖") + " " + (lang === "zh" ? g.zh_label : g.en_label) + " (" + g.count + ")";
+            b.title = lang === "zh" ? g.zh_description : g.en_description;
+            b.addEventListener("click", () => { activeModelGroup = g.id; renderPlaza(); });
+            groupBar.appendChild(b);
+          });
+        }
+
+        let list = TOKEN_MODELS.filter(m =>
+          (activeModelGroup === "all" || m.group === activeModelGroup) &&
+          (!q || (m.id + " " + m.name + " " + m.zh_name + " " + m.zh_description + " " + m.owned_by + " " + (m.group_zh || "") + " " + (m.group_en || "")).toLowerCase().includes(q))
+        );
         if (sortMode === "price_asc") list = [...list].sort((a, b) => Number(a.pricing.input_per_1m_tokens) - Number(b.pricing.input_per_1m_tokens));
         if (sortMode === "price_desc") list = [...list].sort((a, b) => Number(b.pricing.input_per_1m_tokens) - Number(a.pricing.input_per_1m_tokens));
         document.getElementById("filtered-count").textContent = lang === "zh" ? (list.length + " 个按 Token 模型") : (list.length + " per-token models");
-        theadRow.innerHTML = '<th>Model ID</th><th>' + (lang === "zh" ? "输入价格" : "Input") + '</th><th>' + (lang === "zh" ? "输出价格" : "Output") + '</th><th>Context</th><th>Provider</th><th>Action</th>';
+        theadRow.innerHTML = '<th>Model ID</th><th>' + (lang === "zh" ? "分组" : "Group") + '</th><th>' + (lang === "zh" ? "输入价格" : "Input") + '</th><th>' + (lang === "zh" ? "输出价格" : "Output") + '</th><th>Context</th><th>Action</th>';
         list.forEach(m => {
+          const ico = groupIcons[m.group] || "🤖";
+          const grpLbl = lang === "zh" ? (m.group_zh || m.group || "Model") : (m.group_en || m.group || "Model");
           const card = document.createElement("div");
           card.className = "mcard";
           card.innerHTML =
             '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">' +
-              '<div style="display:flex;align-items:center;gap:10px;"><span class="mcard-ico">🤖</span><div><div style="font-weight:600;font-size:15px;">' + esc(lang === "zh" ? m.zh_name : m.name) + '</div><div style="font-family:var(--mono);font-size:12px;color:var(--text-3);">' + esc(m.id) + '</div></div></div>' +
-              '<span class="tag sky">' + (lang === "zh" ? "按 Token 计费" : "Per-Token") + '</span>' +
+              '<div style="display:flex;align-items:center;gap:10px;"><span class="mcard-ico">' + ico + '</span><div><div style="font-weight:600;font-size:15px;">' + esc(lang === "zh" ? m.zh_name : m.name) + '</div><div style="font-family:var(--mono);font-size:12px;color:var(--text-3);">' + esc(m.id) + '</div></div></div>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">' +
+                (m.badge ? '<span class="tag ' + (m.badge === "HOT" || m.badge === "BEST VALUE" ? "safe" : "warn") + '">' + esc(m.badge) + '</span>' : '') +
+                '<span class="tag sky">' + esc(grpLbl) + '</span>' +
+              '</div>' +
             '</div>' +
             '<p style="margin:0;font-size:13.5px;color:var(--text-2);">' + esc(lang === "zh" ? m.zh_description : m.en_description) + '</p>' +
             '<div class="price-row tabular">' +
@@ -1626,7 +1670,7 @@
               '<div><small>' + (lang === "zh" ? "上下文" : "Context") + '</small><b>' + Math.round(m.context_window / 1000) + 'K</b></div>' +
             '</div>' +
             '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--text-2);" class="tabular">' +
-              '<span style="display:inline-flex;align-items:center;gap:7px;"><span>100.0%</span>' + sparkHtml() + '<span>OpenAI API</span></span>' +
+              '<span style="display:inline-flex;align-items:center;gap:7px;"><span>' + esc(m.owned_by) + '</span>' + sparkHtml() + '<span>OpenAI API</span></span>' +
               '<div style="display:flex;gap:8px;"><button class="btn sm blue m-chat">' + (lang === "zh" ? "去聊天" : "Chat") + '</button><button class="btn sm m-det">' + (lang === "zh" ? "详情 / API >" : "Details >") + '</button></div>' +
             '</div>';
           card.querySelector(".m-chat").addEventListener("click", () => { setView("playground"); document.getElementById("pg-tool-select").value = "model:" + m.id; document.getElementById("pg-input").focus(); });
@@ -1634,7 +1678,7 @@
           grid.appendChild(card);
 
           const tr = document.createElement("tr");
-          tr.innerHTML = '<td><strong>' + esc(m.id) + '</strong><div style="font-size:12px;color:var(--text-2);">' + esc(lang === "zh" ? m.zh_name : m.name) + '</div></td><td class="tabular"><strong>' + fmtTokenPrice(m.pricing.input_per_1m_tokens) + '</strong></td><td class="tabular"><strong>' + fmtTokenPrice(m.pricing.output_per_1m_tokens) + '</strong></td><td class="tabular">' + Math.round(m.context_window / 1000) + 'K</td><td>' + esc(m.owned_by) + '</td><td><button class="btn sm blue">API</button></td>';
+          tr.innerHTML = '<td><strong>' + ico + ' ' + esc(m.id) + '</strong><div style="font-size:12px;color:var(--text-2);">' + esc(lang === "zh" ? m.zh_name : m.name) + '</div></td><td><span class="tag sky">' + esc(grpLbl) + '</span></td><td class="tabular"><strong>' + fmtTokenPrice(m.pricing.input_per_1m_tokens) + '</strong></td><td class="tabular"><strong>' + fmtTokenPrice(m.pricing.output_per_1m_tokens) + '</strong></td><td class="tabular">' + Math.round(m.context_window / 1000) + 'K</td><td><button class="btn sm blue">API</button></td>';
           tr.addEventListener("click", () => openDetailDrawer("model", m, "api"));
           tbody.appendChild(tr);
         });
@@ -1787,6 +1831,8 @@
 
     async function init() {
       applyTheme(theme);
+      document.getElementById("cur-cny").classList.toggle("active", currencyMode === "cny");
+      document.getElementById("cur-usd").classList.toggle("active", currencyMode === "usd");
       applyLang(lang);
       runPingAndHealth();
       try {
@@ -1797,11 +1843,18 @@
         const mj = await mRes.json();
         const rj = await rRes.json();
         TOKEN_MODELS = mj.data || [];
+        MODEL_GROUPS = mj.groups || [];
         ROUTES = (rj.endpoints || []).map(e => ({
           path: e.path, sampleUrl: e.sample_url, name: e.name, description: e.description,
           priceUsd: e.price_usdc, category: e.category, group: classifyGroup(e.path), example: EXAMPLES[e.path] || {}
         }));
         document.getElementById("sb-tool-count").textContent = String(TOKEN_MODELS.length + ROUTES.length);
+        const subEl = document.getElementById("plaza-sub-count");
+        if (subEl) {
+          subEl.textContent = lang === "zh"
+            ? (TOKEN_MODELS.length + " 款按 Token 计费模型（" + MODEL_GROUPS.length + " 大分组）+ " + ROUTES.length + " 项按次工具 · 清晰比较价格与可用率")
+            : (TOKEN_MODELS.length + " Per-Token Models (" + MODEL_GROUPS.length + " Groups) + " + ROUTES.length + " Fixed-Price x402 Tools");
+        }
         renderStartersAndSelect();
         renderPlaza();
       } catch (e) {
