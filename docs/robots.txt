@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mazhic87.github.io/x402-rug-guard/sitemap.xml

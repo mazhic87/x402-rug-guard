@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>x402 Rug Guard — Zero-API-Key Honeypot Guard, DEX Arb &amp; 22 Base USDC AI Tools</title>
+  <meta name="description" content="Zero-API-key pre-trade honeypot &amp; rug-pull guard ($0.015), cross-DEX arbitrage radar ($0.010), live web search &amp; frontier GPU APIs settled in Base Mainnet USDC via x402 and Glama Grade-A Remote MCP." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="x402 Rug Guard — Pre-Trade Honeypot Guard &amp; 22 Base USDC Tools" />
+  <meta property="og:description" content="Protect DeFi trading bots &amp; AI agents on Base, EVM &amp; Solana with zero API keys. Instant x402 Base USDC micropayments, npx CLI &amp; OpenClaw SKILL.md." />
+  <meta property="og:image" content="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="x402 Rug Guard &amp; Sage x402 Suite" />
+  <meta name="twitter:description" content="Zero-API-key pre-trade honeypot guard, DEX arb scanner &amp; 22 x402 Base USDC tools for bots and AI agents." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "x402 Rug Guard (Sage Agent x402 Suite)",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cross-platform (Node 20+, Python 3, HTTP x402, MCP)",
+    "softwareVersion": "1.0.0",
+    "url": "https://mazhic87.github.io/x402-rug-guard/",
+    "codeRepository": "https://github.com/mazhic87/x402-rug-guard",
+    "image": "https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg",
+    "description": "Zero-dependency CLI, DeFi bot SDK, and AI Agent SKILL.md powered by 22 pay-per-call Base Mainnet USDC x402 APIs.",
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "USD",
+      "lowPrice": "0.002",
+      "highPrice": "0.050",
+      "offerCount": 22
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050911;
+      --surface: #0c1322;
+      --surface-2: #121c30;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hi: rgba(56, 189, 248, 0.48);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--sans); color: var(--text); line-height: 1.58;
+      background:
+        radial-gradient(960px 480px at 12% -6%, rgba(37, 99, 235, 0.28), transparent 60%),
+        radial-gradient(760px 440px at 88% 4%, rgba(16, 185, 129, 0.18), transparent 55%),
+        var(--bg);
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    nav {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px);
+      background: rgba(5, 9, 17, 0.84); border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); object-fit: cover; }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600;
+      padding: 4px 11px; border-radius: 999px; color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.36);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .hero { padding: 56px 0 36px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: start; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .badge {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); color: #bae6fd;
+    }
+    .badge.green { background: rgba(16, 185, 129, 0.13); border-color: rgba(16, 185, 129, 0.38); color: #a7f3d0; }
+    h1 { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 16px; }
+    .grad { background: linear-gradient(95deg, #ffffff 8%, #7dd3fc 56%, #34d399 100%); -webkit-background-clip: text; color: transparent; }
+    .lead { font-size: 16.5px; color: var(--muted); margin: 0 0 24px; max-width: 58ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+      font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: #fff; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--border-hi); text-decoration: none; }
+    .btn.primary { background: linear-gradient(135deg, #2563eb, #0284c7); border-color: rgba(125, 211, 252, 0.4); }
+    .btn.emerald { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #a7f3d0; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .metric { background: rgba(12, 19, 34, 0.85); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .metric b { display: block; font-size: 20px; }
+    .metric span { font-size: 12px; color: var(--muted); }
+    .card { background: rgba(12, 19, 34, 0.92); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); background: rgba(18, 28, 48, 0.72); }
+    .tab { flex: 1; padding: 11px 10px; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .tab.active { color: #fff; border-bottom-color: var(--cyan); background: rgba(56, 189, 248, 0.08); }
+    .code-wrap { position: relative; padding: 16px; }
+    pre { margin: 0; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: #dbeafe; overflow-x: auto; }
+    .copy-btn { position: absolute; top: 12px; right: 12px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: #162238; color: #e2e8f0; cursor: pointer; }
+    section { padding: 34px 0; }
+    h2 { font-size: 24px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .feat { padding: 18px; }
+    .feat h3 { margin: 0 0 8px; font-size: 16px; }
+    .feat p { margin: 0; color: var(--muted); font-size: 14px; }
+    .pg-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 0; }
+    @media (max-width: 860px) { .pg-grid { grid-template-columns: 1fr; } }
+    .pg-left { padding: 18px; }
+    .pg-right { border-left: 1px solid var(--border); display: flex; flex-direction: column; }
+    @media (max-width: 860px) { .pg-right { border-left: none; border-top: 1px solid var(--border); } }
+    label { display: block; font-size: 12.5px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+    select, textarea {
+      width: 100%; background: #070d18; color: #fff; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-family: var(--mono); font-size: 13px;
+    }
+    textarea { min-height: 115px; resize: vertical; }
+    .out-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); background: rgba(18, 28, 48, 0.72); font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+    #pg-out { padding: 16px; max-height: 360px; overflow: auto; }
+    .ok { color: #34d399; font-weight: 700; }
+    .warn { color: #fbbf24; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: rgba(18, 28, 48, 0.65); }
+    td code { font-family: var(--mono); font-size: 12.5px; color: var(--cyan); }
+    .price { font-family: var(--mono); font-weight: 700; color: #a7f3d0; white-space: nowrap; }
+    footer { margin-top: 26px; padding: 28px 0 46px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-family: var(--mono); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <img src="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" alt="x402 Rug Guard" />
+        <span>x402 Rug Guard</span>
+      </a>
+      <div class="nav-links">
+        <a href="#why">Why x402</a>
+        <a href="#playground">Live Test</a>
+        <a href="#pricing">22 APIs</a>
+        <a href="https://sage-x402-tools.sage-ibis.workers.dev" target="_blank" rel="noopener">Edge API</a>
+        <a href="https://github.com/mazhic87/x402-rug-guard" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <span class="live-pill" id="edge-status"><span class="dot"></span>Checking Edge...</span>
+    </div>
+  </nav>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div>
+        <div class="badges">
+          <span class="badge green">0 Dependencies · Node 20+ &amp; Python</span>
+          <span class="badge">Glama Grade A MCP (4.2/5.0)</span>
+          <span class="badge">Base Mainnet USDC</span>
+        </div>
+        <h1><span class="grad">Stop Honeypots &amp; Rugs</span> Before Your Bot Swaps.</h1>
+        <p class="lead">
+          Zero-API-key CLI, drop-in trading-bot SDK, and OpenClaw/Claude Code <code>SKILL.md</code> backed by
+          <strong>22 pay-per-call x402 APIs</strong> on Cloudflare Edge. Audit any Base, EVM, or Solana token across
+          4 security engines for <strong>$0.015 Base USDC</strong> — pay only on <code>2xx</code> success.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#playground">Run Live Free Demo ↓</a>
+          <a class="btn emerald" href="https://github.com/mazhic87/x402-rug-guard" target="_blank" rel="noopener">GitHub Repo (v1.0.0) ↗</a>
+          <a class="btn" href="https://sage-x402-tools.sage-ibis.workers.dev" target="_blank" rel="noopener">Edge API Portal ↗</a>
+          <a class="btn" href="https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools" target="_blank" rel="noopener">Glama Verified ↗</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>$0.015</b><span>4-Source Rug Guard</span></div>
+          <div class="metric"><b>$0.010</b><span>Cross-DEX Arb Radar</span></div>
+          <div class="metric"><b>22 Tools</b><span>1 Remote MCP URL</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="tabs">
+          <button class="tab active" data-tab="npx">1-Line CLI</button>
+          <button class="tab" data-tab="mcp">Remote MCP</button>
+          <button class="tab" data-tab="sdk">Bot Guard SDK</button>
+          <button class="tab" data-tab="skill">Agent Skill</button>
+        </div>
+        <div class="code-wrap">
+          <button class="copy-btn" id="copy-btn">Copy</button>
+          <pre id="code-box"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2>Why Autonomous Bots &amp; AI Agents Use x402 Rug Guard</h2>
+      <p class="sub">Skip juggling 8 SaaS subscriptions, credit cards, and rate-limited API keys.</p>
+      <div class="grid-3">
+        <div class="card feat">
+          <h3>4-Source Atomic Security</h3>
+          <p>Fuses <strong>GoPlus</strong> contract checks, <strong>Honeypot.is</strong> live swap simulation, <strong>RugCheck</strong> Solana authority audits, and <strong>DexScreener</strong> depth into one deterministic verdict: <code>SAFE_TO_TRADE</code>, <code>CAUTION</code>, or <code>BLOCK_TRADE</code>.</p>
+        </div>
+        <div class="card feat">
+          <h3>Zero-Risk Pay-After-Success</h3>
+          <p>Every endpoint exposes a free <code>/sample</code> preview. Live x402 Base USDC settlement via PayAI Facilitator executes <strong>only after HTTP 2xx</strong>; invalid parameters return <code>400</code> uncharged.</p>
+        </div>
+        <div class="card feat">
+          <h3>One Remote MCP for 22 Tools</h3>
+          <p>Connect Claude Desktop, Cursor, Windsurf, Cline, or OpenClaw to <code>/mcp</code> to unlock rug audits, DEX arbitrage, Hyperliquid funding carry, Tavily/Exa web search, Nemotron 550B, Vision OCR, FLUX.1 &amp; Whisper.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground">
+      <h2>Live Cross-Origin Edge Playground</h2>
+      <p class="sub">Calls <code>https://sage-x402-tools.sage-ibis.workers.dev</code> directly from your browser. Test free <code>/sample</code> payloads or inspect live decoded x402 v2 Base USDC quotes.</p>
+      <div class="card pg-grid">
+        <div class="pg-left">
+          <label for="sel-ep">Endpoint</label>
+          <select id="sel-ep"></select>
+          <div style="margin-top:12px;">
+            <label for="txt-body">POST JSON Payload</label>
+            <textarea id="txt-body" spellcheck="false"></textarea>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+            <button class="btn primary" id="run-sample">Run Free Sample ($0)</button>
+            <button class="btn emerald" id="run-402">Inspect Live 402 Quote</button>
+          </div>
+        </div>
+        <div class="pg-right">
+          <div class="out-head">
+            <span id="out-meta">Live Edge Ready</span>
+            <span id="out-status">IDLE</span>
+          </div>
+          <pre id="pg-out">// Click "Run Free Sample" or "Inspect Live 402 Quote" to test the live Edge API.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Live 22-Endpoint Pricing Catalog</h2>
+      <p class="sub">Auto-loaded live from <code>https://sage-x402-tools.sage-ibis.workers.dev/?format=json</code> — settled on Base Mainnet (<code>eip155:8453</code>).</p>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Endpoint</th>
+              <th>Price (USDC)</th>
+              <th>Category</th>
+              <th>Capability</th>
+            </tr>
+          </thead>
+          <tbody id="pricing-body">
+            <tr><td colspan="4" style="color:var(--muted);">Loading live catalog from Cloudflare Edge...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>x402 Rug Guard</strong> · MIT Open Source · Live Edge Backend: <a href="https://sage-x402-tools.sage-ibis.workers.dev" target="_blank" rel="noopener">sage-x402-tools.sage-ibis.workers.dev</a></div>
+      <div class="foot-links">
+        <a href="https://github.com/mazhic87/x402-rug-guard" target="_blank" rel="noopener">GitHub: x402-rug-guard</a>
+        <a href="https://github.com/mazhic87/sage-x402-mcp-tools" target="_blank" rel="noopener">GitHub: sage-x402-mcp-tools</a>
+        <a href="https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools" target="_blank" rel="noopener">Glama Verified (A)</a>
+        <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=sage-x402-mcp-tools" target="_blank" rel="noopener">Official MCP Registry</a>
+        <a href="https://sage-x402-tools.sage-ibis.workers.dev/.well-known/x402" target="_blank" rel="noopener">/.well-known/x402</a>
+        <a href="https://sage-x402-tools.sage-ibis.workers.dev/llms.txt" target="_blank" rel="noopener">/llms.txt</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const EDGE = "https://sage-x402-tools.sage-ibis.workers.dev";
+    const SNIPPETS = {
+      npx: "# List all 22 live x402 tools (free)\nnpx -y github:mazhic87/x402-rug-guard catalog\n\n# Preview pre-trade honeypot & rug audit (free HTTP 200)\nnpx -y github:mazhic87/x402-rug-guard audit 0x940181a94a35a4569e4529a3cdfb74e38fd98631 --chain base --sample\n\n# Inspect live Base USDC x402 quote (exit code 42)\nnpx -y github:mazhic87/x402-rug-guard audit 0x940181a94a35a4569e4529a3cdfb74e38fd98631 --chain base",
+      mcp: JSON.stringify({ mcpServers: { "sage-x402-tools": { url: EDGE + "/mcp" } } }, null, 2),
+      sdk: 'import { wrapFetchWithPayment } from "x402-fetch";\nimport { privateKeyToAccount } from "viem/accounts";\nimport { createSageClient, assertSafeToTrade } from "x402-rug-guard";\n\nconst account = privateKeyToAccount(process.env.BOT_PRIVATE_KEY);\nconst sage = createSageClient({ fetch: wrapFetchWithPayment(fetch, account) });\n\nconst res = await sage.preTradeAudit({\n  address: "0x940181a94a35a4569e4529a3cdfb74e38fd98631",\n  chain: "base",\n});\nconst verdict = assertSafeToTrade(res.data, { maxBuyTaxPct: 5, maxSellTaxPct: 5 });',
+      skill: "# Install SKILL.md into OpenClaw, Claude Code, Codex, or Antigravity\nnpx skills add mazhic87/x402-rug-guard\n\n# Or print copy-paste Remote MCP config\nnpx -y github:mazhic87/x402-rug-guard mcp-config"
+    };
+
+    let activeTab = "npx";
+    const codeBox = document.getElementById("code-box");
+    function setTab(k) {
+      activeTab = k;
+      codeBox.textContent = SNIPPETS[k];
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === k));
+    }
+    document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+    setTab("npx");
+    document.getElementById("copy-btn").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(SNIPPETS[activeTab]);
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy"; }, 1400);
+    });
+
+    const EXAMPLES = {
+      "/v1/security/pre-trade-audit": { address: "0x940181a94a35a4569e4529a3cdfb74e38fd98631", chain: "base" },
+      "/v1/defi/base-dex-arb": { chain: "base", token: "0x940181a94a35a4569e4529a3cdfb74e38fd98631", min_liquidity_usd: 25000 },
+      "/v1/search/web-live": { query: "Base DeFi x402 USDC ecosystem", max_results: 5 },
+      "/v1/crypto/funding-arb": { coin: "BTC" },
+      "/v1/crypto/wallet-profile": { address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" },
+      "/v1/ai/nemotron-550b": { prompt: "Summarize key smart contract honeypot red flags in 3 bullets." }
+    };
+
+    let LIVE_ENDPOINTS = [];
+    const selEp = document.getElementById("sel-ep");
+    const txtBody = document.getElementById("txt-body");
+    const outMeta = document.getElementById("out-meta");
+    const outStatus = document.getElementById("out-status");
+    const pgOut = document.getElementById("pg-out");
+
+    function setSelected(idx) {
+      selEp.value = String(idx);
+      const ep = LIVE_ENDPOINTS[idx];
+      txtBody.value = JSON.stringify(EXAMPLES[ep.path] || {}, null, 2);
+    }
+    selEp.addEventListener("change", () => setSelected(Number(selEp.value)));
+
+    async function loadLiveCatalog() {
+      const pill = document.getElementById("edge-status");
+      const tbody = document.getElementById("pricing-body");
+      try {
+        const res = await fetch(EDGE + "/?format=json");
+        const j = await res.json();
+        LIVE_ENDPOINTS = j.endpoints || [];
+        pill.innerHTML = '<span class="dot"></span>Edge Live · ' + LIVE_ENDPOINTS.length + ' Tools';
+        selEp.innerHTML = "";
+        tbody.innerHTML = "";
+        LIVE_ENDPOINTS.forEach((ep, idx) => {
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = "$" + ep.price_usdc + " — " + ep.path + " (" + ep.name + ")";
+          selEp.appendChild(opt);
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = '<td><code></code></td><td class="price"></td><td></td><td style="color:var(--muted);"></td>';
+          tr.children[0].querySelector("code").textContent = "POST " + ep.path;
+          tr.children[1].textContent = "$" + ep.price_usdc;
+          tr.children[2].textContent = ep.category;
+          tr.children[3].textContent = ep.description;
+          tbody.appendChild(tr);
+        });
+        const defIdx = Math.max(0, LIVE_ENDPOINTS.findIndex(e => e.path === "/v1/security/pre-trade-audit"));
+        setSelected(defIdx);
+      } catch (err) {
+        pill.textContent = "Edge Check Failed";
+        tbody.innerHTML = '<tr><td colspan="4">Could not reach Edge API: ' + String(err) + '</td></tr>';
+      }
+    }
+
+    document.getElementById("run-sample").addEventListener("click", async () => {
+      const ep = LIVE_ENDPOINTS[Number(selEp.value)];
+      if (!ep) return;
+      outMeta.textContent = "GET " + ep.path + "/sample ...";
+      outStatus.textContent = "LOADING";
+      outStatus.className = "";
+      const t0 = performance.now();
+      try {
+        const res = await fetch(ep.sample_url);
+        const data = await res.json();
+        outMeta.textContent = "GET " + ep.path + "/sample · " + Math.round(performance.now() - t0) + "ms";
+        outStatus.textContent = "HTTP " + res.status + " FREE";
+        outStatus.className = "ok";
+        pgOut.textContent = JSON.stringify(data, null, 2);
+      } catch (e) {
+        outStatus.textContent = "ERROR";
+        pgOut.textContent = String(e);
+      }
+    });
+
+    document.getElementById("run-402").addEventListener("click", async () => {
+      const ep = LIVE_ENDPOINTS[Number(selEp.value)];
+      if (!ep) return;
+      outMeta.textContent = "POST " + ep.path + " ...";
+      outStatus.textContent = "LOADING";
+      outStatus.className = "";
+      const t0 = performance.now();
+      try {
+        const res = await fetch(EDGE + ep.path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: txtBody.value || "{}"
+        });
+        const rawHdr = res.headers.get("payment-required");
+        const v2 = rawHdr ? JSON.parse(atob(rawHdr)) : null;
+        const body = await res.json().catch(() => null);
+        outMeta.textContent = "POST " + ep.path + " · " + Math.round(performance.now() - t0) + "ms";
+        outStatus.textContent = "HTTP " + res.status + (res.status === 402 ? " x402 QUOTE" : "");
+        outStatus.className = res.status === 402 ? "warn" : "ok";
+        pgOut.textContent = JSON.stringify({
+          decoded_v2_header: v2,
+          v1_pay_to: body?.accepts?.[0]?.payTo || null,
+          v1_max_amount: body?.accepts?.[0]?.maxAmountRequired || null
+        }, null, 2);
+      } catch (e) {
+        outStatus.textContent = "ERROR";
+        pgOut.textContent = String(e);
+      }
+    });
+
+    loadLiveCatalog();
+  </script>
+</body>
+</html>
