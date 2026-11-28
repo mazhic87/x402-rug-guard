@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -274,9 +275,102 @@
     .fchip.active { background: var(--sky); border-color: var(--sky); color: #fff; }
     .modal {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 95;
-      width: min(440px, 92vw); background: var(--surface); border: 1px solid var(--border-hi);
-      border-radius: 16px; padding: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      width: min(460px, 94vw); max-height: 92vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-hi);
+      border-radius: 18px; padding: 22px 24px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
     }
+    .modal.auth-sheet { background: #141414; border-color: rgba(255,255,255,0.1); padding: 24px 26px 22px; }
+    .light .modal.auth-sheet { background: #ffffff; border-color: rgba(0,0,0,0.12); }
+    .auth-h1 { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 6px; color: var(--text); }
+    .auth-sub { font-size: 13.5px; color: var(--text-2); margin: 0 0 20px; }
+    .auth-sub a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .auth-lbl { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin: 0 0 7px; }
+    .auth-field { position: relative; margin-bottom: 14px; }
+    .auth-pill {
+      width: 100%; height: 42px; padding: 0 16px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16); background: #1c1c1c; color: var(--text);
+      font-size: 13.5px; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .light .auth-pill { background: #f8fafc; border-color: rgba(0,0,0,0.16); }
+    .auth-pill:focus { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56,189,248,0.18); }
+    .auth-pill.has-eye { padding-right: 42px; }
+    .auth-eye {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: none; color: var(--text-2); cursor: pointer;
+      padding: 4px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .auth-eye:hover { color: var(--text); }
+    .pw-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 9px 0 6px; }
+    .pw-bar { height: 4px; border-radius: 999px; background: rgba(255,255,255,0.12); transition: background .2s; }
+    .light .pw-bar { background: rgba(0,0,0,0.12); }
+    .pw-bar.s1 { background: #ef4444; }
+    .pw-bar.s2 { background: #f59e0b; }
+    .pw-bar.s3 { background: #38bdf8; }
+    .pw-bar.s4 { background: #22c55e; }
+    .pw-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); margin-bottom: 10px; }
+    .pw-sec-title { font-size: 12px; font-weight: 600; color: var(--text); margin: 8px 0 6px; }
+    .pw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-bottom: 14px; }
+    .pw-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-2); transition: color .15s; }
+    .pw-item.ok { color: #e2e8f0; }
+    .light .pw-item.ok { color: #0f172a; }
+    .pw-dot {
+      width: 15px; height: 15px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid rgba(255,255,255,0.22); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; color: transparent; transition: all .15s;
+    }
+    .light .pw-dot { border-color: rgba(0,0,0,0.25); }
+    .pw-item.ok .pw-dot { border-color: #22c55e; background: #22c55e; color: #052e16; font-weight: 800; }
+    .auth-otp-row { display: flex; gap: 10px; margin-bottom: 14px; }
+    .auth-send-btn {
+      height: 42px; padding: 0 18px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.16); background: #232323; color: var(--text);
+      font-size: 13px; font-weight: 500; cursor: pointer; transition: background .15s, border-color .15s;
+    }
+    .light .auth-send-btn { background: #f1f5f9; border-color: rgba(0,0,0,0.16); }
+    .auth-send-btn:hover:not(:disabled) { background: #2d2d2d; border-color: rgba(255,255,255,0.3); }
+    .auth-send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .auth-ts-wrap {
+      min-height: 68px; display: flex; align-items: center; justify-content: flex-start;
+      margin: 4px 0 14px;
+    }
+    .auth-terms-box {
+      display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.025);
+      font-size: 12.5px; color: var(--text-2); margin-bottom: 16px; cursor: pointer; user-select: none;
+    }
+    .light .auth-terms-box { border-color: rgba(0,0,0,0.12); background: rgba(0,0,0,0.02); }
+    .auth-terms-circle {
+      width: 17px; height: 17px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid rgba(255,255,255,0.28); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; color: transparent; transition: all .15s;
+    }
+    .light .auth-terms-circle { border-color: rgba(0,0,0,0.3); }
+    .auth-terms-box.checked .auth-terms-circle { border-color: #22c55e; background: #22c55e; color: #052e16; font-weight: 800; }
+    .auth-terms-box a { color: #38bdf8; text-decoration: none; }
+    .auth-terms-box a:hover { text-decoration: underline; }
+    .auth-submit-pill {
+      width: 100%; height: 44px; border-radius: 999px; border: none;
+      background: #144d75; color: #dbeafe; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: background .15s, transform .08s, color .15s;
+    }
+    .auth-submit-pill.ready { background: #1a6aa3; color: #ffffff; }
+    .auth-submit-pill:hover:not(:disabled) { background: #1f7ab9; color: #ffffff; }
+    .auth-submit-pill:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-divider {
+      display: flex; align-items: center; gap: 12px; margin: 18px 0 14px;
+      font-size: 12px; color: var(--text-3);
+    }
+    .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+    .light .auth-divider::before, .light .auth-divider::after { background: rgba(0,0,0,0.1); }
+    .auth-alt-btn {
+      width: 100%; height: 42px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14); background: #1c1c1c; color: var(--text);
+      font-size: 13.5px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      transition: background .15s, border-color .15s;
+    }
+    .light .auth-alt-btn { background: #f8fafc; border-color: rgba(0,0,0,0.14); }
+    .auth-alt-btn:hover { background: #262626; border-color: rgba(255,255,255,0.28); }
   </style>
 </head>
 <body>
@@ -288,7 +382,7 @@
           <img src="https://raw.githubusercontent.com/mazhic87/sage-x402-mcp-tools/main/icon.jpg" alt="Sage AI" />
           <span>Sage AI</span>
         </div>
-        <span class="tag safe" style="font-size:10.5px;">v5.1</span>
+        <span class="tag safe" style="font-size:10.5px;">v5.5</span>
       </div>
 
       <nav class="sb-nav">
@@ -694,7 +788,7 @@
   <div class="modal hidden" id="key-modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
       <strong style="font-size:16px;" id="modal-title">创建 API 密钥</strong>
-      <button class="btn sm" id="close-modal">✕</button>
+      <button class="btn sm" id="close-modal" style="margin-left:auto;">✕</button>
     </div>
     <div id="modal-body"></div>
   </div>
@@ -1332,15 +1426,35 @@
       } finally { e.target.disabled = false; }
     });
 
-    // Account Sign In / Email-OTP Register / Password Reset / Profile Modal
-    function openAuthModal() {
+    // Account Sign In / 1:1 Pill Email-OTP + Turnstile Register / Password Reset / Profile Modal
+    const TURNSTILE_SITEKEY = "0x4AAAAAAGW8VeGQBuwyrjug";
+    let activeTurnstileWidgetId = null;
+    let activeAuthTimer = null;
+    function cleanupAuthWidget() {
+      if (activeAuthTimer) { clearInterval(activeAuthTimer); activeAuthTimer = null; }
+      if (activeTurnstileWidgetId !== null && window.turnstile) {
+        try { window.turnstile.remove(activeTurnstileWidgetId); } catch {}
+        activeTurnstileWidgetId = null;
+      }
+      modal.classList.remove("auth-sheet");
+      const titleEl = document.getElementById("modal-title");
+      if (titleEl) titleEl.style.display = "";
+    }
+
+    function openAuthModal(initialMode) {
+      cleanupAuthWidget();
       const body = document.getElementById("modal-body");
+      const titleEl = document.getElementById("modal-title");
+      const EYE_OFF_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+      const EYE_ON_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+
       if (loggedInUser) {
-        const displayName = loggedInUser.email || loggedInUser.username;
-        document.getElementById("modal-title").textContent = (lang === "zh" ? "个人账号 · " : "Account · ") + displayName;
+        const displayName = loggedInUser.username || loggedInUser.email;
+        titleEl.textContent = (lang === "zh" ? "个人账号 · " : "Account · ") + displayName;
         body.innerHTML =
           '<div class="vcard" style="margin-bottom:14px;">' +
             '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong>' + esc(displayName) + '</strong>' + (loggedInUser.email_verified ? '<span class="tag safe">' + (lang === "zh" ? "✅ 邮箱已验证" : "✅ Verified") + '</span>' : '') + '</div>' +
+            (loggedInUser.email && loggedInUser.email !== displayName ? '<div style="font-size:12.5px;color:var(--text-3);margin-top:4px;">' + esc(loggedInUser.email) + '</div>' : '') +
             '<div style="font-size:13px;color:var(--text-2);margin-top:6px;">' + (lang === "zh" ? "共享钱包余额：" : "Shared Wallet: ") + '<strong style="color:var(--emerald);">$' + esc(loggedInUser.balance_usd) + '</strong> · ' + (lang === "zh" ? "累计消耗：$" : "Spent: $") + esc(loggedInUser.used_usd) + '</div>' +
           '</div>' +
           '<button class="btn danger" id="m-logout" style="width:100%;justify-content:center;height:38px;">' + (lang === "zh" ? "退出登录" : "Sign Out") + '</button>';
@@ -1352,74 +1466,273 @@
           await syncAllKeysFromServer();
         });
       } else {
-        let authMode = "login";
-        let cooldownTimer = null;
+        modal.classList.add("auth-sheet");
+        titleEl.style.display = "none";
+        let authMode = initialMode || "register";
         let cooldownLeft = 0;
-        const stopTimer = () => { if (cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; } };
-        const renderAuthForm = () => {
-          stopTimer();
-          const titleMap = {
-            login: lang === "zh" ? "邮箱登录账号" : "Sign In",
-            register: lang === "zh" ? "邮箱验证码注册（自动赠专属密钥）" : "Create Account (Email OTP)",
-            reset: lang === "zh" ? "通过邮箱验证码重置密码" : "Reset Password via Email",
+        let turnstileToken = "";
+        let termsAccepted = false;
+
+        const wireEye = (btn, inp) => {
+          if (!btn || !inp) return;
+          btn.addEventListener("click", () => {
+            const show = inp.type === "password";
+            inp.type = show ? "text" : "password";
+            btn.innerHTML = show ? EYE_ON_SVG : EYE_OFF_SVG;
+          });
+        };
+
+        const mountTurnstile = (container) => {
+          if (!container) return;
+          turnstileToken = "";
+          if (activeTurnstileWidgetId !== null && window.turnstile) {
+            try { window.turnstile.remove(activeTurnstileWidgetId); } catch {}
+            activeTurnstileWidgetId = null;
+          }
+          const tryRender = (retries) => {
+            if (!document.body.contains(container)) return;
+            if (window.turnstile && typeof window.turnstile.render === "function") {
+              container.innerHTML = "";
+              activeTurnstileWidgetId = window.turnstile.render(container, {
+                sitekey: TURNSTILE_SITEKEY,
+                action: "signup",
+                theme: theme === "light" ? "light" : "dark",
+                language: lang === "zh" ? "zh-cn" : "en",
+                callback: (tok) => { turnstileToken = tok; refreshReadyState(); },
+                "expired-callback": () => { turnstileToken = ""; refreshReadyState(); },
+                "error-callback": () => { turnstileToken = ""; refreshReadyState(); },
+              });
+            } else if (retries > 0) {
+              setTimeout(() => tryRender(retries - 1), 250);
+            } else {
+              container.innerHTML = '<div style="font-size:12px;color:var(--amber);">⚠️ ' + (lang === "zh" ? "Cloudflare 人机验证脚本加载较慢，请刷新重试" : "Turnstile script loading slow; please retry.") + '</div>';
+            }
           };
-          document.getElementById("modal-title").textContent = titleMap[authMode];
-          const needOtp = authMode === "register" || authMode === "reset";
-          body.innerHTML =
-            '<div class="seg" style="margin-bottom:14px;width:100%;">' +
-              '<button class="' + (authMode === "login" ? "active" : "") + '" id="am-login" style="flex:1;">' + (lang === "zh" ? "登录" : "Sign In") + '</button>' +
-              '<button class="' + (authMode === "register" ? "active" : "") + '" id="am-reg" style="flex:1;">' + (lang === "zh" ? "邮箱注册" : "Register") + '</button>' +
-            '</div>' +
-            '<input id="am-email" type="email" class="input" placeholder="' + (lang === "zh" ? "请输入常用邮箱地址（如 name@gmail.com）" : "Email address (e.g. name@gmail.com)") + '" style="margin-bottom:10px;"/>' +
-            (needOtp
-              ? '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
-                  '<input id="am-code" inputmode="numeric" maxlength="6" class="input" placeholder="' + (lang === "zh" ? "6 位邮箱验证码" : "6-digit email code") + '" style="flex:1;font-family:var(--mono);letter-spacing:2px;"/>' +
-                  '<button class="btn" id="am-send" type="button" style="white-space:nowrap;min-width:116px;justify-content:center;">' + (lang === "zh" ? "发送验证码" : "Send Code") + '</button>' +
-                '</div>'
-              : '') +
-            '<input id="am-pass" type="password" class="input" placeholder="' + (authMode === "reset" ? (lang === "zh" ? "设置新密码（至少 6 位）" : "New password (min 6 chars)") : (lang === "zh" ? "密码（至少 6 位）" : "Password (min 6 chars)")) + '" style="margin-bottom:12px;"/>' +
-            '<button class="primary-btn" id="am-go" style="width:100%;justify-content:center;height:40px;">' +
-              (authMode === "login"
-                ? (lang === "zh" ? "立即登录" : "Sign In")
-                : authMode === "register"
-                  ? (lang === "zh" ? "验证邮箱并注册（生成专属密钥）" : "Verify & Create Account")
-                  : (lang === "zh" ? "确认重置密码" : "Reset Password")) +
-            '</button>' +
-            '<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-2);">' +
-              (authMode === "login"
-                ? '<a href="#" id="am-forgot" style="color:var(--sky);">' + (lang === "zh" ? "忘记密码？用邮箱重置" : "Forgot password?") + '</a>'
-                : '<a href="#" id="am-back-login" style="color:var(--sky);">' + (lang === "zh" ? "← 返回邮箱登录" : "← Back to sign in") + '</a>') +
-              '<span>' + (needOtp ? (lang === "zh" ? "验证码 10 分钟内有效" : "Code expires in 10 min") : "") + '</span>' +
-            '</div>' +
-            '<div id="am-msg" style="margin-top:10px;font-size:13px;"></div>';
+          tryRender(24);
+        };
 
-          body.querySelector("#am-login").addEventListener("click", () => { authMode = "login"; renderAuthForm(); });
-          body.querySelector("#am-reg").addEventListener("click", () => { authMode = "register"; renderAuthForm(); });
-          const forgotEl = body.querySelector("#am-forgot");
-          if (forgotEl) forgotEl.addEventListener("click", (ev) => { ev.preventDefault(); authMode = "reset"; renderAuthForm(); });
-          const backEl = body.querySelector("#am-back-login");
-          if (backEl) backEl.addEventListener("click", (ev) => { ev.preventDefault(); authMode = "login"; renderAuthForm(); });
+        let refreshReadyState = () => {};
 
+        const renderAuthForm = () => {
+          if (activeAuthTimer) { clearInterval(activeAuthTimer); activeAuthTimer = null; }
+          if (activeTurnstileWidgetId !== null && window.turnstile) {
+            try { window.turnstile.remove(activeTurnstileWidgetId); } catch {}
+            activeTurnstileWidgetId = null;
+          }
+          turnstileToken = "";
+          const zh = lang === "zh";
+
+          if (authMode === "register") {
+            body.innerHTML =
+              '<h2 class="auth-h1">' + (zh ? "创建一个账户" : "Create an account") + '</h2>' +
+              '<p class="auth-sub">' + (zh ? '已有账户？ <a id="am-to-login">登录</a>.' : 'Already have an account? <a id="am-to-login">Sign in</a>.') + '</p>' +
+
+              '<label class="auth-lbl">' + (zh ? "用户名" : "Username") + '</label>' +
+              '<div class="auth-field"><input id="am-user" class="auth-pill" autocomplete="username" placeholder="' + (zh ? "输入您的用户名" : "Enter your username") + '" /></div>' +
+
+              '<label class="auth-lbl">' + (zh ? "密码" : "Password") + '</label>' +
+              '<div class="auth-field" style="margin-bottom:0;">' +
+                '<input id="am-pass" type="password" class="auth-pill has-eye" autocomplete="new-password" placeholder="' + (zh ? "输入密码（8-128 个字符）" : "Enter password (8-128 characters)") + '" />' +
+                '<button type="button" class="auth-eye" id="am-eye1" aria-label="Toggle password">' + EYE_OFF_SVG + '</button>' +
+              '</div>' +
+              '<div class="pw-bars"><div class="pw-bar" id="pwb1"></div><div class="pw-bar" id="pwb2"></div><div class="pw-bar" id="pwb3"></div><div class="pw-bar" id="pwb4"></div></div>' +
+              '<div class="pw-meta"><span id="pw-status">' + (zh ? "未输入" : "Not entered") + '</span><span>' + (zh ? "8–128 个字符" : "8–128 chars") + '</span></div>' +
+
+              '<div class="pw-sec-title">' + (zh ? "密码要求" : "Password requirements") + '</div>' +
+              '<div style="margin-bottom:10px;"><div class="pw-item" id="pwr-len"><span class="pw-dot">✓</span><span>' + (zh ? "8–128 个字符" : "8–128 characters") + '</span></div></div>' +
+
+              '<div class="pw-sec-title">' + (zh ? "让密码更强" : "Make password stronger") + '</div>' +
+              '<div class="pw-grid">' +
+                '<div class="pw-item" id="pwr-15"><span class="pw-dot">✓</span><span>' + (zh ? "15 个字符以上" : "15+ characters") + '</span></div>' +
+                '<div class="pw-item" id="pwr-case"><span class="pw-dot">✓</span><span>' + (zh ? "同时包含大写和小写字母" : "Upper & lowercase") + '</span></div>' +
+                '<div class="pw-item" id="pwr-num"><span class="pw-dot">✓</span><span>' + (zh ? "包含数字" : "Contains numbers") + '</span></div>' +
+                '<div class="pw-item" id="pwr-sym"><span class="pw-dot">✓</span><span>' + (zh ? "包含符号" : "Contains symbols") + '</span></div>' +
+              '</div>' +
+
+              '<label class="auth-lbl">' + (zh ? "确认密码" : "Confirm password") + '</label>' +
+              '<div class="auth-field">' +
+                '<input id="am-pass2" type="password" class="auth-pill has-eye" autocomplete="new-password" placeholder="' + (zh ? "确认密码" : "Confirm password") + '" />' +
+                '<button type="button" class="auth-eye" id="am-eye2" aria-label="Toggle confirm password">' + EYE_OFF_SVG + '</button>' +
+              '</div>' +
+
+              '<label class="auth-lbl">' + (zh ? "电子邮件（验证必需）" : "Email (verification required)") + '</label>' +
+              '<div class="auth-field" style="margin-bottom:10px;"><input id="am-email" type="email" class="auth-pill" autocomplete="email" placeholder="name@example.com" /></div>' +
+              '<div class="auth-otp-row">' +
+                '<input id="am-code" inputmode="numeric" maxlength="6" class="auth-pill" style="flex:1;font-family:var(--mono);letter-spacing:2px;" placeholder="' + (zh ? "验证码" : "Verification code") + '" />' +
+                '<button type="button" class="auth-send-btn" id="am-send">' + (zh ? "发送验证码" : "Send Code") + '</button>' +
+              '</div>' +
+
+              '<div class="auth-ts-wrap"><div id="am-turnstile"></div></div>' +
+
+              '<div class="auth-terms-box' + (termsAccepted ? " checked" : "") + '" id="am-terms-box">' +
+                '<span class="auth-terms-circle">✓</span>' +
+                '<span>' + (zh ? '我已阅读并同意 <a href="#" id="am-tos">用户协议</a> 和 <a href="#" id="am-priv">隐私政策</a>.' : 'I agree to the <a href="#" id="am-tos">Terms of Service</a> and <a href="#" id="am-priv">Privacy Policy</a>.') + '</span>' +
+              '</div>' +
+              '<div id="am-policy-note" class="hidden" style="font-size:12px;color:var(--text-2);background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin:-8px 0 14px;line-height:1.55;"></div>' +
+
+              '<button type="button" class="auth-submit-pill" id="am-go">' + (zh ? "创建账户" : "Create account") + '</button>' +
+              '<div id="am-msg" style="margin-top:10px;font-size:12.5px;line-height:1.5;"></div>' +
+
+              '<div class="auth-divider">' + (zh ? "或继续使用" : "Or continue with") + '</div>' +
+              '<button type="button" class="auth-alt-btn" id="am-anon-go">' +
+                '<span>🔑</span><span>' + (zh ? "免注册 · 一键生成匿名 API 密钥继续" : "Continue without signup (Instant API Key)") + '</span>' +
+              '</button>';
+
+            const uIn = body.querySelector("#am-user");
+            const p1 = body.querySelector("#am-pass");
+            const p2 = body.querySelector("#am-pass2");
+            const emIn = body.querySelector("#am-email");
+            const codeIn = body.querySelector("#am-code");
+            const goBtn = body.querySelector("#am-go");
+            const termsBox = body.querySelector("#am-terms-box");
+            const policyNote = body.querySelector("#am-policy-note");
+
+            wireEye(body.querySelector("#am-eye1"), p1);
+            wireEye(body.querySelector("#am-eye2"), p2);
+
+            const updatePwMeter = () => {
+              const v = p1.value || "";
+              const okLen = v.length >= 8 && v.length <= 128;
+              const ok15 = v.length >= 15;
+              const okCase = /[a-z]/.test(v) && /[A-Z]/.test(v);
+              const okNum = /\d/.test(v);
+              const okSym = /[^a-zA-Z0-9\s]/.test(v);
+              body.querySelector("#pwr-len").classList.toggle("ok", okLen);
+              body.querySelector("#pwr-15").classList.toggle("ok", ok15);
+              body.querySelector("#pwr-case").classList.toggle("ok", okCase);
+              body.querySelector("#pwr-num").classList.toggle("ok", okNum);
+              body.querySelector("#pwr-sym").classList.toggle("ok", okSym);
+
+              let score = 0;
+              if (v.length > 0) {
+                score = 1;
+                const bonus = (ok15 ? 1 : 0) + (okCase ? 1 : 0) + (okNum ? 1 : 0) + (okSym ? 1 : 0);
+                if (okLen && bonus >= 1) score = 2;
+                if (okLen && bonus >= 2) score = 3;
+                if (okLen && bonus >= 3) score = 4;
+              }
+              const labelsZh = ["未输入", "弱", "一般", "强", "非常强"];
+              const labelsEn = ["Not entered", "Weak", "Fair", "Strong", "Very strong"];
+              const colors = ["var(--text-2)", "#ef4444", "#f59e0b", "#38bdf8", "#22c55e"];
+              const st = body.querySelector("#pw-status");
+              st.textContent = (zh ? labelsZh : labelsEn)[score];
+              st.style.color = colors[score];
+              for (let i = 1; i <= 4; i++) {
+                const bar = body.querySelector("#pwb" + i);
+                bar.className = "pw-bar" + (i <= score ? (" s" + score) : "");
+              }
+              refreshReadyState();
+            };
+
+            refreshReadyState = () => {
+              const ready = uIn.value.trim().length >= 3 && p1.value.length >= 8 && p1.value === p2.value && emIn.value.includes("@") && /^\d{6}$/.test(codeIn.value.trim()) && termsAccepted && Boolean(turnstileToken);
+              goBtn.classList.toggle("ready", ready);
+            };
+
+            [uIn, p2, emIn, codeIn].forEach(el => el.addEventListener("input", refreshReadyState));
+            p1.addEventListener("input", updatePwMeter);
+            termsBox.addEventListener("click", (ev) => {
+              if (ev.target.tagName === "A") return;
+              termsAccepted = !termsAccepted;
+              termsBox.classList.toggle("checked", termsAccepted);
+              refreshReadyState();
+            });
+            body.querySelector("#am-tos").addEventListener("click", (ev) => {
+              ev.preventDefault();
+              policyNote.classList.remove("hidden");
+              policyNote.textContent = zh
+                ? "用户协议：Sage AI 按实际 Token 用量从共享余额实时扣费，严禁用于违法违规内容或恶意并发攻击；余额永不过期，支持多密钥统一管理。"
+                : "Terms: Sage AI bills exact token usage from your shared balance in real time. Credits never expire. Abuse or unlawful usage is prohibited.";
+            });
+            body.querySelector("#am-priv").addEventListener("click", (ev) => {
+              ev.preventDefault();
+              policyNote.classList.remove("hidden");
+              policyNote.textContent = zh
+                ? "隐私政策：密码使用 PBKDF2-SHA256 10 万次加盐哈希，API 密钥与验证码仅存单向哈希；我们不保存你的对话正文，仅记录模型名、Token 计数与扣费日志。"
+                : "Privacy: Passwords use 100k-round PBKDF2-SHA256; keys & OTPs are stored hashed only. We never retain prompt/completion text — only usage counters.";
+            });
+            body.querySelector("#am-to-login").addEventListener("click", () => { authMode = "login"; renderAuthForm(); });
+            body.querySelector("#am-anon-go").addEventListener("click", async (ev) => {
+              ev.target.disabled = true;
+              try {
+                await createNewKeyOnServer("Instant Key");
+                closeOverlays();
+                setView("keys");
+              } catch (err) {
+                body.querySelector("#am-msg").innerHTML = '<span style="color:var(--red);">❌ ' + esc(err.message || String(err)) + '</span>';
+              } finally { ev.target.disabled = false; }
+            });
+
+            mountTurnstile(body.querySelector("#am-turnstile"));
+          } else if (authMode === "login") {
+            body.innerHTML =
+              '<h2 class="auth-h1">' + (zh ? "登录您的账户" : "Sign in to your account") + '</h2>' +
+              '<p class="auth-sub">' + (zh ? '还没有账户？ <a id="am-to-reg">创建一个账户</a>.' : 'New here? <a id="am-to-reg">Create an account</a>.') + '</p>' +
+              '<label class="auth-lbl">' + (zh ? "用户名或电子邮箱" : "Username or Email") + '</label>' +
+              '<div class="auth-field"><input id="am-email" class="auth-pill" autocomplete="username" placeholder="' + (zh ? "输入用户名或邮箱地址" : "Username or email") + '" /></div>' +
+              '<label class="auth-lbl">' + (zh ? "密码" : "Password") + '</label>' +
+              '<div class="auth-field">' +
+                '<input id="am-pass" type="password" class="auth-pill has-eye" autocomplete="current-password" placeholder="' + (zh ? "输入登录密码" : "Enter your password") + '" />' +
+                '<button type="button" class="auth-eye" id="am-eye1" aria-label="Toggle password">' + EYE_OFF_SVG + '</button>' +
+              '</div>' +
+              '<div style="text-align:right;margin:-6px 0 16px;font-size:12.5px;"><a href="#" id="am-forgot" style="color:#38bdf8;text-decoration:none;">' + (zh ? "忘记密码？用邮箱重置" : "Forgot password?") + '</a></div>' +
+              '<button type="button" class="auth-submit-pill ready" id="am-go">' + (zh ? "登录" : "Sign in") + '</button>' +
+              '<div id="am-msg" style="margin-top:10px;font-size:12.5px;line-height:1.5;"></div>' +
+              '<div class="auth-divider">' + (zh ? "或继续使用" : "Or continue with") + '</div>' +
+              '<button type="button" class="auth-alt-btn" id="am-anon-go"><span>🔑</span><span>' + (zh ? "免注册 · 一键生成匿名 API 密钥继续" : "Continue without signup (Instant API Key)") + '</span></button>';
+
+            wireEye(body.querySelector("#am-eye1"), body.querySelector("#am-pass"));
+            body.querySelector("#am-to-reg").addEventListener("click", () => { authMode = "register"; renderAuthForm(); });
+            body.querySelector("#am-forgot").addEventListener("click", (ev) => { ev.preventDefault(); authMode = "reset"; renderAuthForm(); });
+            body.querySelector("#am-anon-go").addEventListener("click", async (ev) => {
+              ev.target.disabled = true;
+              try { await createNewKeyOnServer("Instant Key"); closeOverlays(); setView("keys"); }
+              catch (err) { body.querySelector("#am-msg").innerHTML = '<span style="color:var(--red);">❌ ' + esc(err.message || String(err)) + '</span>'; }
+              finally { ev.target.disabled = false; }
+            });
+          } else {
+            body.innerHTML =
+              '<h2 class="auth-h1">' + (zh ? "重置登录密码" : "Reset password") + '</h2>' +
+              '<p class="auth-sub">' + (zh ? '想起密码了？ <a id="am-to-login">返回登录</a>.' : 'Remembered it? <a id="am-to-login">Back to sign in</a>.') + '</p>' +
+              '<label class="auth-lbl">' + (zh ? "注册电子邮箱" : "Registered email") + '</label>' +
+              '<div class="auth-field" style="margin-bottom:10px;"><input id="am-email" type="email" class="auth-pill" placeholder="name@example.com" /></div>' +
+              '<div class="auth-otp-row">' +
+                '<input id="am-code" inputmode="numeric" maxlength="6" class="auth-pill" style="flex:1;font-family:var(--mono);letter-spacing:2px;" placeholder="' + (zh ? "6 位邮箱验证码" : "6-digit code") + '" />' +
+                '<button type="button" class="auth-send-btn" id="am-send">' + (zh ? "发送验证码" : "Send Code") + '</button>' +
+              '</div>' +
+              '<label class="auth-lbl">' + (zh ? "设置新密码" : "New password") + '</label>' +
+              '<div class="auth-field">' +
+                '<input id="am-pass" type="password" class="auth-pill has-eye" placeholder="' + (zh ? "输入新密码（8-128 个字符）" : "New password (8-128 chars)") + '" />' +
+                '<button type="button" class="auth-eye" id="am-eye1" aria-label="Toggle password">' + EYE_OFF_SVG + '</button>' +
+              '</div>' +
+              '<button type="button" class="auth-submit-pill ready" id="am-go">' + (zh ? "确认重置密码" : "Reset password") + '</button>' +
+              '<div id="am-msg" style="margin-top:10px;font-size:12.5px;line-height:1.5;"></div>';
+
+            wireEye(body.querySelector("#am-eye1"), body.querySelector("#am-pass"));
+            body.querySelector("#am-to-login").addEventListener("click", () => { authMode = "login"; renderAuthForm(); });
+          }
+
+          // Wire Send Verification Code button (register & reset)
           const sendBtn = body.querySelector("#am-send");
           if (sendBtn) {
             const updateSendBtn = () => {
               if (cooldownLeft > 0) {
                 sendBtn.disabled = true;
-                sendBtn.textContent = (lang === "zh" ? cooldownLeft + "s 后重发" : "Resend " + cooldownLeft + "s");
+                sendBtn.textContent = zh ? (cooldownLeft + "s 后重发") : ("Resend " + cooldownLeft + "s");
               } else {
                 sendBtn.disabled = false;
-                sendBtn.textContent = lang === "zh" ? "发送验证码" : "Send Code";
+                sendBtn.textContent = zh ? "发送验证码" : "Send Code";
               }
             };
             sendBtn.addEventListener("click", async () => {
               const email = body.querySelector("#am-email").value.trim().toLowerCase();
               const mEl = body.querySelector("#am-msg");
               if (!email || !email.includes("@")) {
-                mEl.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (lang === "zh" ? "请先填写正确的邮箱地址" : "Enter a valid email address first") + '</span>';
+                mEl.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (zh ? "请先填写正确的电子邮箱地址" : "Enter a valid email address first") + '</span>';
                 return;
               }
               sendBtn.disabled = true;
-              sendBtn.textContent = lang === "zh" ? "发送中..." : "Sending...";
+              sendBtn.textContent = zh ? "发送中..." : "Sending...";
               mEl.textContent = "";
               try {
                 const r = await fetch(API_BASE + "/v1/auth/send-code", {
@@ -1429,30 +1742,61 @@
                 });
                 const j = await r.json();
                 if (!r.ok || !j.ok) throw new Error(j?.error?.message || "Failed to send verification email");
-                mEl.innerHTML = '<span style="color:var(--emerald);">✅ ' + (lang === "zh" ? ("验证码已发送到 " + esc(email) + "，请查收收件箱（或垃圾箱）") : ("Code sent to " + esc(email) + ". Check your inbox (or spam folder).")) + '</span>';
+                mEl.innerHTML = '<span style="color:var(--emerald);">✅ ' + (zh ? ("验证码已发送到 " + esc(email) + "，请查收收件箱（或垃圾箱）") : ("Code sent to " + esc(email) + ". Check your inbox.")) + '</span>';
                 cooldownLeft = Number(j.cooldown_sec || 60);
                 updateSendBtn();
-                stopTimer();
-                cooldownTimer = setInterval(() => {
+                if (activeAuthTimer) clearInterval(activeAuthTimer);
+                activeAuthTimer = setInterval(() => {
                   cooldownLeft -= 1;
-                  if (cooldownLeft <= 0) { cooldownLeft = 0; stopTimer(); }
+                  if (cooldownLeft <= 0) { cooldownLeft = 0; clearInterval(activeAuthTimer); activeAuthTimer = null; }
                   updateSendBtn();
                 }, 1000);
               } catch (err) {
-                mEl.innerHTML = '<span style="color:var(--rose);">❌ ' + esc(err.message || String(err)) + '</span>';
+                mEl.innerHTML = '<span style="color:var(--red);">❌ ' + esc(err.message || String(err)) + '</span>';
                 cooldownLeft = 0;
                 updateSendBtn();
               }
             });
           }
 
+          // Wire Primary Submit button
           body.querySelector("#am-go").addEventListener("click", async (e) => {
+            const mEl = body.querySelector("#am-msg");
             const email = body.querySelector("#am-email").value.trim().toLowerCase();
             const pass = body.querySelector("#am-pass").value;
-            const codeEl = body.querySelector("#am-code");
-            const code = codeEl ? codeEl.value.trim() : "";
-            const mEl = body.querySelector("#am-msg");
+
+            if (authMode === "register") {
+              const uname = body.querySelector("#am-user").value.trim();
+              const pass2 = body.querySelector("#am-pass2").value;
+              const code = body.querySelector("#am-code").value.trim();
+              if (uname.length < 3 || uname.length > 32) {
+                mEl.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (zh ? "请输入 3–32 位用户名" : "Enter a 3–32 char username") + '</span>';
+                return;
+              }
+              if (pass.length < 8 || pass.length > 128) {
+                mEl.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (zh ? "密码需为 8–128 个字符" : "Password must be 8–128 characters") + '</span>';
+                return;
+              }
+              if (pass !== pass2) {
+                mEl.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (zh ? "两次输入的密码不一致" : "Passwords do not match") + '</span>';
+                return;
+              }
+              if (!/^\d{6}$/.test(code)) {
+                mEl.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (zh ? "请输入邮箱收到的 6 位数字验证码" : "Enter the 6-digit email verification code") + '</span>';
+                return;
+              }
+              if (!turnstileToken) {
+                mEl.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (zh ? "请先完成 Cloudflare 人机验证" : "Please complete the Cloudflare verification") + '</span>';
+                return;
+              }
+              if (!termsAccepted) {
+                mEl.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (zh ? "请先勾选同意用户协议和隐私政策" : "Please accept the Terms and Privacy Policy") + '</span>';
+                return;
+              }
+            }
+
             e.target.disabled = true;
+            mEl.textContent = "";
             try {
               const endpoint = authMode === "login"
                 ? "/v1/auth/login"
@@ -1462,14 +1806,21 @@
               const payload = authMode === "login"
                 ? { email, username: email, password: pass }
                 : authMode === "register"
-                  ? { email, code, password: pass }
-                  : { email, code, new_password: pass };
+                  ? { username: body.querySelector("#am-user").value.trim(), email, code: body.querySelector("#am-code").value.trim(), password: pass, "cf-turnstile-response": turnstileToken }
+                  : { email, code: body.querySelector("#am-code").value.trim(), new_password: pass };
               const r = await fetch(API_BASE + endpoint, {
                 method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
               });
               const j = await r.json();
-              if (!r.ok || !j.ok) throw new Error(j?.error?.message || "Auth failed");
-              stopTimer();
+              if (!r.ok || !j.ok) {
+                if (authMode === "register" && activeTurnstileWidgetId !== null && window.turnstile) {
+                  try { window.turnstile.reset(activeTurnstileWidgetId); } catch {}
+                  turnstileToken = "";
+                  refreshReadyState();
+                }
+                throw new Error(j?.error?.message || "Auth failed");
+              }
+              if (activeAuthTimer) { clearInterval(activeAuthTimer); activeAuthTimer = null; }
               sessionToken = j.session_token;
               localStorage.setItem("sage_session_token", sessionToken);
               loggedInUser = j.user;
@@ -1480,12 +1831,12 @@
               }
               await syncAllKeysFromServer();
               if (j.default_key && j.default_key.api_key) {
-                mEl.innerHTML = '<div class="vcard"><strong style="color:var(--emerald);">✅ ' + (lang === "zh" ? "邮箱验证并注册成功！你的默认个人密钥（请保存）：" : "Email verified & registered! Your default key:") + '</strong><div class="code-box" style="margin-top:8px;">' + esc(j.default_key.api_key) + '</div></div>';
+                mEl.innerHTML = '<div class="vcard"><strong style="color:var(--emerald);">✅ ' + (zh ? "账户创建成功！已为你自动生成专属密钥（请保存）：" : "Account created! Your default API key:") + '</strong><div class="code-box" style="margin-top:8px;">' + esc(j.default_key.api_key) + '</div></div>';
               } else {
                 closeOverlays();
               }
             } catch (err) {
-              mEl.innerHTML = '<span style="color:var(--rose);">❌ ' + esc(err.message || String(err)) + '</span>';
+              mEl.innerHTML = '<span style="color:var(--red);">❌ ' + esc(err.message || String(err)) + '</span>';
             } finally { e.target.disabled = false; }
           });
         };
@@ -1494,7 +1845,7 @@
       backdrop.classList.add("open");
       modal.classList.remove("hidden");
     }
-    document.getElementById("btn-account").addEventListener("click", openAuthModal);
+    document.getElementById("btn-account").addEventListener("click", () => openAuthModal("register"));
 
     // Admin Redeem Code Generator Modal (protected by ADMIN_SECRET)
     document.getElementById("btn-open-admin").addEventListener("click", () => {
@@ -2133,6 +2484,7 @@
       filterDrawer.classList.remove("open");
       detailDrawer.classList.remove("open");
       modal.classList.add("hidden");
+      if (typeof cleanupAuthWidget === "function") cleanupAuthWidget();
     }
     backdrop.addEventListener("click", closeOverlays);
     document.getElementById("close-filter").addEventListener("click", closeOverlays);
