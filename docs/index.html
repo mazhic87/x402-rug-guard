@@ -1016,8 +1016,9 @@
     function updateAccountBtn() {
       const lbl = document.getElementById("account-label");
       if (!lbl) return;
+      const nm = loggedInUser ? (loggedInUser.email || loggedInUser.username) : "";
       lbl.textContent = loggedInUser
-        ? (loggedInUser.username + " ($" + Number(loggedInUser.balance_usd || 0).toFixed(2) + ")")
+        ? (nm.split("@")[0].slice(0, 16) + " ($" + Number(loggedInUser.balance_usd || 0).toFixed(2) + ")")
         : (lang === "zh" ? "登录 / 注册" : "Sign In / Up");
     }
 
@@ -1331,14 +1332,15 @@
       } finally { e.target.disabled = false; }
     });
 
-    // Account Sign In / Register / Profile Modal
+    // Account Sign In / Email-OTP Register / Password Reset / Profile Modal
     function openAuthModal() {
       const body = document.getElementById("modal-body");
       if (loggedInUser) {
-        document.getElementById("modal-title").textContent = (lang === "zh" ? "个人账号 · " : "Account · ") + loggedInUser.username;
+        const displayName = loggedInUser.email || loggedInUser.username;
+        document.getElementById("modal-title").textContent = (lang === "zh" ? "个人账号 · " : "Account · ") + displayName;
         body.innerHTML =
           '<div class="vcard" style="margin-bottom:14px;">' +
-            '<div><strong>@' + esc(loggedInUser.username) + '</strong></div>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong>' + esc(displayName) + '</strong>' + (loggedInUser.email_verified ? '<span class="tag safe">' + (lang === "zh" ? "✅ 邮箱已验证" : "✅ Verified") + '</span>' : '') + '</div>' +
             '<div style="font-size:13px;color:var(--text-2);margin-top:6px;">' + (lang === "zh" ? "共享钱包余额：" : "Shared Wallet: ") + '<strong style="color:var(--emerald);">$' + esc(loggedInUser.balance_usd) + '</strong> · ' + (lang === "zh" ? "累计消耗：$" : "Spent: $") + esc(loggedInUser.used_usd) + '</div>' +
           '</div>' +
           '<button class="btn danger" id="m-logout" style="width:100%;justify-content:center;height:38px;">' + (lang === "zh" ? "退出登录" : "Sign Out") + '</button>';
@@ -1351,27 +1353,123 @@
         });
       } else {
         let authMode = "login";
+        let cooldownTimer = null;
+        let cooldownLeft = 0;
+        const stopTimer = () => { if (cooldownTimer) { clearInterval(cooldownTimer); cooldownTimer = null; } };
         const renderAuthForm = () => {
-          document.getElementById("modal-title").textContent = authMode === "login" ? (lang === "zh" ? "登录个人账号" : "Sign In") : (lang === "zh" ? "注册个人账号（自动赠默认密钥）" : "Create Account");
+          stopTimer();
+          const titleMap = {
+            login: lang === "zh" ? "邮箱登录账号" : "Sign In",
+            register: lang === "zh" ? "邮箱验证码注册（自动赠专属密钥）" : "Create Account (Email OTP)",
+            reset: lang === "zh" ? "通过邮箱验证码重置密码" : "Reset Password via Email",
+          };
+          document.getElementById("modal-title").textContent = titleMap[authMode];
+          const needOtp = authMode === "register" || authMode === "reset";
           body.innerHTML =
-            '<div class="seg" style="margin-bottom:14px;width:100%;"><button class="' + (authMode === "login" ? "active" : "") + '" id="am-login" style="flex:1;">' + (lang === "zh" ? "登录" : "Sign In") + '</button><button class="' + (authMode === "register" ? "active" : "") + '" id="am-reg" style="flex:1;">' + (lang === "zh" ? "免费注册" : "Register") + '</button></div>' +
-            '<input id="am-user" class="input" placeholder="' + (lang === "zh" ? "用户名或邮箱（3-48 位字母/数字）" : "Username or email") + '" style="margin-bottom:10px;"/>' +
-            '<input id="am-pass" type="password" class="input" placeholder="' + (lang === "zh" ? "密码（至少 6 位）" : "Password (min 6 chars)") + '" style="margin-bottom:14px;"/>' +
-            '<button class="primary-btn" id="am-go" style="width:100%;justify-content:center;height:40px;">' + (authMode === "login" ? (lang === "zh" ? "立即登录" : "Sign In") : (lang === "zh" ? "立即注册并生成专属密钥" : "Register & Mint Key")) + '</button>' +
+            '<div class="seg" style="margin-bottom:14px;width:100%;">' +
+              '<button class="' + (authMode === "login" ? "active" : "") + '" id="am-login" style="flex:1;">' + (lang === "zh" ? "登录" : "Sign In") + '</button>' +
+              '<button class="' + (authMode === "register" ? "active" : "") + '" id="am-reg" style="flex:1;">' + (lang === "zh" ? "邮箱注册" : "Register") + '</button>' +
+            '</div>' +
+            '<input id="am-email" type="email" class="input" placeholder="' + (lang === "zh" ? "请输入常用邮箱地址（如 name@gmail.com）" : "Email address (e.g. name@gmail.com)") + '" style="margin-bottom:10px;"/>' +
+            (needOtp
+              ? '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
+                  '<input id="am-code" inputmode="numeric" maxlength="6" class="input" placeholder="' + (lang === "zh" ? "6 位邮箱验证码" : "6-digit email code") + '" style="flex:1;font-family:var(--mono);letter-spacing:2px;"/>' +
+                  '<button class="btn" id="am-send" type="button" style="white-space:nowrap;min-width:116px;justify-content:center;">' + (lang === "zh" ? "发送验证码" : "Send Code") + '</button>' +
+                '</div>'
+              : '') +
+            '<input id="am-pass" type="password" class="input" placeholder="' + (authMode === "reset" ? (lang === "zh" ? "设置新密码（至少 6 位）" : "New password (min 6 chars)") : (lang === "zh" ? "密码（至少 6 位）" : "Password (min 6 chars)")) + '" style="margin-bottom:12px;"/>' +
+            '<button class="primary-btn" id="am-go" style="width:100%;justify-content:center;height:40px;">' +
+              (authMode === "login"
+                ? (lang === "zh" ? "立即登录" : "Sign In")
+                : authMode === "register"
+                  ? (lang === "zh" ? "验证邮箱并注册（生成专属密钥）" : "Verify & Create Account")
+                  : (lang === "zh" ? "确认重置密码" : "Reset Password")) +
+            '</button>' +
+            '<div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--text-2);">' +
+              (authMode === "login"
+                ? '<a href="#" id="am-forgot" style="color:var(--sky);">' + (lang === "zh" ? "忘记密码？用邮箱重置" : "Forgot password?") + '</a>'
+                : '<a href="#" id="am-back-login" style="color:var(--sky);">' + (lang === "zh" ? "← 返回邮箱登录" : "← Back to sign in") + '</a>') +
+              '<span>' + (needOtp ? (lang === "zh" ? "验证码 10 分钟内有效" : "Code expires in 10 min") : "") + '</span>' +
+            '</div>' +
             '<div id="am-msg" style="margin-top:10px;font-size:13px;"></div>';
+
           body.querySelector("#am-login").addEventListener("click", () => { authMode = "login"; renderAuthForm(); });
           body.querySelector("#am-reg").addEventListener("click", () => { authMode = "register"; renderAuthForm(); });
+          const forgotEl = body.querySelector("#am-forgot");
+          if (forgotEl) forgotEl.addEventListener("click", (ev) => { ev.preventDefault(); authMode = "reset"; renderAuthForm(); });
+          const backEl = body.querySelector("#am-back-login");
+          if (backEl) backEl.addEventListener("click", (ev) => { ev.preventDefault(); authMode = "login"; renderAuthForm(); });
+
+          const sendBtn = body.querySelector("#am-send");
+          if (sendBtn) {
+            const updateSendBtn = () => {
+              if (cooldownLeft > 0) {
+                sendBtn.disabled = true;
+                sendBtn.textContent = (lang === "zh" ? cooldownLeft + "s 后重发" : "Resend " + cooldownLeft + "s");
+              } else {
+                sendBtn.disabled = false;
+                sendBtn.textContent = lang === "zh" ? "发送验证码" : "Send Code";
+              }
+            };
+            sendBtn.addEventListener("click", async () => {
+              const email = body.querySelector("#am-email").value.trim().toLowerCase();
+              const mEl = body.querySelector("#am-msg");
+              if (!email || !email.includes("@")) {
+                mEl.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (lang === "zh" ? "请先填写正确的邮箱地址" : "Enter a valid email address first") + '</span>';
+                return;
+              }
+              sendBtn.disabled = true;
+              sendBtn.textContent = lang === "zh" ? "发送中..." : "Sending...";
+              mEl.textContent = "";
+              try {
+                const r = await fetch(API_BASE + "/v1/auth/send-code", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ email, purpose: authMode === "reset" ? "reset" : "register", lang })
+                });
+                const j = await r.json();
+                if (!r.ok || !j.ok) throw new Error(j?.error?.message || "Failed to send verification email");
+                mEl.innerHTML = '<span style="color:var(--emerald);">✅ ' + (lang === "zh" ? ("验证码已发送到 " + esc(email) + "，请查收收件箱（或垃圾箱）") : ("Code sent to " + esc(email) + ". Check your inbox (or spam folder).")) + '</span>';
+                cooldownLeft = Number(j.cooldown_sec || 60);
+                updateSendBtn();
+                stopTimer();
+                cooldownTimer = setInterval(() => {
+                  cooldownLeft -= 1;
+                  if (cooldownLeft <= 0) { cooldownLeft = 0; stopTimer(); }
+                  updateSendBtn();
+                }, 1000);
+              } catch (err) {
+                mEl.innerHTML = '<span style="color:var(--rose);">❌ ' + esc(err.message || String(err)) + '</span>';
+                cooldownLeft = 0;
+                updateSendBtn();
+              }
+            });
+          }
+
           body.querySelector("#am-go").addEventListener("click", async (e) => {
-            const u = body.querySelector("#am-user").value.trim();
-            const p = body.querySelector("#am-pass").value;
+            const email = body.querySelector("#am-email").value.trim().toLowerCase();
+            const pass = body.querySelector("#am-pass").value;
+            const codeEl = body.querySelector("#am-code");
+            const code = codeEl ? codeEl.value.trim() : "";
             const mEl = body.querySelector("#am-msg");
             e.target.disabled = true;
             try {
-              const r = await fetch(API_BASE + (authMode === "login" ? "/v1/auth/login" : "/v1/auth/register"), {
-                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: u, password: p })
+              const endpoint = authMode === "login"
+                ? "/v1/auth/login"
+                : authMode === "register"
+                  ? "/v1/auth/register"
+                  : "/v1/auth/reset-password";
+              const payload = authMode === "login"
+                ? { email, username: email, password: pass }
+                : authMode === "register"
+                  ? { email, code, password: pass }
+                  : { email, code, new_password: pass };
+              const r = await fetch(API_BASE + endpoint, {
+                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
               });
               const j = await r.json();
               if (!r.ok || !j.ok) throw new Error(j?.error?.message || "Auth failed");
+              stopTimer();
               sessionToken = j.session_token;
               localStorage.setItem("sage_session_token", sessionToken);
               loggedInUser = j.user;
@@ -1382,7 +1480,7 @@
               }
               await syncAllKeysFromServer();
               if (j.default_key && j.default_key.api_key) {
-                mEl.innerHTML = '<div class="vcard"><strong style="color:var(--emerald);">✅ ' + (lang === "zh" ? "注册成功！你的默认个人密钥（请保存）：" : "Registered! Your default key:") + '</strong><div class="code-box" style="margin-top:8px;">' + esc(j.default_key.api_key) + '</div></div>';
+                mEl.innerHTML = '<div class="vcard"><strong style="color:var(--emerald);">✅ ' + (lang === "zh" ? "邮箱验证并注册成功！你的默认个人密钥（请保存）：" : "Email verified & registered! Your default key:") + '</strong><div class="code-box" style="margin-top:8px;">' + esc(j.default_key.api_key) + '</div></div>';
               } else {
                 closeOverlays();
               }
