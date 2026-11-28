@@ -788,7 +788,7 @@
         navOverview: "概览", navPlaza: "模型与工具广场", navKeys: "API 密钥", navLogs: "使用日志", navWallet: "钱包充值",
         freeTry: "免登录", edgeOnline: "边缘节点在线", searchHint: "搜索模型或工具...",
         pgHeroTitle: "开始一场游乐场对话",
-        pgHeroSub: "普通人聊天模式 — 全球免信用卡、免 KYC 按 Token 调用 33 款模型（含 Claude 5.5 / Opus / Fable、GPT-6.2 Astra / 官Key、Google Gemini 4 等 6 大分组，低至 $0.12/1M）及 25 项按次工具。",
+        pgHeroSub: "普通人聊天模式 — 全球免信用卡、免 KYC 按标准美元调用 33 款模型（Claude Sonnet 5.5 仅 $0.85/1M、GPT-6.2 Astra 仅 $0.15/1M、GPT-6.2 Sol 仅 $0.04/1M、Gemini 4 仅 $0.22/1M）及 25 项按次工具。",
         pgPlaceholder: "随便问：直接调用 Claude 5.5 / GPT-6.2 / Gemini 4，或贴代币地址查防骗 / 搜新闻 / 画图...",
         clearBtn: "清空", sendBtn: "发送 ↵", walletConnect: "连接钱包",
         ovTitle: "概览", ovSub: "实时用量统计、边缘线路一键测速、运行状态与新手问答", goPlaygroundBtn: "进入游乐场 →",
@@ -820,19 +820,19 @@
         btnVerifyTx: "核验链上转账并立即入账", topupHistHead: "当前密钥充值记录",
         dTabTry: "💬 试用", dTabOverview: "📊 价格", dTabApi: "⚡ API 代码",
         starters: [
-          { ico: "🟢", title: "问 GPT-6.2 Astra（超值不降智）", desc: "仅 $0.95 / $4.75 每百万 Token，不到官价 1/5", prompt: "用清晰结构帮我写一个带指数退避重试的 TypeScript fetch 封装函数。", model: "model:gpt-6.2-astra" },
-          { ico: "🟠", title: "问 Claude Sonnet 5.5 满血透传", desc: "0 注入 CCMAX 透传，代码与架构主力旗舰", prompt: "审查一段并发余额扣减 SQL，如何用原子更新彻底杜绝超卖？", model: "model:claude-sonnet-5-5" },
-          { ico: "💎", title: "问 Google Gemini 4 Argon", desc: "百万上下文多模态旗舰，仅 $1.35 / $6.75", prompt: "对比 Base 链与 Solana 链在高频微支付场景下的延迟与费用优劣。", model: "model:gemini-4-argon" },
+          { ico: "🟢", title: "问 GPT-6.2 Astra（超值不降智）", desc: "标准美元仅 $0.15 / $0.75 每百万 Token（低至官价 1 折）", prompt: "用清晰结构帮我写一个带指数退避重试的 TypeScript fetch 封装函数。", model: "model:gpt-6.2-astra" },
+          { ico: "🟠", title: "问 Claude Sonnet 5.5 满血透传", desc: "仅 $0.85 / $4.25 每百万 Token，0 注入 CCMAX 透传", prompt: "审查一段并发余额扣减 SQL，如何用原子更新彻底杜绝超卖？", model: "model:claude-sonnet-5-5" },
+          { ico: "💎", title: "问 Google Gemini 4 Argon", desc: "百万上下文多模态旗舰，仅 $0.22 / $1.10 每百万 Token", prompt: "对比 Base 链与 Solana 链在高频微支付场景下的延迟与费用优劣。", model: "model:gemini-4-argon" },
           { ico: "🛡️", title: "查币防貔貅（免费预览）", desc: "4 引擎检测蜜罐、高额买卖税与跑路风险", prompt: "🛡️ 查这个币是不是貔貅盘：0x940181a94a35a4569e4529a3cdfb74e38fd98631", model: "tool:/v1/security/pre-trade-audit" }
         ],
         faqs: [
           ["免信用卡怎么用 Claude 5.5 / GPT-6.2 / Gemini 4？", "点左侧「API 密钥 → + 创建 API 密钥」立刻生成真实 sk-sage-... 密钥（无需邮箱与实名），通过 Base USDC 充值任意金额（最低 $0.10）即可填入 Cursor / Cline / Cherry Studio / OpenAI SDK 使用。"],
-          ["5 大旗舰分组有什么区别？怎么选最省钱？", "日常高性价比主力推荐「GPT福利-不降智」（GPT-6.2 Sol 仅 $0.25/1M、GPT-6.2 Astra 仅 $0.95/1M）和「Gemini」（Gemini 3.8 Flash 仅 $0.50/1M）；写代码与长上下文选「0注入CCMAX-透传」（Claude Sonnet 5.5 / Opus 5.5 / Fable 5）；企业生产高稳选「GPT不降智」或「GPT官key」。"],
+          ["5 大旗舰分组有什么区别？怎么选最省钱？", "所有价格均为标准美元结算：日常主力推荐「GPT福利-不降智」（GPT-6.2 Sol 仅 $0.04/1M、GPT-6.2 Astra 仅 $0.15/1M）和「Gemini」（Gemini 3.8 Flash 仅 $0.08/1M）；写代码选「0注入CCMAX-透传」（Claude Sonnet 5.5 仅 $0.85/1M、Opus 5.5 仅 $1.65/1M）；企业生产选「GPT不降智」或「GPT官key」。"],
           ["怎么给密钥充值？会不会扣矿工费？", "支持两种全自动充值：① 钱包充值页直接用 Phantom / MetaMask / Coinbase Wallet 0 Gas 签名直充；② 从任意交易所或手机钱包转 Base 链 USDC 到收款地址后粘贴交易哈希，系统自动链上核验秒入账。"]
         ],
         anns: [
-          ["v5.2 全球上线 5 大闭源旗舰分组（33 款模型）", "正式接入 0注入CCMAX-透传（Claude 5 / 5.5 / Fable）、GPT福利-不降智、GPT不降智、GPT官key、Google Gemini 4 全系模型，支持原子预扣防透支与精确退差价！"],
-          ["同步新增 3 项 x402 免 Key 旗舰按次接口", "无需注册 Key，全球 AI Agent 可通过 /v1/llm/claude-sonnet ($0.055)、/v1/llm/gpt-frontier ($0.020)、/v1/llm/gemini-frontier ($0.020) 直接用 Base USDC 按次直付调用。"],
+          ["v5.2 全球上线标准美元价（最高省 90%+）", "5 大闭源旗舰分组全面切换标准美元计价：Claude Sonnet 5.5 ($0.85/$4.25)、Opus 5.5 ($1.65/$8.25)、GPT-6.2 Astra ($0.15/$0.75)、GPT-6.2 Sol ($0.04/$0.20)、Gemini 4 Argon ($0.22/$1.10)！"],
+          ["3 项 x402 免 Key 旗舰按次接口同步降价", "无需注册 Key，全球 AI Agent 可通过 /v1/llm/claude-sonnet ($0.015)、/v1/llm/gpt-frontier ($0.005)、/v1/llm/gemini-frontier ($0.005) 直接用 Base USDC 按次直付调用。"],
           ["全面兼容 Cursor / Cline / Cherry Studio / OpenAI SDK", "支持 OpenAI /v1/models、/v1/chat/completions、SSE 流式输出、Tool Calling、多模态与实时使用日志。"]
         ],
         noWallet: "当前浏览器未检测到 Phantom / MetaMask / OKX 钱包插件。你可以使用「方式 2」从交易所或手机钱包转账 Base USDC 后粘贴交易哈希自动入账，或继续免费试看所有工具示例。",
@@ -844,7 +844,7 @@
         navOverview: "Overview", navPlaza: "Models & Tools", navKeys: "API Keys", navLogs: "Usage Logs", navWallet: "Wallet & Top-Up",
         freeTry: "No Login", edgeOnline: "Edge Online", searchHint: "Search models or tools...",
         pgHeroTitle: "Start a Playground Conversation",
-        pgHeroSub: "Plain Chat Mode — No credit card, no KYC. Call 33 per-token models across Claude 5.5 / Opus / Fable, GPT-6.2 Astra & Sol (up to 85% off retail), Official GPT Direct & Google Gemini 4, plus 25 x402 tools in Base USDC.",
+        pgHeroSub: "Plain Chat Mode — No credit card, no KYC. Standard USD per-token API: Claude Sonnet 5.5 ($0.85/1M), Opus 5.5 ($1.65/1M), GPT-6.2 Astra ($0.15/1M), GPT-6.2 Sol ($0.04/1M), Gemini 4 Argon ($0.22/1M) + 25 x402 tools in Base USDC.",
         pgPlaceholder: "Ask Claude 5.5, GPT-6.2 Astra, or Gemini 4 — or paste a token address for rug check / live search...",
         clearBtn: "Clear", sendBtn: "Send ↵", walletConnect: "Connect Wallet",
         ovTitle: "Overview", ovSub: "Live key balance, built-in latency ping test, uptime monitor & FAQ", goPlaygroundBtn: "Open Playground →",
@@ -876,19 +876,19 @@
         btnVerifyTx: "Verify Base txHash & Credit Now", topupHistHead: "Top-Up History",
         dTabTry: "💬 Try", dTabOverview: "📊 Pricing", dTabApi: "⚡ API Code",
         starters: [
-          { ico: "🟢", title: "Try GPT-6.2 Astra (Value Full-IQ)", desc: "$0.95 / $4.75 per 1M tokens — >80% off official retail", prompt: "Write a clean TypeScript fetch wrapper with exponential backoff and AbortSignal timeout.", model: "model:gpt-6.2-astra" },
-          { ico: "🟠", title: "Try Claude Sonnet 5.5 (Pure CCMAX)", desc: "Zero-injection Anthropic passthrough for coding & agents", prompt: "Explain how to prevent double-spend race conditions in SQLite/D1 balance ledgers.", model: "model:claude-sonnet-5-5" },
-          { ico: "💎", title: "Try Google Gemini 4 Argon", desc: "1M context multimodal flagship at $1.35 / $6.75 per 1M", prompt: "Compare Base L2 vs Solana for autonomous AI agent micropayments.", model: "model:gemini-4-argon" },
+          { ico: "🟢", title: "Try GPT-6.2 Astra (Value Full-IQ)", desc: "Just $0.15 / $0.75 per 1M tokens — >90% off official retail", prompt: "Write a clean TypeScript fetch wrapper with exponential backoff and AbortSignal timeout.", model: "model:gpt-6.2-astra" },
+          { ico: "🟠", title: "Try Claude Sonnet 5.5 (Pure CCMAX)", desc: "$0.85 / $4.25 per 1M — zero-injection Anthropic passthrough", prompt: "Explain how to prevent double-spend race conditions in SQLite/D1 balance ledgers.", model: "model:claude-sonnet-5-5" },
+          { ico: "💎", title: "Try Google Gemini 4 Argon", desc: "1M context multimodal flagship at just $0.22 / $1.10 per 1M", prompt: "Compare Base L2 vs Solana for autonomous AI agent micropayments.", model: "model:gemini-4-argon" },
           { ico: "🛡️", title: "Check Token Rug Risk (Free Preview)", desc: "4-engine honeypot, tax & liquidity check", prompt: "🛡️ Check if this token is a rug: 0x940181a94a35a4569e4529a3cdfb74e38fd98631", model: "tool:/v1/security/pre-trade-audit" }
         ],
         faqs: [
           ["How do I call Claude 5.5, GPT-6.2 & Gemini 4 without a credit card?", "Click API Keys → + Create API Key (zero signup, zero KYC), top up any Base USDC amount from $0.10 in Wallet, and paste your sk-sage-... key into Cursor, Cline, Cherry Studio, or the OpenAI SDK."],
-          ["What are the 5 frontier model groups?", "Choose GPT Value Full-IQ for unbeatable pricing (GPT-6.2 Astra at $0.95/1M, GPT-6.2 Sol at $0.25/1M), GPT Pro Full-IQ or GPT Official Direct for enterprise uptime, Claude Max Pure for zero-injection Anthropic coding (Haiku / Sonnet / Opus / Fable), and Google Gemini for 1M-context Gemini 3.8 Flash & Gemini 4."],
+          ["What are the 5 frontier model groups?", "All prices are standard USD: GPT Value Full-IQ (GPT-6.2 Sol $0.04/1M, GPT-6.2 Astra $0.15/1M), GPT Pro Full-IQ & GPT Official Direct ($0.06–$0.52/1M), Claude Max Pure (Haiku 5.5 $0.05/1M, Sonnet 5.5 $0.85/1M, Opus 5.5 $1.65/1M), and Google Gemini (3.8 Flash $0.08/1M, Gemini 4 Argon $0.22/1M)."],
           ["How does atomic per-token billing work?", "Each request reserves worst-case tokens atomically, bills exact micro-USD from actual usage, and instantly refunds any unused hold or failed upstream calls."]
         ],
         anns: [
-          ["v5.2 Live: 5 Frontier Model Groups (33 Per-Token Models)", "Now serving Claude 5.5 / Opus / Fable (Pure CCMAX), GPT-6.2 Astra & Sol (Value / Pro / Official Direct), and Google Gemini 4 Argon & 3.8 Flash with atomic Base USDC billing."],
-          ["3 New Pay-Per-Call Frontier x402 Endpoints", "Zero-key autonomous agent access via /v1/llm/claude-sonnet ($0.055), /v1/llm/gpt-frontier ($0.020), and /v1/llm/gemini-frontier ($0.020)."],
+          ["v5.2 Standard USD Pricing Live (Up to 90%+ Off Retail)", "Claude Sonnet 5.5 ($0.85/$4.25), Opus 5.5 ($1.65/$8.25), GPT-6.2 Astra ($0.15/$0.75), GPT-6.2 Sol ($0.04/$0.20), and Gemini 4 Argon ($0.22/$1.10) — no credit card, Base USDC billing."],
+          ["3 Pay-Per-Call Frontier x402 Endpoints from $0.005", "Zero-key autonomous agent access via /v1/llm/claude-sonnet ($0.015), /v1/llm/gpt-frontier ($0.005), and /v1/llm/gemini-frontier ($0.005)."],
           ["Drop-In OpenAI Compatibility", "Works natively in Cursor, Cline, Roo Code, Cherry Studio, ChatBox, NextChat, and Python/Node OpenAI SDKs with SSE streaming & tool calling."]
         ],
         noWallet: "No Web3 wallet extension detected. You can use Method 2 (send Base USDC from any exchange/mobile wallet and paste the txHash) or continue testing free previews.",
