@@ -350,6 +350,7 @@
           </button>
           <button class="icon-btn" id="btn-lang">EN</button>
           <button class="icon-btn" id="btn-theme">☀️</button>
+          <button class="btn sm" id="btn-account">👤 <span id="account-label">登录 / 注册</span></button>
           <button class="primary-btn" id="btn-wallet"><span class="dot-green"></span><span id="wallet-label">连接钱包</span></button>
         </div>
       </header>
@@ -552,15 +553,16 @@
 
         <div class="ov-grid">
           <div class="card" style="padding:18px;">
-            <strong style="font-size:14.5px;display:block;margin-bottom:8px;" data-i18n="clientGuideTitle">普通人如何填入 Cherry Studio / ChatBox / Cursor？</strong>
+            <strong style="font-size:14.5px;display:block;margin-bottom:8px;" data-i18n="clientGuideTitle">10 秒接入 Cursor / Cline / Cherry Studio / ChatBox</strong>
             <div style="font-size:13.5px;color:var(--text-2);line-height:1.7;">
-              1. <span data-i18n="cg1">点上方蓝色「+ 创建 API 密钥」，再点「充值」给密钥充 $1–$5 Base USDC；</span><br/>
-              2. <span data-i18n="cg2">在聊天软件的 OpenAI 接口设置里填入以下两项：</span>
+              1. <span data-i18n="cg1">点上方蓝色「+ 创建 API 密钥」（或右上角注册账号同步管理多把密钥），再到钱包充值；</span><br/>
+              2. <span data-i18n="cg2">在任意 OpenAI 兼容客户端里填入以下两项即可调用 33 款模型：</span>
             </div>
             <div class="code-box" style="margin-top:10px;"><button class="copy-mini" id="copy-conn-all">Copy</button><span id="conn-preview"></span></div>
           </div>
           <div class="card" style="padding:18px;">
-            <strong style="font-size:14.5px;display:block;margin-bottom:8px;">Remote MCP (Claude Desktop / Cursor / OpenClaw)</strong>
+            <strong style="font-size:14.5px;display:block;margin-bottom:8px;">Claude Code CLI (Anthropic Native /v1/messages) &amp; MCP</strong>
+            <div class="code-box" style="margin-bottom:10px;"><button class="copy-mini" id="copy-cc-cfg">Copy</button><span id="cc-preview"></span></div>
             <div class="code-box"><button class="copy-mini" id="copy-mcp-cfg">Copy</button><span id="mcp-preview"></span></div>
           </div>
         </div>
@@ -643,7 +645,7 @@
 
           <!-- Method 2: Any Exchange / Mobile Wallet Base USDC Transfer + txHash Auto-Verify -->
           <div class="card" style="padding:20px;">
-            <strong style="font-size:15.5px;display:block;margin-bottom:4px;" data-i18n="txTitle">方式 2：交易所 / 手机钱包转账自动核验入账</strong>
+            <strong style="font-size:15.5px;display:block;margin-bottom:4px;" data-i18n="txTitle">方式 2：Base 链 USDC 转账自动核验入账</strong>
             <div style="font-size:13px;color:var(--text-2);margin-bottom:10px;" data-i18n="txSub">从欧易 OKX / 币安 / 手机 Phantom 选择 <strong>Base 网络</strong> 转入任意金额 USDC（≥ $0.10）到下方收款地址，再粘贴交易哈希即可秒级自动到账：</div>
             <div class="code-box" style="margin-bottom:12px;">
               <button class="copy-mini" id="copy-payto">Copy</button>0x9552e7d327499a5cfcf3b250bab908da447a2666
@@ -651,6 +653,30 @@
             <input type="text" id="input-txhash" class="input" placeholder="粘贴 Base 链交易哈希 0x..." style="font-family:var(--mono);margin-bottom:10px;" />
             <button class="btn emerald" id="btn-topup-tx" style="width:100%;justify-content:center;height:40px;" data-i18n="btnVerifyTx">核验链上转账并立即入账</button>
             <div id="topup-tx-msg" style="margin-top:10px;font-size:13px;"></div>
+          </div>
+
+          <!-- Method 3: Solana Mainnet USDC Automated Top-Up -->
+          <div class="card" style="padding:20px;">
+            <strong style="font-size:15.5px;display:block;margin-bottom:4px;" data-i18n="solTitle">方式 3：Solana 链 USDC 转账自动核验入账</strong>
+            <div style="font-size:13px;color:var(--text-2);margin-bottom:10px;" data-i18n="solSub">支持 Phantom / Solflare / 交易所选择 <strong>Solana 网络</strong> 转入 USDC（≥ $0.10）到下方地址，粘贴 Solana 交易签名（Signature）秒到账：</div>
+            <div class="code-box" style="margin-bottom:12px;">
+              <button class="copy-mini" id="copy-payto-sol">Copy</button>GswD6zmVCTcjLVkgCzCTP9JgehARqhBfMQbTcdzLShet
+            </div>
+            <input type="text" id="input-solsig" class="input" placeholder="粘贴 Solana 交易签名 Signature..." style="font-family:var(--mono);margin-bottom:10px;" />
+            <button class="btn blue" id="btn-topup-sol" style="width:100%;justify-content:center;height:40px;" data-i18n="btnVerifySol">核验 Solana USDC 并立即入账</button>
+            <div id="topup-sol-msg" style="margin-top:10px;font-size:13px;"></div>
+          </div>
+
+          <!-- Method 4: Redeem Code Top-Up (WeChat / Alipay Voucher Codes) + Admin Drawer -->
+          <div class="card" style="padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <strong style="font-size:15.5px;" data-i18n="redeemTitle">方式 4：兑换码充值（微信 / 支付宝卡密）</strong>
+              <button class="btn sm" id="btn-open-admin" title="Admin Code Generator">🔐 站长发码</button>
+            </div>
+            <div style="font-size:13px;color:var(--text-2);margin-bottom:10px;" data-i18n="redeemSub">输入购买的 16 位一次性充值兑换码（格式 SAGE-XXXX-XXXX-XXXX），立即全自动充入当前账号或密钥余额：</div>
+            <input type="text" id="input-redeem-code" class="input" placeholder="SAGE-XXXX-XXXX-XXXX" style="font-family:var(--mono);text-transform:uppercase;margin-bottom:10px;" />
+            <button class="btn emerald" id="btn-redeem-go" style="width:100%;justify-content:center;height:40px;" data-i18n="btnRedeemGo">立即核销兑换码到账</button>
+            <div id="redeem-msg" style="margin-top:10px;font-size:13px;"></div>
           </div>
         </div>
 
@@ -716,6 +742,8 @@
     let ROUTES = [];
     let savedKeys = []; // [{ api_key, id, name, key_prefix, balance_usd, balance_micros, used_usd, total_tokens, request_count, enabled }]
     let activeKeySecret = localStorage.getItem("sage_active_key") || "";
+    let sessionToken = localStorage.getItem("sage_session_token") || "";
+    let loggedInUser = null;
     let activeKeyLogs = [];
     let activeKeyTopups = [];
     let currentView = "playground";
@@ -817,7 +845,13 @@
         btnTopupX402: "⚡ 0 Gas 钱包直充到当前密钥",
         txTitle: "方式 2：交易所 / 手机钱包转账自动核验入账",
         txSub: "从欧易 OKX / 币安 / 手机 Phantom 选择 Base 网络转入任意金额 USDC（≥ $0.10）到下方收款地址，再粘交易哈希秒到账：",
-        btnVerifyTx: "核验链上转账并立即入账", topupHistHead: "当前密钥充值记录",
+        btnVerifyTx: "核验链上转账并立即入账", topupHistHead: "当前账户 / 密钥充值记录",
+        solTitle: "方式 3：Solana 链 USDC 转账自动核验入账",
+        solSub: "使用 Phantom / Solflare / 交易所选择 Solana 网络转入 USDC（≥ $0.10）到下方地址，粘贴 Solana 交易签名秒到账：",
+        btnVerifySol: "核验 Solana USDC 并立即入账",
+        redeemTitle: "方式 4：兑换码充值（微信 / 支付宝卡密）",
+        redeemSub: "输入购买的 16 位一次性充值兑换码（SAGE-XXXX-XXXX-XXXX），秒充入当前账号或密钥余额：",
+        btnRedeemGo: "立即核销兑换码到账",
         dTabTry: "💬 试用", dTabOverview: "📊 价格", dTabApi: "⚡ API 代码",
         starters: [
           { ico: "🟢", title: "问 GPT-6.2 Astra（超值不降智）", desc: "标准美元仅 $0.15 / $0.75 每百万 Token（低至官价 1 折）", prompt: "用清晰结构帮我写一个带指数退避重试的 TypeScript fetch 封装函数。", model: "model:gpt-6.2-astra" },
@@ -874,6 +908,12 @@
         txTitle: "Method 2: Exchange / Mobile Transfer + Auto txHash Credit",
         txSub: "Send any Base Mainnet USDC (≥ $0.10) to the address below, then paste the Base txHash to credit instantly:",
         btnVerifyTx: "Verify Base txHash & Credit Now", topupHistHead: "Top-Up History",
+        solTitle: "Method 3: Solana Mainnet USDC Automated Top-Up",
+        solSub: "Send Solana USDC (≥ $0.10) from Phantom / Solflare / any exchange to the address below, then paste the Solana tx signature:",
+        btnVerifySol: "Verify Solana USDC & Credit Now",
+        redeemTitle: "Method 4: Redeem Voucher Code (WeChat / Alipay Reseller)",
+        redeemSub: "Paste a 16-char one-time voucher code (SAGE-XXXX-XXXX-XXXX) to credit your account or key instantly:",
+        btnRedeemGo: "Redeem Code Now",
         dTabTry: "💬 Try", dTabOverview: "📊 Pricing", dTabApi: "⚡ API Code",
         starters: [
           { ico: "🟢", title: "Try GPT-6.2 Astra (Value Full-IQ)", desc: "Just $0.15 / $0.75 per 1M tokens — >90% off official retail", prompt: "Write a clean TypeScript fetch wrapper with exponential backoff and AbortSignal timeout.", model: "model:gpt-6.2-astra" },
@@ -972,10 +1012,49 @@
     document.getElementById("btn-theme").addEventListener("click", () => applyTheme(theme === "light" ? "dark" : "light"));
     document.getElementById("btn-lang").addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
 
-    // --- D1 API Key Management ---
+    // --- D1 Account Auth + API Key Management ---
+    function updateAccountBtn() {
+      const lbl = document.getElementById("account-label");
+      if (!lbl) return;
+      lbl.textContent = loggedInUser
+        ? (loggedInUser.username + " ($" + Number(loggedInUser.balance_usd || 0).toFixed(2) + ")")
+        : (lang === "zh" ? "登录 / 注册" : "Sign In / Up");
+    }
+
     async function syncAllKeysFromServer() {
+      if (sessionToken) {
+        try {
+          const r = await fetch(API_BASE + "/v1/auth/me", { headers: { "X-Session-Token": sessionToken } });
+          if (r.ok) {
+            const j = await r.json();
+            loggedInUser = j.user;
+            const localMap = new Map(savedKeys.map(k => [k.id, k.api_key]));
+            savedKeys = (j.keys || []).map(k => ({
+              ...k,
+              api_key: localMap.get(k.id) || "",
+              balance_usd: j.user.balance_usd,
+              balance_micros: j.user.balance_micros,
+            }));
+            activeKeyLogs = j.usage_logs || [];
+            activeKeyTopups = j.topups || [];
+            if (!savedKeys.find(k => k.api_key && k.api_key === activeKeySecret)) {
+              activeKeySecret = (savedKeys.find(k => k.api_key) || {}).api_key || "";
+            }
+            persistKeys();
+            updateAccountBtn();
+            renderKeysAndWalletUI();
+            return;
+          } else if (r.status === 401) {
+            sessionToken = "";
+            loggedInUser = null;
+            localStorage.removeItem("sage_session_token");
+          }
+        } catch {}
+      }
+      updateAccountBtn();
       const valid = [];
       for (const item of savedKeys) {
+        if (!item.api_key) continue;
         try {
           const res = await fetch(API_BASE + "/v1/keys/me", { headers: { Authorization: "Bearer " + item.api_key } });
           if (res.ok) {
@@ -1001,9 +1080,12 @@
     }
 
     async function createNewKeyOnServer(name) {
-      const res = await fetch(API_BASE + "/v1/keys/create", {
+      const endpoint = sessionToken ? "/v1/auth/keys/create" : "/v1/keys/create";
+      const headers = { "Content-Type": "application/json" };
+      if (sessionToken) headers["X-Session-Token"] = sessionToken;
+      const res = await fetch(API_BASE + endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ name: name || "Default Key" })
       });
       const j = await res.json();
@@ -1029,14 +1111,21 @@
 
     function renderKeysAndWalletUI() {
       const ak = getActiveKeyObj();
+      const displayBal = loggedInUser ? Number(loggedInUser.balance_usd || 0) : (ak ? Number(ak.balance_usd || 0) : 0);
+      const displayUsed = loggedInUser ? Number(loggedInUser.used_usd || 0) : (ak ? Number(ak.used_usd || 0) : 0);
+      const displayTokens = loggedInUser ? savedKeys.reduce((s, x) => s + Number(x.total_tokens || 0), 0) : (ak ? Number(ak.total_tokens || 0) : 0);
+      const displayReqs = loggedInUser ? savedKeys.reduce((s, x) => s + Number(x.request_count || 0), 0) : (ak ? Number(ak.request_count || 0) : 0);
+
       document.getElementById("sb-key-count").textContent = String(savedKeys.length);
-      document.getElementById("sb-bal-badge").textContent = ak ? ("$" + Number(ak.balance_usd || 0).toFixed(2)) : "$0";
+      document.getElementById("sb-bal-badge").textContent = "$" + displayBal.toFixed(2);
 
       // Overview KPIs
-      document.getElementById("ov-key-bal").textContent = ak ? ("$" + Number(ak.balance_usd || 0).toFixed(4)) : "$0.00";
-      document.getElementById("ov-key-tokens").textContent = ak ? String(ak.total_tokens || 0) : "0";
-      document.getElementById("ov-key-reqs").textContent = ak ? String(ak.request_count || 0) : "0";
-      document.getElementById("ov-active-key").textContent = ak ? (ak.name + " · " + ak.key_prefix) : (lang === "zh" ? "尚未创建密钥" : "No key yet");
+      document.getElementById("ov-key-bal").textContent = "$" + displayBal.toFixed(4);
+      document.getElementById("ov-key-tokens").textContent = String(displayTokens);
+      document.getElementById("ov-key-reqs").textContent = String(displayReqs);
+      document.getElementById("ov-active-key").textContent = ak
+        ? (ak.name + " · " + ak.key_prefix)
+        : (loggedInUser ? ("@" + loggedInUser.username + (lang === "zh" ? "（请点新建生成本机密钥）" : " (create a key)")) : (lang === "zh" ? "尚未创建密钥" : "No key yet"));
 
       // Keys Table (HHAPI /keys!)
       const tbody = document.getElementById("keys-tbody");
@@ -1046,35 +1135,46 @@
           (lang === "zh" ? '还没有 API 密钥，点击右上角蓝色「+ 创建 API 密钥」立刻免费生成！' : 'No API keys yet. Click "+ Create API Key" above to mint one instantly!') + '</td></tr>';
       } else {
         savedKeys.forEach(k => {
-          const isAct = k.api_key === activeKeySecret;
+          const hasSecret = Boolean(k.api_key);
+          const isAct = hasSecret && k.api_key === activeKeySecret;
           const tr = document.createElement("tr");
           tr.innerHTML =
             '<td><strong>' + esc(k.name) + '</strong> ' + (isAct ? '<span class="tag sky">' + (lang === "zh" ? "当前" : "Active") + '</span>' : '') + '</td>' +
             '<td><span class="tag ' + (k.enabled !== false ? "safe" : "bad") + '">' + (k.enabled !== false ? (lang === "zh" ? "已启用" : "Active") : (lang === "zh" ? "已停用" : "Disabled")) + '</span></td>' +
-            '<td style="font-family:var(--mono);font-size:12.5px;">' + esc(k.key_prefix) + ' <button class="btn sm k-copy" style="margin-left:4px;">📋</button></td>' +
+            '<td style="font-family:var(--mono);font-size:12.5px;">' + esc(k.key_prefix) + (hasSecret ? ' <button class="btn sm k-copy" style="margin-left:4px;">📋</button>' : ' <span class="tag" style="margin-left:4px;">' + (lang === "zh" ? "仅创建时可见" : "Hidden") + '</span>') + '</td>' +
             '<td class="tabular"><strong>$' + Number(k.balance_usd || 0).toFixed(4) + '</strong> <small style="color:var(--text-3);">(¥' + (Number(k.balance_usd || 0) * CNY_RATE).toFixed(2) + ')</small></td>' +
             '<td class="tabular">$' + Number(k.used_usd || 0).toFixed(4) + ' · ' + (k.total_tokens || 0) + ' tok</td>' +
             '<td class="tabular">' + (k.request_count || 0) + '</td>' +
             '<td style="white-space:nowrap;">' +
-              '<button class="btn sm k-conn">' + (lang === "zh" ? "复制连接" : "Copy Info") + '</button> ' +
+              (hasSecret ? '<button class="btn sm k-conn">' + (lang === "zh" ? "复制连接" : "Copy Info") + '</button> ' : '') +
               '<button class="btn sm emerald k-topup">' + (lang === "zh" ? "充值" : "Top Up") + '</button> ' +
               '<button class="btn sm k-toggle">' + (k.enabled !== false ? (lang === "zh" ? "停用" : "Pause") : (lang === "zh" ? "启用" : "Enable")) + '</button> ' +
               '<button class="btn sm danger k-del">✕</button>' +
             '</td>';
-          tr.querySelector(".k-copy").addEventListener("click", async (e) => { await navigator.clipboard.writeText(k.api_key); e.target.textContent = "✅"; setTimeout(() => { e.target.textContent = "📋"; }, 1200); });
-          tr.querySelector(".k-conn").addEventListener("click", async (e) => {
+          const copyBtn = tr.querySelector(".k-copy");
+          if (copyBtn) copyBtn.addEventListener("click", async (e) => { await navigator.clipboard.writeText(k.api_key); e.target.textContent = "✅"; setTimeout(() => { e.target.textContent = "📋"; }, 1200); });
+          const connBtn = tr.querySelector(".k-conn");
+          if (connBtn) connBtn.addEventListener("click", async (e) => {
             await navigator.clipboard.writeText("Base URL: " + API_BASE + "/v1\nAPI Key: " + k.api_key);
             const old = e.target.textContent; e.target.textContent = "Copied!"; setTimeout(() => { e.target.textContent = old; }, 1200);
           });
-          tr.querySelector(".k-topup").addEventListener("click", () => { activeKeySecret = k.api_key; persistKeys(); setView("wallet"); });
+          tr.querySelector(".k-topup").addEventListener("click", () => { if (k.api_key) { activeKeySecret = k.api_key; persistKeys(); } setView("wallet"); });
           tr.querySelector(".k-toggle").addEventListener("click", async () => {
-            await fetch(API_BASE + "/v1/keys/update", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + k.api_key }, body: JSON.stringify({ enabled: k.enabled === false }) });
+            if (sessionToken) {
+              await fetch(API_BASE + "/v1/auth/keys/update", { method: "POST", headers: { "Content-Type": "application/json", "X-Session-Token": sessionToken }, body: JSON.stringify({ key_id: k.id, enabled: k.enabled === false }) });
+            } else if (k.api_key) {
+              await fetch(API_BASE + "/v1/keys/update", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + k.api_key }, body: JSON.stringify({ enabled: k.enabled === false }) });
+            }
             syncAllKeysFromServer();
           });
           tr.querySelector(".k-del").addEventListener("click", async () => {
             if (!confirm(lang === "zh" ? "确认永久删除该密钥？" : "Permanently delete this API key?")) return;
-            await fetch(API_BASE + "/v1/keys/delete", { method: "POST", headers: { Authorization: "Bearer " + k.api_key } });
-            savedKeys = savedKeys.filter(x => x.api_key !== k.api_key);
+            if (sessionToken) {
+              await fetch(API_BASE + "/v1/auth/keys/delete", { method: "POST", headers: { "Content-Type": "application/json", "X-Session-Token": sessionToken }, body: JSON.stringify({ key_id: k.id }) });
+            } else if (k.api_key) {
+              await fetch(API_BASE + "/v1/keys/delete", { method: "POST", headers: { Authorization: "Bearer " + k.api_key } });
+            }
+            savedKeys = savedKeys.filter(x => (x.id ? x.id !== k.id : x.api_key !== k.api_key));
             persistKeys();
             syncAllKeysFromServer();
           });
@@ -1082,8 +1182,13 @@
         });
       }
 
-      // Connection previews
-      document.getElementById("conn-preview").textContent = "Base URL: " + API_BASE + "/v1\nAPI Key : " + (ak ? ak.api_key : "sk-sage-...(点击上方按钮创建)") + "\nModels  : sage-llama-3.3-70b, sage-gpt-oss-120b, sage-qwen-coder-32b, sage-nemotron-550b";
+      // Connection previews (OpenAI /v1 + Anthropic Claude Code + Remote MCP)
+      const shownKey = ak && ak.api_key ? ak.api_key : "sk-sage-YOUR_API_KEY";
+      document.getElementById("conn-preview").textContent = "Base URL: " + API_BASE + "/v1\nAPI Key : " + shownKey + "\nModels  : claude-sonnet-5-5, claude-opus-5-5, gpt-6.2-astra, gpt-6.2-sol, gemini-4-argon";
+      const ccEl = document.getElementById("cc-preview");
+      if (ccEl) {
+        ccEl.textContent = "export ANTHROPIC_BASE_URL=\"" + API_BASE + "\"\nexport ANTHROPIC_AUTH_TOKEN=\"" + shownKey + "\"\nclaude --model claude-sonnet-5-5";
+      }
       document.getElementById("mcp-preview").textContent = JSON.stringify({ mcpServers: { "sage-x402-tools": { url: API_BASE + "/mcp" } } }, null, 2);
 
       // Usage Logs Table
@@ -1108,7 +1213,12 @@
       // Wallet Key Selector + Balance + Topup History
       const wsel = document.getElementById("wal-key-select");
       wsel.innerHTML = "";
-      if (!savedKeys.length) {
+      if (loggedInUser) {
+        const ao = document.createElement("option");
+        ao.value = activeKeySecret || "";
+        ao.textContent = "👤 @" + loggedInUser.username + (lang === "zh" ? " · 账号共享钱包 ($" : " · Unified Account Wallet ($") + displayBal.toFixed(4) + ")";
+        wsel.appendChild(ao);
+      } else if (!savedKeys.length) {
         wsel.innerHTML = '<option value="">' + (lang === "zh" ? "请先新建密钥" : "Create a key first") + '</option>';
       } else {
         savedKeys.forEach(k => {
@@ -1119,8 +1229,8 @@
         });
         wsel.value = activeKeySecret;
       }
-      document.getElementById("wal-key-bal").textContent = ak ? ("$" + Number(ak.balance_usd || 0).toFixed(6)) : "$0.000000";
-      document.getElementById("wal-key-used").textContent = ak ? ("$" + Number(ak.used_usd || 0).toFixed(6)) : "$0.000000";
+      document.getElementById("wal-key-bal").textContent = "$" + displayBal.toFixed(6);
+      document.getElementById("wal-key-used").textContent = "$" + displayUsed.toFixed(6);
 
       const th = document.getElementById("topup-history");
       if (!activeKeyTopups.length) {
@@ -1156,6 +1266,195 @@
     document.getElementById("copy-payto").addEventListener("click", async (e) => {
       await navigator.clipboard.writeText("0x9552e7d327499a5cfcf3b250bab908da447a2666");
       e.target.textContent = "Copied!"; setTimeout(() => { e.target.textContent = "Copy"; }, 1200);
+    });
+    const copyCcBtn = document.getElementById("copy-cc-cfg");
+    if (copyCcBtn) copyCcBtn.addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(document.getElementById("cc-preview").textContent);
+      e.target.textContent = "Copied!"; setTimeout(() => { e.target.textContent = "Copy"; }, 1200);
+    });
+    const copySolBtn = document.getElementById("copy-payto-sol");
+    if (copySolBtn) copySolBtn.addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText("GswD6zmVCTcjLVkgCzCTP9JgehARqhBfMQbTcdzLShet");
+      e.target.textContent = "Copied!"; setTimeout(() => { e.target.textContent = "Copy"; }, 1200);
+    });
+
+    function buildCreditAuthHeaders() {
+      const h = { "Content-Type": "application/json" };
+      if (sessionToken) h["X-Session-Token"] = sessionToken;
+      else if (activeKeySecret) h["Authorization"] = "Bearer " + activeKeySecret;
+      return h;
+    }
+
+    // Solana Mainnet USDC Top-Up
+    document.getElementById("btn-topup-sol").addEventListener("click", async (e) => {
+      const msg = document.getElementById("topup-sol-msg");
+      const sig = document.getElementById("input-solsig").value.trim();
+      if (!sessionToken && !activeKeySecret) {
+        msg.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (lang === "zh" ? "请先登录账号或创建一个 API 密钥" : "Sign in or create an API key first") + '</span>';
+        return;
+      }
+      if (!sig) { msg.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (lang === "zh" ? "请粘贴 Solana 交易签名" : "Paste Solana tx signature") + '</span>'; return; }
+      e.target.disabled = true;
+      msg.textContent = lang === "zh" ? "正在核验 Solana 链上 USDC 转账..." : "Verifying Solana USDC transaction...";
+      try {
+        const r = await fetch(API_BASE + "/v1/keys/topup-solana", { method: "POST", headers: buildCreditAuthHeaders(), body: JSON.stringify({ signature: sig }) });
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j?.error?.message || "Verification failed");
+        msg.innerHTML = '<span style="color:var(--emerald);">✅ ' + (lang === "zh" ? ("Solana USDC 到账 +$" + j.credited_usd + "！当前余额：$" + j.new_balance_usd) : ("Credited +$" + j.credited_usd + " Solana USDC! Balance: $" + j.new_balance_usd)) + '</span>';
+        document.getElementById("input-solsig").value = "";
+        await syncAllKeysFromServer();
+      } catch (err) {
+        msg.innerHTML = '<span style="color:var(--rose);">❌ ' + esc(err.message || String(err)) + '</span>';
+      } finally { e.target.disabled = false; }
+    });
+
+    // Redeem Code Top-Up (WeChat / Alipay Voucher)
+    document.getElementById("btn-redeem-go").addEventListener("click", async (e) => {
+      const msg = document.getElementById("redeem-msg");
+      const code = document.getElementById("input-redeem-code").value.trim().toUpperCase();
+      if (!sessionToken && !activeKeySecret) {
+        msg.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (lang === "zh" ? "请先登录账号或创建一个 API 密钥" : "Sign in or create an API key first") + '</span>';
+        return;
+      }
+      if (!code) { msg.innerHTML = '<span style="color:var(--amber);">⚠️ ' + (lang === "zh" ? "请输入兑换码" : "Enter voucher code") + '</span>'; return; }
+      e.target.disabled = true;
+      msg.textContent = lang === "zh" ? "正在核销兑换码..." : "Redeeming code...";
+      try {
+        const r = await fetch(API_BASE + "/v1/keys/redeem", { method: "POST", headers: buildCreditAuthHeaders(), body: JSON.stringify({ code }) });
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j?.error?.message || "Redeem failed");
+        msg.innerHTML = '<span style="color:var(--emerald);">✅ ' + (lang === "zh" ? ("兑换成功 +$" + j.credited_usd + "！当前余额：$" + j.new_balance_usd) : ("Redeemed +$" + j.credited_usd + "! Balance: $" + j.new_balance_usd)) + '</span>';
+        document.getElementById("input-redeem-code").value = "";
+        await syncAllKeysFromServer();
+      } catch (err) {
+        msg.innerHTML = '<span style="color:var(--rose);">❌ ' + esc(err.message || String(err)) + '</span>';
+      } finally { e.target.disabled = false; }
+    });
+
+    // Account Sign In / Register / Profile Modal
+    function openAuthModal() {
+      const body = document.getElementById("modal-body");
+      if (loggedInUser) {
+        document.getElementById("modal-title").textContent = (lang === "zh" ? "个人账号 · " : "Account · ") + loggedInUser.username;
+        body.innerHTML =
+          '<div class="vcard" style="margin-bottom:14px;">' +
+            '<div><strong>@' + esc(loggedInUser.username) + '</strong></div>' +
+            '<div style="font-size:13px;color:var(--text-2);margin-top:6px;">' + (lang === "zh" ? "共享钱包余额：" : "Shared Wallet: ") + '<strong style="color:var(--emerald);">$' + esc(loggedInUser.balance_usd) + '</strong> · ' + (lang === "zh" ? "累计消耗：$" : "Spent: $") + esc(loggedInUser.used_usd) + '</div>' +
+          '</div>' +
+          '<button class="btn danger" id="m-logout" style="width:100%;justify-content:center;height:38px;">' + (lang === "zh" ? "退出登录" : "Sign Out") + '</button>';
+        body.querySelector("#m-logout").addEventListener("click", async () => {
+          await fetch(API_BASE + "/v1/auth/logout", { method: "POST", headers: { "X-Session-Token": sessionToken } }).catch(() => {});
+          sessionToken = ""; loggedInUser = null;
+          localStorage.removeItem("sage_session_token");
+          closeOverlays();
+          await syncAllKeysFromServer();
+        });
+      } else {
+        let authMode = "login";
+        const renderAuthForm = () => {
+          document.getElementById("modal-title").textContent = authMode === "login" ? (lang === "zh" ? "登录个人账号" : "Sign In") : (lang === "zh" ? "注册个人账号（自动赠默认密钥）" : "Create Account");
+          body.innerHTML =
+            '<div class="seg" style="margin-bottom:14px;width:100%;"><button class="' + (authMode === "login" ? "active" : "") + '" id="am-login" style="flex:1;">' + (lang === "zh" ? "登录" : "Sign In") + '</button><button class="' + (authMode === "register" ? "active" : "") + '" id="am-reg" style="flex:1;">' + (lang === "zh" ? "免费注册" : "Register") + '</button></div>' +
+            '<input id="am-user" class="input" placeholder="' + (lang === "zh" ? "用户名或邮箱（3-48 位字母/数字）" : "Username or email") + '" style="margin-bottom:10px;"/>' +
+            '<input id="am-pass" type="password" class="input" placeholder="' + (lang === "zh" ? "密码（至少 6 位）" : "Password (min 6 chars)") + '" style="margin-bottom:14px;"/>' +
+            '<button class="primary-btn" id="am-go" style="width:100%;justify-content:center;height:40px;">' + (authMode === "login" ? (lang === "zh" ? "立即登录" : "Sign In") : (lang === "zh" ? "立即注册并生成专属密钥" : "Register & Mint Key")) + '</button>' +
+            '<div id="am-msg" style="margin-top:10px;font-size:13px;"></div>';
+          body.querySelector("#am-login").addEventListener("click", () => { authMode = "login"; renderAuthForm(); });
+          body.querySelector("#am-reg").addEventListener("click", () => { authMode = "register"; renderAuthForm(); });
+          body.querySelector("#am-go").addEventListener("click", async (e) => {
+            const u = body.querySelector("#am-user").value.trim();
+            const p = body.querySelector("#am-pass").value;
+            const mEl = body.querySelector("#am-msg");
+            e.target.disabled = true;
+            try {
+              const r = await fetch(API_BASE + (authMode === "login" ? "/v1/auth/login" : "/v1/auth/register"), {
+                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: u, password: p })
+              });
+              const j = await r.json();
+              if (!r.ok || !j.ok) throw new Error(j?.error?.message || "Auth failed");
+              sessionToken = j.session_token;
+              localStorage.setItem("sage_session_token", sessionToken);
+              loggedInUser = j.user;
+              if (j.default_key && j.default_key.api_key) {
+                savedKeys.unshift(j.default_key);
+                activeKeySecret = j.default_key.api_key;
+                persistKeys();
+              }
+              await syncAllKeysFromServer();
+              if (j.default_key && j.default_key.api_key) {
+                mEl.innerHTML = '<div class="vcard"><strong style="color:var(--emerald);">✅ ' + (lang === "zh" ? "注册成功！你的默认个人密钥（请保存）：" : "Registered! Your default key:") + '</strong><div class="code-box" style="margin-top:8px;">' + esc(j.default_key.api_key) + '</div></div>';
+              } else {
+                closeOverlays();
+              }
+            } catch (err) {
+              mEl.innerHTML = '<span style="color:var(--rose);">❌ ' + esc(err.message || String(err)) + '</span>';
+            } finally { e.target.disabled = false; }
+          });
+        };
+        renderAuthForm();
+      }
+      backdrop.classList.add("open");
+      modal.classList.remove("hidden");
+    }
+    document.getElementById("btn-account").addEventListener("click", openAuthModal);
+
+    // Admin Redeem Code Generator Modal (protected by ADMIN_SECRET)
+    document.getElementById("btn-open-admin").addEventListener("click", () => {
+      document.getElementById("modal-title").textContent = lang === "zh" ? "🔐 站长兑换码发码后台" : "🔐 Admin Voucher Generator";
+      const body = document.getElementById("modal-body");
+      const savedAdm = sessionStorage.getItem("sage_admin_secret") || "";
+      body.innerHTML =
+        '<input id="adm-sec" type="password" class="input" value="' + esc(savedAdm) + '" placeholder="输入管理员密钥 ADMIN_SECRET" style="font-family:var(--mono);margin-bottom:10px;"/>' +
+        '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
+          '<input id="adm-amt" type="number" step="0.1" value="5" class="input" placeholder="单张面额 USD" />' +
+          '<input id="adm-cnt" type="number" min="1" max="50" value="1" class="input" placeholder="张数" style="max-width:90px;" />' +
+        '</div>' +
+        '<input id="adm-note" class="input" placeholder="备注（如 微信收款 #001）" style="margin-bottom:12px;"/>' +
+        '<div style="display:flex;gap:8px;margin-bottom:12px;">' +
+          '<button class="primary-btn" id="adm-gen" style="flex:1;justify-content:center;height:38px;">生成兑换码</button>' +
+          '<button class="btn" id="adm-list" style="height:38px;">查看历史</button>' +
+        '</div>' +
+        '<div id="adm-out" style="font-size:12.5px;max-height:240px;overflow:auto;"></div>';
+      body.querySelector("#adm-gen").addEventListener("click", async (e) => {
+        const sec = body.querySelector("#adm-sec").value.trim();
+        const amt = Number(body.querySelector("#adm-amt").value);
+        const cnt = Number(body.querySelector("#adm-cnt").value) || 1;
+        const note = body.querySelector("#adm-note").value.trim();
+        const out = body.querySelector("#adm-out");
+        if (!sec) { out.textContent = "请输入 ADMIN_SECRET"; return; }
+        sessionStorage.setItem("sage_admin_secret", sec);
+        e.target.disabled = true;
+        try {
+          const r = await fetch(API_BASE + "/v1/admin/codes/create", {
+            method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Secret": sec },
+            body: JSON.stringify({ amount_usd: amt, count: cnt, note })
+          });
+          const j = await r.json();
+          if (!r.ok || !j.ok) throw new Error(j?.error?.message || "Failed");
+          const lines = j.codes.map(c => c.code).join("\n");
+          out.innerHTML = '<div style="color:var(--emerald);margin-bottom:6px;">✅ 已生成 ' + j.count + ' 张（合计 $' + esc(j.total_amount_usd) + '），点复制发给买家：</div><div class="code-box"><button class="copy-mini" id="adm-copy-all">Copy</button>' + esc(lines) + '</div>';
+          out.querySelector("#adm-copy-all").addEventListener("click", async (ev) => { await navigator.clipboard.writeText(lines); ev.target.textContent = "Copied!"; });
+        } catch (err) {
+          out.innerHTML = '<span style="color:var(--rose);">❌ ' + esc(err.message || String(err)) + '</span>';
+        } finally { e.target.disabled = false; }
+      });
+      body.querySelector("#adm-list").addEventListener("click", async () => {
+        const sec = body.querySelector("#adm-sec").value.trim();
+        const out = body.querySelector("#adm-out");
+        if (!sec) { out.textContent = "请输入 ADMIN_SECRET"; return; }
+        sessionStorage.setItem("sage_admin_secret", sec);
+        const r = await fetch(API_BASE + "/v1/admin/codes/list", { headers: { "X-Admin-Secret": sec } });
+        const j = await r.json();
+        if (!r.ok || !j.ok) { out.innerHTML = '<span style="color:var(--rose);">❌ ' + esc(j?.error?.message || "Auth failed") + '</span>'; return; }
+        out.innerHTML = (j.codes || []).map(c =>
+          '<div style="padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:8px;">' +
+            '<span><code>' + esc(c.code_prefix) + '</code> · <strong>$' + esc(c.amount_usd) + '</strong> ' + (c.note ? ('(' + esc(c.note) + ')') : '') + '</span>' +
+            '<span class="tag ' + (c.redeemed ? 'safe' : 'sky') + '">' + (c.redeemed ? '已核销' : '未用') + '</span>' +
+          '</div>'
+        ).join("") || "暂无发码记录";
+      });
+      backdrop.classList.add("open");
+      modal.classList.remove("hidden");
     });
 
     // Modal for Create / Import Key
