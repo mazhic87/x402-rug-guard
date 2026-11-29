@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "bin": {
-    "x402-rug-guard": "./bin/cli.mjs"
+    "x402-rug-guard": "bin/cli.mjs"
   },
   "main": "./src/client.mjs",
   "exports": {
@@ -53,7 +53,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/mazhic87/x402-rug-guard.git"
+    "url": "git+https://github.com/mazhic87/x402-rug-guard.git"
   },
   "homepage": "https://sage-x402-tools.sage-ibis.workers.dev",
   "bugs": {

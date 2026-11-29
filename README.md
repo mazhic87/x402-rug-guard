@@ -1,5 +1,6 @@
 # x402 Rug Guard & High-Frequency Bot Suite (`x402-rug-guard`)
 
+[![npm version](https://img.shields.io/npm/v/x402-rug-guard)](https://www.npmjs.com/package/x402-rug-guard)
 [![Protocol: x402 Base USDC](https://img.shields.io/badge/x402-Base_USDC-0052FF)](https://sage-x402-tools.sage-ibis.workers.dev/.well-known/x402)
 [![Glama MCP Verified](https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools/badge.svg)](https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-10B981)](./package.json)
@@ -21,22 +22,22 @@
 
 ```bash
 # 1. List all 29 live x402 endpoints & Base USDC prices (100% free via Remote MCP)
-npx -y github:mazhic87/x402-rug-guard catalog
+npx -y x402-rug-guard catalog
 
 # 2. Preview multi-venue crypto fast-price oracle ($0.001 live / free --sample)
-npx -y github:mazhic87/x402-rug-guard price BTC ETH SOL --sample
+npx -y x402-rug-guard price BTC ETH SOL --sample
 
 # 3. Preview Polymarket multi-model weather consensus ($0.002 live / free --sample)
-npx -y github:mazhic87/x402-rug-guard weather nyc --threshold 60 --sample
+npx -y x402-rug-guard weather nyc --threshold 60 --sample
 
 # 4. Preview Polymarket + Kalshi prediction-market edge scanner ($0.005 live / free --sample)
-npx -y github:mazhic87/x402-rug-guard predict bitcoin --sample
+npx -y x402-rug-guard predict bitcoin --sample
 
 # 5. Preview pre-trade honeypot/tax/rug-check guard ($0.008 live / free --sample)
-npx -y github:mazhic87/x402-rug-guard audit 0x940181a94a35a4569e4529a3cdfb74e38fd98631 --chain base --sample
+npx -y x402-rug-guard audit 0x940181a94a35a4569e4529a3cdfb74e38fd98631 --chain base --sample
 
 # 6. Inspect live x402 v2 Base USDC quote (exits 42 with decoded PAYMENT-REQUIRED terms)
-npx -y github:mazhic87/x402-rug-guard price BTC ETH SOL --json
+npx -y x402-rug-guard price BTC ETH SOL --json
 ```
 
 ---
