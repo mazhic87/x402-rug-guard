@@ -59,5 +59,9 @@
   "bugs": {
     "url": "https://github.com/mazhic87/x402-rug-guard/issues"
   },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "author": "Sage Agent Tools (mazhic87)"
 }
