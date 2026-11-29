@@ -19,7 +19,7 @@ import sys
 import urllib.error
 import urllib.request
 
-BASE_URL = os.environ.get("SAGE_X402_BASE_URL", "https://sage-x402-tools.sage-ibis.workers.dev").rstrip("/")
+BASE_URL = os.environ.get("SAGE_X402_BASE_URL", "https://sagex402.xyz").rstrip("/")
 
 
 def pre_trade_audit(address: str, chain: str = "base", sample: bool = False, payment_header: str | None = None) -> dict:

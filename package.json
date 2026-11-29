@@ -1,6 +1,6 @@
 {
   "name": "x402-rug-guard",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Zero-API-key high-frequency x402 Base USDC CLI, SDK & MCP skill: $0.001 OpenAI LLM & multi-venue crypto oracle, $0.002 Polymarket weather consensus, $0.005 prediction edge & DEX arb, $0.008 honeypot/rug guard (29 tools).",
   "type": "module",
   "license": "MIT",
@@ -55,7 +55,7 @@
     "type": "git",
     "url": "git+https://github.com/mazhic87/x402-rug-guard.git"
   },
-  "homepage": "https://sage-x402-tools.sage-ibis.workers.dev",
+  "homepage": "https://sagex402.xyz",
   "bugs": {
     "url": "https://github.com/mazhic87/x402-rug-guard/issues"
   },

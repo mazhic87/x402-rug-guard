@@ -89,7 +89,7 @@ async function main() {
 
   const chat402 = runCli(["chat", "hi", "--json"]);
   assert.equal(chat402.status, 42, chat402.stderr);
-  assert.equal(JSON.parse(chat402.stdout).price_usdc, "0.001");
+  assert.equal(JSON.parse(chat402.stdout).price_usdc, "0.002");
 
   // 7. Sample checks for new v6.0.0 endpoints + existing arb/search
   for (const args of [

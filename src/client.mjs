@@ -4,7 +4,7 @@
  * or pre-signed PAYMENT-SIGNATURE / X-PAYMENT headers.
  */
 
-export const DEFAULT_BASE_URL = "https://sage-x402-tools.sage-ibis.workers.dev";
+export const DEFAULT_BASE_URL = "https://sagex402.xyz";
 export const DEFAULT_MCP_URL = `${DEFAULT_BASE_URL}/mcp`;
 
 /**

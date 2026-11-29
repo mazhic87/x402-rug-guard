@@ -7,9 +7,9 @@ description: High-frequency zero-API-key x402 Base USDC toolkit & Remote MCP (29
 
 Use this skill whenever an AI agent or trading bot needs **zero-API-key, pay-per-call crypto prices, Polymarket/Kalshi prediction edges, multi-model weather consensus, OpenAI-compatible inference, pre-trade rug checks, live web search, or edge GPU** settled instantly in **Base Mainnet USDC (`eip155:8453`)** via HTTP x402.
 
-- **Remote Streamable-HTTP MCP**: `https://sage-x402-tools.sage-ibis.workers.dev/mcp`
+- **Remote Streamable-HTTP MCP**: `https://sagex402.xyz/mcp`
 - **Glama Verified Connector**: `https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools`
-- **x402 Discovery Manifest**: `https://sage-x402-tools.sage-ibis.workers.dev/.well-known/x402`
+- **x402 Discovery Manifest**: `https://sagex402.xyz/.well-known/x402`
 - **Free Sample Preview Rule**: Every paid route exposes a free HTTP 200 preview at `GET <endpoint>/sample`.
 - **Safe Billing Guarantee**: Payment settles **only after a `2xx` response**. Invalid inputs return HTTP `400` uncharged.
 
@@ -19,7 +19,7 @@ Use this skill whenever an AI agent or trading bot needs **zero-API-key, pay-per
 {
   "mcpServers": {
     "sage-x402-tools": {
-      "url": "https://sage-x402-tools.sage-ibis.workers.dev/mcp"
+      "url": "https://sagex402.xyz/mcp"
     }
   }
 }

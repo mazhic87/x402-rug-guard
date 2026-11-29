@@ -1,7 +1,7 @@
 # x402 Rug Guard & High-Frequency Bot Suite (`x402-rug-guard`)
 
 [![npm version](https://img.shields.io/npm/v/x402-rug-guard)](https://www.npmjs.com/package/x402-rug-guard)
-[![Protocol: x402 Base USDC](https://img.shields.io/badge/x402-Base_USDC-0052FF)](https://sage-x402-tools.sage-ibis.workers.dev/.well-known/x402)
+[![Protocol: x402 Base USDC](https://img.shields.io/badge/x402-Base_USDC-0052FF)](https://sagex402.xyz/.well-known/x402)
 [![Glama MCP Verified](https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools/badge.svg)](https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-10B981)](./package.json)
 [![Node >= 20](https://img.shields.io/badge/node-%3E%3D20-339933)](./package.json)
@@ -91,7 +91,7 @@ Also see [`examples/trading-bot-guard.mjs`](./examples/trading-bot-guard.mjs) an
 {
   "mcpServers": {
     "sage-x402-tools": {
-      "url": "https://sage-x402-tools.sage-ibis.workers.dev/mcp"
+      "url": "https://sagex402.xyz/mcp"
     }
   }
 }
@@ -138,7 +138,7 @@ npm test
 
 ## Related
 
-- **Live Edge Service (29 x402 APIs)**: [`https://sage-x402-tools.sage-ibis.workers.dev`](https://sage-x402-tools.sage-ibis.workers.dev)
+- **Live Edge Service (29 x402 APIs)**: [`https://sagex402.xyz`](https://sagex402.xyz)
 - **Backend Repo**: [`mazhic87/sage-x402-mcp-tools`](https://github.com/mazhic87/sage-x402-mcp-tools)
 - **Glama Verified Listing**: [`glama.ai/mcp/connectors/.../sage-x402-tools`](https://glama.ai/mcp/connectors/dev.workers.sage-ibis.sage-x402-tools/sage-x402-tools)
 - **Creator Studio / 爱发电主页（LUMEN创意工坊）**: [https://ifdian.net/a/lumenstudio](https://ifdian.net/a/lumenstudio) ([afdian.com/a/lumenstudio](https://afdian.com/a/lumenstudio))

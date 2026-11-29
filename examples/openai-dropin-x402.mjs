@@ -3,7 +3,7 @@
  * Drop-In OpenAI /v1/chat/completions over x402 Base USDC ($0.001 / call, Zero API Keys)
  *
  * Works with any x402-enabled fetch client (`x402-fetch`, `@x402/fetch`, `@coinbase/agentkit`)
- * or standard OpenAI SDK by pointing `baseURL` to `https://sage-x402-tools.sage-ibis.workers.dev/v1`.
+ * or standard OpenAI SDK by pointing `baseURL` to `https://sagex402.xyz/v1`.
  *
  * Free dry-run preview:
  *   node examples/openai-dropin-x402.mjs --sample
