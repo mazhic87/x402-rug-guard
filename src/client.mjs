@@ -261,7 +261,7 @@ export function createSageClient(options = {}) {
     },
 
     /**
-     * 4-source atomic pre-trade honeypot, tax & rug-pull guard ($0.015 Base USDC).
+     * 4-source atomic pre-trade honeypot, tax & rug-pull guard ($0.008 Base USDC).
      * @param {{ address: string, chain?: string }} params
      * @param {{ sample?: boolean, paymentHeader?: string }} [reqOpts]
      */
@@ -274,7 +274,60 @@ export function createSageClient(options = {}) {
     },
 
     /**
-     * Cross-DEX price spread & trending pool arbitrage radar ($0.010 Base USDC).
+     * Sub-50ms edge-cached multi-venue crypto spot oracle across Coinbase, Kraken, OKX & Hyperliquid ($0.001 Base USDC).
+     * @param {{ symbols?: string[] }} [params]
+     * @param {{ sample?: boolean, paymentHeader?: string }} [reqOpts]
+     */
+    fastPrice(params = {}, reqOpts = {}) {
+      const symbols = Array.isArray(params.symbols) && params.symbols.length > 0 ? params.symbols : ["BTC", "ETH", "SOL"];
+      return requestEndpoint("/v1/crypto/fast-price", { symbols }, reqOpts);
+    },
+
+    /**
+     * Multi-model ECMWF/GFS/ICON/GEM/NOAA weather consensus & Polymarket high-temp bracket probabilities ($0.002 Base USDC).
+     * @param {{ city?: string, lat?: number, lon?: number, threshold_f?: number, date?: string }} [params]
+     * @param {{ sample?: boolean, paymentHeader?: string }} [reqOpts]
+     */
+    weatherConsensus(params = {}, reqOpts = {}) {
+      const payload = {};
+      if (params.city) payload.city = params.city;
+      if (params.lat !== undefined) payload.lat = Number(params.lat);
+      if (params.lon !== undefined) payload.lon = Number(params.lon);
+      if (params.threshold_f !== undefined) payload.threshold_f = Number(params.threshold_f);
+      if (params.date) payload.date = params.date;
+      if (!payload.city && payload.lat === undefined) payload.city = "nyc";
+      return requestEndpoint("/v1/weather/polymarket-consensus", payload, reqOpts);
+    },
+
+    /**
+     * Live Polymarket + Kalshi orderbook spreads & cross-venue probability divergence scanner ($0.005 Base USDC).
+     * @param {{ query?: string, limit?: number }} [params]
+     * @param {{ sample?: boolean, paymentHeader?: string }} [reqOpts]
+     */
+    predictionEdge(params = {}, reqOpts = {}) {
+      const payload = {};
+      if (params.query) payload.query = params.query;
+      if (params.limit !== undefined) payload.limit = Number(params.limit);
+      return requestEndpoint("/v1/markets/prediction-edge", payload, reqOpts);
+    },
+
+    /**
+     * Drop-in OpenAI /v1/chat/completions over x402 Base USDC ($0.001/call on Cloudflare Edge AI).
+     * @param {{ model?: string, messages: Array<{role:string,content:string}>, max_tokens?: number, temperature?: number }} params
+     * @param {{ sample?: boolean, paymentHeader?: string }} [reqOpts]
+     */
+    chatCompletions(params, reqOpts = {}) {
+      const payload = {
+        model: params.model || "sage-fast",
+        messages: Array.isArray(params.messages) ? params.messages : [{ role: "user", content: String(params.prompt || "Hello") }],
+      };
+      if (params.max_tokens !== undefined) payload.max_tokens = Number(params.max_tokens);
+      if (params.temperature !== undefined) payload.temperature = Number(params.temperature);
+      return requestEndpoint("/v1/chat/completions", payload, reqOpts);
+    },
+
+    /**
+     * Cross-DEX price spread & trending pool arbitrage radar ($0.005 Base USDC).
      * @param {{ chain?: string, token?: string, min_liquidity_usd?: number }} [params]
      * @param {{ sample?: boolean, paymentHeader?: string }} [reqOpts]
      */
@@ -286,7 +339,7 @@ export function createSageClient(options = {}) {
     },
 
     /**
-     * Live web search (Tavily basic $0.015, Tavily deep $0.040, Exa neural $0.025).
+     * Live web search (Tavily basic $0.010, Tavily deep $0.040, Exa neural $0.025).
      * @param {{ query: string, mode?: "live"|"deep"|"exa", topic?: string, max_results?: number }} params
      * @param {{ sample?: boolean, paymentHeader?: string }} [reqOpts]
      */
@@ -305,7 +358,7 @@ export function createSageClient(options = {}) {
     },
 
     /**
-     * Hyperliquid perpetual funding rates & carry APY scanner ($0.015 Base USDC).
+     * Hyperliquid perpetual funding rates & carry APY scanner ($0.005 Base USDC).
      * @param {{ coin?: string, limit?: number }} [params]
      * @param {{ sample?: boolean, paymentHeader?: string }} [reqOpts]
      */
@@ -317,7 +370,7 @@ export function createSageClient(options = {}) {
     },
 
     /**
-     * Generic caller for any of the 22 paid x402 endpoints.
+     * Generic caller for any of the 29 paid x402 endpoints.
      */
     call: requestEndpoint,
   };

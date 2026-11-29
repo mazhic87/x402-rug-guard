@@ -32,13 +32,17 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`x402-rug-guard v1.0.0 — Zero-API-key Pre-Trade Rug Guard, DEX Arb & x402 CLI
+  console.log(`x402-rug-guard v2.0.0 — High-Frequency x402 Base USDC CLI (29 Tools, Zero API Keys)
 
 Usage:
-  x402-rug-guard audit <tokenAddress> [--chain base|solana|ethereum|bsc|arbitrum] [--sample] [--json]
-  x402-rug-guard arb [--chain base|solana|ethereum|arbitrum|bsc] [--token <addr|sym>] [--min-liq 25000] [--sample] [--json]
-  x402-rug-guard search "<query>" [--mode live|deep|exa] [--sample] [--json]
-  x402-rug-guard funding [coin] [--sample] [--json]
+  x402-rug-guard price [BTC ETH SOL ...] [--sample] [--json]                     ($0.001)
+  x402-rug-guard weather [city] [--threshold 60] [--date YYYY-MM-DD] [--sample]  ($0.002)
+  x402-rug-guard predict [query] [--limit 10] [--sample] [--json]                ($0.005)
+  x402-rug-guard chat "<prompt>" [--model sage-fast|sage-smart] [--sample]       ($0.001)
+  x402-rug-guard audit <tokenAddress> [--chain base|solana|ethereum|bsc] [--sample] ($0.008)
+  x402-rug-guard arb [--chain base|solana|ethereum|arbitrum|bsc] [--token ...]   ($0.005)
+  x402-rug-guard search "<query>" [--mode live|deep|exa] [--sample] [--json]     ($0.010+)
+  x402-rug-guard funding [coin] [--sample] [--json]                              ($0.005)
   x402-rug-guard call <endpoint> [--body '{"key":"val"}'] [--sample] [--json]
   x402-rug-guard catalog [--json]
   x402-rug-guard mcp-config [--client generic|claude|cursor|openclaw]
@@ -122,7 +126,7 @@ function printCatalogHuman(cat) {
 async function main() {
   const { positional, flags } = parseArgs(process.argv.slice(2));
   if (flags.version) {
-    console.log("1.0.0");
+    console.log("2.0.0");
     return;
   }
   const cmd = positional[0];
@@ -167,6 +171,78 @@ async function main() {
     } else {
       printCatalogHuman(cat);
     }
+    return;
+  }
+
+  if (cmd === "price") {
+    const symbols = positional.slice(1).length > 0 ? positional.slice(1) : ["BTC", "ETH", "SOL"];
+    const res = await client.fastPrice({ symbols }, { sample });
+    if (res.paymentRequired) {
+      printPaymentQuote(res, asJson);
+      process.exit(42);
+    }
+    if (!res.ok) {
+      console.error(JSON.stringify(res, null, 2));
+      process.exit(1);
+    }
+    console.log(JSON.stringify(res.data, null, 2));
+    return;
+  }
+
+  if (cmd === "weather") {
+    const city = positional[1] || (typeof flags.city === "string" ? flags.city : "nyc");
+    const params = { city };
+    if (flags.threshold !== undefined && flags.threshold !== true) params.threshold_f = Number(flags.threshold);
+    if (typeof flags.date === "string") params.date = flags.date;
+    const res = await client.weatherConsensus(params, { sample });
+    if (res.paymentRequired) {
+      printPaymentQuote(res, asJson);
+      process.exit(42);
+    }
+    if (!res.ok) {
+      console.error(JSON.stringify(res, null, 2));
+      process.exit(1);
+    }
+    console.log(JSON.stringify(res.data, null, 2));
+    return;
+  }
+
+  if (cmd === "predict") {
+    const query = positional.slice(1).join(" ").trim() || (typeof flags.query === "string" ? flags.query : undefined);
+    const params = {};
+    if (query) params.query = query;
+    if (flags.limit !== undefined && flags.limit !== true) params.limit = Number(flags.limit);
+    const res = await client.predictionEdge(params, { sample });
+    if (res.paymentRequired) {
+      printPaymentQuote(res, asJson);
+      process.exit(42);
+    }
+    if (!res.ok) {
+      console.error(JSON.stringify(res, null, 2));
+      process.exit(1);
+    }
+    console.log(JSON.stringify(res.data, null, 2));
+    return;
+  }
+
+  if (cmd === "chat") {
+    const prompt = positional.slice(1).join(" ").trim() || (sample ? "Say hello in one sentence." : "");
+    if (!prompt) {
+      console.error('Error: provide a prompt, e.g. x402-rug-guard chat "Summarize Base L2"');
+      process.exit(1);
+    }
+    const model = typeof flags.model === "string" ? flags.model : "sage-fast";
+    const max_tokens = flags["max-tokens"] ? Number(flags["max-tokens"]) : 256;
+    const res = await client.chatCompletions({ model, messages: [{ role: "user", content: prompt }], max_tokens }, { sample });
+    if (res.paymentRequired) {
+      printPaymentQuote(res, asJson);
+      process.exit(42);
+    }
+    if (!res.ok) {
+      console.error(JSON.stringify(res, null, 2));
+      process.exit(1);
+    }
+    console.log(JSON.stringify(res.data, null, 2));
     return;
   }
 

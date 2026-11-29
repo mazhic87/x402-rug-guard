@@ -1,7 +1,7 @@
 {
   "name": "x402-rug-guard",
-  "version": "1.0.0",
-  "description": "Zero-API-key pre-trade honeypot/rug-pull guard, cross-DEX arbitrage radar, and 22-tool x402 Base USDC CLI & MCP client for DeFi trading bots and AI agents.",
+  "version": "2.0.0",
+  "description": "Zero-API-key high-frequency x402 Base USDC CLI, SDK & MCP skill: $0.001 OpenAI LLM & multi-venue crypto oracle, $0.002 Polymarket weather consensus, $0.005 prediction edge & DEX arb, $0.008 honeypot/rug guard (29 tools).",
   "type": "module",
   "license": "MIT",
   "bin": {
@@ -22,7 +22,9 @@
   ],
   "scripts": {
     "test": "node test/selftest.mjs",
-    "catalog": "node bin/cli.mjs catalog"
+    "catalog": "node bin/cli.mjs catalog",
+    "bot:weather": "node examples/polymarket-weather-edge-bot.mjs --sample",
+    "bot:llm": "node examples/openai-dropin-x402.mjs --sample"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -31,6 +33,12 @@
     "x402",
     "base",
     "usdc",
+    "polymarket",
+    "kalshi",
+    "prediction-markets",
+    "weather-oracle",
+    "openai-compatible",
+    "crypto-price-oracle",
     "honeypot-checker",
     "rug-check",
     "pre-trade-audit",
@@ -41,7 +49,6 @@
     "ai-agents",
     "trading-bot",
     "openclaw",
-    "crypto-security",
     "cli"
   ],
   "repository": {

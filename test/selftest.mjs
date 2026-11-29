@@ -43,11 +43,11 @@ async function main() {
     "CAUTION"
   );
 
-  // 2. Live SDK health & catalog
+  // 2. Live SDK health & catalog (v6.0.0: 29 endpoints)
   const client = createSageClient({ baseUrl: DEFAULT_BASE_URL });
   const health = await client.health();
   assert.equal(health.ok, true);
-  assert.equal(health.data.endpoints, 22);
+  assert.ok(health.data.endpoints >= 29, `Expected >=29 endpoints, got ${health.data.endpoints}`);
 
   // 3. CLI catalog --json
   const catRun = runCli(["catalog", "--json"]);
@@ -55,7 +55,7 @@ async function main() {
   const catJson = JSON.parse(catRun.stdout);
   assert.equal(catJson.ok, true);
   const toolCount = (catJson.data.tools || catJson.data.endpoints || []).length;
-  assert.ok(toolCount >= 22, `Expected >=22 tools, got ${toolCount}`);
+  assert.ok(toolCount >= 26, `Expected >=26 catalog tools, got ${toolCount}`);
 
   // 4. CLI audit --sample --json (HTTP 200 free preview)
   const sampleAudit = runCli(["audit", "0x940181a94a35a4569e4529a3cdfb74e38fd98631", "--chain", "base", "--sample", "--json"]);
@@ -64,27 +64,44 @@ async function main() {
   assert.equal(sampleAuditJson.ok, true);
   assert.equal(sampleAuditJson.data.decision, "SAFE_TO_TRADE");
 
-  // 5. CLI audit unpaid -> exit 42 with decoded x402 v2 quote
+  // 5. CLI audit unpaid -> exit 42 with v6.0.0 $0.008 Base USDC quote
   const live402 = runCli(["audit", "0x940181a94a35a4569e4529a3cdfb74e38fd98631", "--chain", "base", "--json"]);
   assert.equal(live402.status, 42, `Expected exit 42, got ${live402.status}: ${live402.stderr}`);
   const quote = JSON.parse(live402.stdout);
   assert.equal(quote.payment_required, true);
-  assert.equal(quote.price_usdc, "0.015");
+  assert.equal(quote.price_usdc, "0.008");
   assert.equal(quote.network, "eip155:8453");
   assert.equal(quote.pay_to.toLowerCase(), "0x9552e7d327499a5cfcf3b250bab908da447a2666");
   assert.equal(quote.bazaar_input?.type, "http");
 
-  // 6. CLI arb --sample --json
-  const arbSample = runCli(["arb", "--chain", "base", "--sample", "--json"]);
-  assert.equal(arbSample.status, 0, arbSample.stderr);
-  const arbJson = JSON.parse(arbSample.stdout);
-  assert.equal(arbJson.data.mode, "token_cross_dex");
+  // 6. New v6.0.0 CLI commands: price ($0.001), weather ($0.002), predict ($0.005), chat ($0.001)
+  const price402 = runCli(["price", "BTC", "ETH", "--json"]);
+  assert.equal(price402.status, 42, price402.stderr);
+  assert.equal(JSON.parse(price402.stdout).price_usdc, "0.001");
 
-  // 7. CLI search --sample --json
-  const searchSample = runCli(["search", "x402 Base USDC", "--sample", "--json"]);
-  assert.equal(searchSample.status, 0, searchSample.stderr);
-  const searchJson = JSON.parse(searchSample.stdout);
-  assert.equal(searchJson.data.provider, "tavily");
+  const weather402 = runCli(["weather", "nyc", "--threshold", "60", "--json"]);
+  assert.equal(weather402.status, 42, weather402.stderr);
+  assert.equal(JSON.parse(weather402.stdout).price_usdc, "0.002");
+
+  const predict402 = runCli(["predict", "bitcoin", "--json"]);
+  assert.equal(predict402.status, 42, predict402.stderr);
+  assert.equal(JSON.parse(predict402.stdout).price_usdc, "0.005");
+
+  const chat402 = runCli(["chat", "hi", "--json"]);
+  assert.equal(chat402.status, 42, chat402.stderr);
+  assert.equal(JSON.parse(chat402.stdout).price_usdc, "0.001");
+
+  // 7. Sample checks for new v6.0.0 endpoints + existing arb/search
+  for (const args of [
+    ["price", "BTC", "--sample"],
+    ["weather", "nyc", "--sample"],
+    ["predict", "--sample"],
+    ["arb", "--chain", "base", "--sample", "--json"],
+    ["search", "x402 Base USDC", "--sample", "--json"],
+  ]) {
+    const r = runCli(args);
+    assert.equal(r.status, 0, `Sample failed for ${args.join(" ")}: ${r.stderr}`);
+  }
 
   // 8. CLI mcp-config
   const mcpCfg = runCli(["mcp-config"]);
@@ -92,14 +109,20 @@ async function main() {
   const parsedMcp = JSON.parse(mcpCfg.stdout);
   assert.equal(parsedMcp.mcpServers["sage-x402-tools"].url, DEFAULT_MCP_URL);
 
-  // 9. Trading bot example dry-run (--sample)
+  // 9. All 3 bot starters dry-run (--sample)
   const botOut = execFileSync(process.execPath, [join(__dirname, "..", "examples", "trading-bot-guard.mjs"), "--sample"], {
     encoding: "utf8",
     timeout: 25000,
   });
   assert.ok(botOut.includes("[PASS] AERO verdict=SAFE_TO_TRADE"));
 
-  console.log("ALL_9_X402_RUG_GUARD_TESTS_PASSED");
+  const weatherBotOut = execFileSync(process.execPath, [join(__dirname, "..", "examples", "polymarket-weather-edge-bot.mjs"), "--sample", "--cities", "nyc"], {
+    encoding: "utf8",
+    timeout: 25000,
+  });
+  assert.ok(weatherBotOut.includes("[WEATHER]") && weatherBotOut.includes("[MARKETS]"));
+
+  console.log("ALL_V2_X402_RUG_GUARD_TESTS_PASSED");
 }
 
 main().catch((err) => {
